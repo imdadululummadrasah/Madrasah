@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ফলাফল ও পোর্টাল | ইমদাদুল উলুম মাদ্রাসা</title>
+<meta name="theme-color" content="#0f3d2a">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f3;--card:#fff;--ink:#17261d;--mut:#5d6b62;--line:#dfe5e0;--pri:#0f3d2a;--prifg:#fff;--gold:#c8a24a;--bad:#b3261e;--ok:#17663a;--sh:0 8px 24px rgba(15,61,42,.10);color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1511;--card:#18211b;--ink:#e8efe9;--mut:#9fb0a4;--line:#2b3a30;--pri:#0a2a1d;--ok:#5fd08b;--bad:#ff8a80;--sh:0 8px 24px rgba(0,0,0,.4);color-scheme:dark}}
+[hidden]{display:none!important}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Hind Siliguri","Noto Sans Bengali","Nirmala UI",system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:"Noto Serif Bengali","Hind Siliguri",serif;line-height:1.3;margin:0 0 10px}a{color:inherit}
+.top{background:var(--pri);color:var(--prifg);font-size:14px;padding:calc(8px + env(safe-area-inset-top)) 0 8px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{flex:1}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:9px 16px;background:var(--pri);color:var(--prifg);font-weight:600}
+button.ghost{background:transparent;color:inherit;border:1px solid currentColor;padding:2px 10px;font-weight:400;font-size:14px}
+button.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}button.sm{padding:3px 10px;font-size:14px}button.bad{background:var(--bad)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0;box-shadow:var(--sh)}
+label{display:block;font-size:14px;color:var(--mut);margin:10px 0 3px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 16px}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tabs{display:flex;gap:8px;margin:16px 0 0;flex-wrap:wrap}.tabs button.on{background:var(--gold);color:#1c1608}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}th{background:var(--bg);font-weight:600}td.l,th.l{text-align:left}
+td input{width:70px;padding:5px;text-align:center}
+.item{border-top:1px solid var(--line);padding:10px 0}.mut{color:var(--mut);font-size:14px}.tag{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:0 6px}.ok{color:var(--ok)}
+#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:92vw;padding:12px 20px;border-radius:10px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);z-index:50;display:none}#msg.show{display:block}#msg.bad{color:var(--bad)}#msg.okm{color:var(--ok)}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap bar"><a href="./">← মূল সাইট</a><span class="sp"></span>
+<button id="login" class="ghost">Google দিয়ে লগইন</button><span id="who" hidden></span><button id="logout" class="ghost" hidden>লগআউট</button></div></div>
+<main class="wrap">
+<h1 style="margin-top:20px">ফলাফল ও পোর্টাল</h1>
+<div id="msg" role="status"></div>
+
+<section id="guest" class="card"><p>ফলাফল দেখতে বা পরিচালনা করতে Google দিয়ে লগইন করুন। অভিভাবকগণ ভর্তির সময় দেওয়া Gmail দিয়ে ঢুকবেন।</p><button id="login2">Google দিয়ে লগইন</button></section>
+
+<section id="parent" hidden><h2>আপনার সন্তানের ফল</h2><div id="kids"></div></section>
+
+<section id="admin" hidden>
+<div class="tabs"><button data-t="st" class="on">ছাত্র</button><button data-t="ex" class="alt">পরীক্ষা</button><button data-t="mk" class="alt">নম্বর ও ফল</button></div>
+
+<div id="t_st">
+<div class="card"><h3>নতুন ছাত্র যোগ করুন</h3>
+<div class="fg"><div><label>ছাত্রের নাম</label><input id="s_n" maxlength="80"></div><div><label>পিতার নাম</label><input id="s_f" maxlength="80"></div>
+<div><label>শ্রেণি/জামাত</label><select id="s_c"></select></div><div><label>রোল নম্বর</label><input id="s_r" type="number" min="1"></div>
+<div><label>অভিভাবকের Gmail (ফল দেখার জন্য)</label><input id="s_g" type="email" maxlength="100"></div><div><label>WhatsApp নম্বর</label><input id="s_p" type="tel" maxlength="20"></div></div>
+<div class="row"><button id="s_add">ছাত্র যোগ করুন</button></div></div>
+<div class="card"><h3>ছাত্র তালিকা</h3><input id="s_q" placeholder="নাম দিয়ে খুঁজুন"><div id="s_list"></div><div id="s_res"></div></div>
+</div>
+
+<div id="t_ex" hidden>
+<div class="card"><h3>নতুন পরীক্ষা তৈরি করুন</h3>
+<div class="fg"><div><label>পরীক্ষা</label><select id="e_n"><option>প্রথম পরীক্ষা</option><option>দ্বিতীয় পরীক্ষা</option><option>তৃতীয় পরীক্ষা</option></select></div>
+<div><label>সাল</label><input id="e_y" type="number" min="2000" max="2100"></div><div><label>শ্রেণি/জামাত</label><select id="e_c"></select></div></div>
+<label>বিষয় ও পূর্ণমান (সর্বোচ্চ ৭টি, ফাঁকা ঘর বাদ যাবে)</label>
+<div id="e_subs"></div>
+<div class="row"><button id="e_add">পরীক্ষা তৈরি করুন</button></div></div>
+<div class="card"><h3>সব পরীক্ষা</h3><div id="e_list"></div></div>
+</div>
+
+<div id="t_mk" hidden>
+<div class="card"><h3>নম্বর বসান ও ফল ঘোষণা করুন</h3><label>পরীক্ষা বেছে নিন</label><select id="m_e"></select>
+<p class="mut" id="m_info"></p><div class="scroll"><table id="m_tb"></table></div>
+<div class="row" id="m_btns" hidden><button id="m_save" class="alt">নম্বর সংরক্ষণ (ঘোষণা ছাড়া)</button><button id="m_pub">ফল ঘোষণা করুন</button><button id="m_unpub" class="bad">ঘোষণা প্রত্যাহার</button></div>
+<p class="mut">"ঘোষণা করুন" চাপলে মেধাক্রমসহ ফল অভিভাবকরা দেখতে পাবেন।</p></div>
+</div>
+</section>
+</main>
+
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import{getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import{getFirestore,doc,getDoc,addDoc,updateDoc,collection,query,where,getDocs,writeBatch,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const ADMIN="imdadululummadrasah2020@gmail.com";
+const firebaseConfig={
+  apiKey:"AIzaSyDrp0KolQijl6Y6dN6wk2PBWLOahsb0OPE",
+  authDomain:"imdadul-ulum.firebaseapp.com",
+  projectId:"imdadul-ulum",
+  storageBucket:"imdadul-ulum.firebasestorage.app",
+  messagingSenderId:"895364403233",
+  appId:"1:895364403233:web:aeaa19a44b81759eb41360"
+};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const $=i=>document.getElementById(i);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bd=s=>String(s).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const DEF=["প্লে","নার্সারি","প্রথম শ্রেণি","দ্বিতীয় শ্রেণি","তৃতীয় শ্রেণি","চতুর্থ শ্রেণি (উর্দু জামাত)","পঞ্চম শ্রেণি (ফার্সি জামাত)","ষষ্ঠ শ্রেণি (সরফ জামাত)","নাজেরা","হিফজ"];
+let CL=DEF,isAdmin=false,stu={},exams={},cur=null,mt;
+function msg(t,k){const m=$("msg");m.textContent=t;m.className="show "+(k||"bad");clearTimeout(mt);mt=setTimeout(()=>m.className="",6000)}
+const ci=c=>{const i=CL.indexOf(c);return i<0?99:i};
+
+async function loadClasses(){
+  try{const s=await getDoc(doc(db,"settings","site"));const l=(s.exists()&&s.data().classes||"").split(",").map(x=>x.trim()).filter(Boolean);if(l.length)CL=l}catch(e){}
+  const o=CL.map(c=>`<option>${esc(c)}</option>`).join("");$("s_c").innerHTML=o;$("e_c").innerHTML=o;
+}
+function resultCard(r){
+  const rows=r.subjects.map(s=>`<tr><td class="l">${esc(s.n)}</td><td>${bd(s.f)}</td><td>${s.m==null?"—":bd(s.m)}</td></tr>`).join("");
+  return `<div class="card"><h3>${esc(r.examName)} ${bd(r.year)} — ${esc(r.studentName)}</h3><p class="mut">${esc(r.cls)} · রোল ${bd(r.roll)}</p>
+  <div class="scroll"><table style="min-width:320px"><tr><th class="l">বিষয়</th><th>পূর্ণমান</th><th>প্রাপ্ত নম্বর</th></tr>${rows}<tr><th class="l">মোট</th><th>${bd(r.fullTotal)}</th><th>${bd(r.total)}</th></tr></table></div>
+  <p><b>মেধাক্রম: ${bd(r.rank)}</b> <span class="mut">(মোট ${bd(r.count)} জনের মধ্যে)</span></p></div>`;
+}
+async function loadKids(email){
+  try{
+    const q=await getDocs(query(collection(db,"students"),where("guardianEmail","==",email)));
+    if(q.empty){$("kids").innerHTML='<div class="card"><p>আপনার Gmail-এর সাথে কোনো ছাত্র যুক্ত নেই। মাদ্রাসায় যোগাযোগ করুন।</p></div>';return}
+    let h="";
+    for(const d of q.docs){const s=d.data();
+      const r=await getDocs(query(collection(db,"results"),where("studentId","==",d.id),where("guardianEmail","==",email),where("published","==",true)));
+      const L=r.docs.map(x=>x.data()).sort((a,b)=>b.year-a.year||String(a.examName).localeCompare(String(b.examName)));
+      h+=`<h3>${esc(s.name)} <span class="mut">(${esc(s.cls)})</span></h3>`+(L.length?L.map(resultCard).join(""):'<div class="card"><p class="mut">এখনো কোনো ফল ঘোষণা হয়নি।</p></div>');
+    }
+    $("kids").innerHTML=h;
+  }catch(e){msg("ফল লোড করা যায়নি।")}
+}
+
+// ---- অ্যাডমিন: ছাত্র
+async function loadStudents(){
+  const q=await getDocs(collection(db,"students"));stu={};q.docs.forEach(d=>stu[d.id]={id:d.id,...d.data()});renderStudents();
+}
+function renderStudents(){
+  const f=$("s_q").value.trim();
+  const L=Object.values(stu).filter(s=>!f||String(s.name).includes(f)).sort((a,b)=>ci(a.cls)-ci(b.cls)||(a.roll||0)-(b.roll||0));
+  $("s_list").innerHTML=L.length?L.map(s=>`<div class="item"><b>${esc(s.name)}</b> ${s.active===false?'<span class="tag">বন্ধ</span>':""}<br><span class="mut">${esc(s.cls)} · রোল ${bd(s.roll||"")} · পিতা: ${esc(s.father)} · ${esc(s.guardianEmail||"Gmail নেই")}</span>
+  <div class="row" style="margin-top:6px"><button class="alt sm" data-v="${esc(s.id)}">সব পরীক্ষার ফল</button><button class="alt sm" data-a="${esc(s.id)}">${s.active===false?"চালু করুন":"বন্ধ করুন"}</button></div></div>`).join(""):'<p class="mut">কোনো ছাত্র নেই।</p>';
+}
+$("s_q").oninput=renderStudents;
+$("s_add").onclick=async()=>{
+  const n=$("s_n").value.trim(),c=$("s_c").value,r=parseInt($("s_r").value);
+  if(!n||!c||!(r>0))return msg("নাম, শ্রেণি ও রোল দিন।");
+  try{await addDoc(collection(db,"students"),{name:n,father:$("s_f").value.trim(),cls:c,roll:r,guardianEmail:$("s_g").value.trim().toLowerCase(),phone:$("s_p").value.trim(),active:true,createdAt:serverTimestamp()});
+    ["s_n","s_f","s_r","s_g","s_p"].forEach(i=>$(i).value="");msg("ছাত্র যোগ হয়েছে।","okm");loadStudents()}catch(e){msg("যোগ করা যায়নি।")}
+};
+$("s_list").onclick=async e=>{
+  const v=e.target.closest("button[data-v]"),a=e.target.closest("button[data-a]");
+  if(v){const q=await getDocs(query(collection(db,"results"),where("studentId","==",v.dataset.v)));const L=q.docs.map(x=>x.data()).sort((x,y)=>y.year-x.year);
+    $("s_res").innerHTML=L.length?L.map(resultCard).join(""):'<p class="mut">কোনো ফল নেই।</p>'}
+  if(a){const s=stu[a.dataset.a];try{await updateDoc(doc(db,"students",s.id),{active:s.active===false});loadStudents()}catch(err){msg("আপডেট করা যায়নি।")}}
+};
+
+// ---- অ্যাডমিন: পরীক্ষা
+function subRows(){let h="";for(let i=0;i<7;i++)h+=`<div class="fg" style="grid-template-columns:2fr 1fr;gap:0 10px"><input id="sn${i}" placeholder="বিষয় ${bd(i+1)}" maxlength="40"><input id="sf${i}" type="number" min="1" placeholder="পূর্ণমান"></div>`;$("e_subs").innerHTML=h}
+subRows();$("e_y").value=new Date().getFullYear();
+async function loadExams(){
+  const q=await getDocs(collection(db,"exams"));exams={};q.docs.forEach(d=>exams[d.id]={id:d.id,...d.data()});
+  const L=Object.values(exams).sort((a,b)=>b.year-a.year||String(a.name).localeCompare(String(b.name)));
+  $("e_list").innerHTML=L.length?L.map(x=>`<div class="item"><b>${esc(x.name)} ${bd(x.year)}</b> — ${esc(x.cls)} <span class="tag ${x.published?"ok":""}">${x.published?"ঘোষিত":"অঘোষিত"}</span><br><span class="mut">${x.subjects.map(s=>esc(s.n)+" ("+bd(s.f)+")").join(", ")}</span><div class="row" style="margin-top:6px"><button class="alt sm" data-m="${esc(x.id)}">নম্বর বসান</button></div></div>`).join(""):'<p class="mut">কোনো পরীক্ষা নেই।</p>';
+  $("m_e").innerHTML='<option value="">— বেছে নিন —</option>'+L.map(x=>`<option value="${esc(x.id)}">${esc(x.name)} ${bd(x.year)} — ${esc(x.cls)}</option>`).join("");
+}
+$("e_add").onclick=async()=>{
+  const subs=[];for(let i=0;i<7;i++){const n=$("sn"+i).value.trim(),f=Number($("sf"+i).value);if(n&&f>0)subs.push({n,f})}
+  const y=parseInt($("e_y").value);
+  if(!subs.length||!(y>=2000))return msg("কমপক্ষে একটি বিষয় ও পূর্ণমান এবং সাল দিন।");
+  try{await addDoc(collection(db,"exams"),{name:$("e_n").value,year:y,cls:$("e_c").value,subjects:subs,published:false,createdAt:serverTimestamp()});subRows();msg("পরীক্ষা তৈরি হয়েছে।","okm");loadExams()}catch(e){msg("তৈরি করা যায়নি।")}
+};
+$("e_list").onclick=e=>{const b=e.target.closest("button[data-m]");if(b){tab("mk");$("m_e").value=b.dataset.m;openExam()}};
+
+// ---- অ্যাডমিন: নম্বর
+async function openExam(){
+  cur=exams[$("m_e").value];$("m_btns").hidden=!cur;$("m_tb").innerHTML="";$("m_info").textContent="";if(!cur)return;
+  const st=Object.values(stu).filter(s=>s.cls===cur.cls&&s.active!==false).sort((a,b)=>(a.roll||0)-(b.roll||0));
+  const rq=await getDocs(query(collection(db,"results"),where("examId","==",cur.id)));const old={};rq.docs.forEach(d=>old[d.data().studentId]=d.data());
+  $("m_info").textContent=`${cur.cls} — ${bd(st.length)} জন ছাত্র · অবস্থা: ${cur.published?"ঘোষিত":"অঘোষিত"}`;
+  const th=cur.subjects.map(s=>`<th>${esc(s.n)}<br><span class="mut">${bd(s.f)}</span></th>`).join("");
+  $("m_tb").innerHTML=`<tr><th>রোল</th><th class="l">নাম</th>${th}<th>মোট</th></tr>`+st.map(s=>{const o=old[s.id];
+    const ins=cur.subjects.map((x,i)=>`<td><input type="number" min="0" max="${x.f}" step="0.5" data-i="${i}" value="${o&&o.subjects[i]&&o.subjects[i].m!=null?o.subjects[i].m:""}"></td>`).join("");
+    return `<tr data-sid="${esc(s.id)}"><td>${bd(s.roll||"")}</td><td class="l">${esc(s.name)}</td>${ins}<td class="tt">${o?bd(o.total):""}</td></tr>`}).join("");
+}
+$("m_e").onchange=openExam;
+$("m_tb").oninput=e=>{const tr=e.target.closest("tr[data-sid]");if(!tr)return;let t=0;tr.querySelectorAll("input").forEach(i=>{if(i.value!=="")t+=Number(i.value)});tr.querySelector(".tt").textContent=bd(t)};
+async function saveMarks(pub){
+  if(!cur)return;
+  const recs=[];
+  for(const tr of $("m_tb").querySelectorAll("tr[data-sid]")){
+    const ms=cur.subjects.map((s,i)=>{const v=tr.querySelector(`input[data-i="${i}"]`).value.trim();return v===""?null:Number(v)});
+    if(ms.every(m=>m===null))continue;
+    if(ms.some((m,i)=>m!==null&&(isNaN(m)||m<0||m>cur.subjects[i].f)))return msg("কোনো নম্বর পূর্ণমানের বেশি বা ভুল।");
+    recs.push({s:stu[tr.dataset.sid],ms,total:ms.reduce((a,m)=>a+(m||0),0)});
+  }
+  if(!recs.length)return msg("কোনো নম্বর বসানো হয়নি।");
+  const fullTotal=cur.subjects.reduce((a,s)=>a+s.f,0),published=pub===undefined?!!cur.published:pub;
+  const b=writeBatch(db);
+  recs.forEach(r=>{const rank=1+recs.filter(x=>x.total>r.total).length;
+    b.set(doc(db,"results",cur.id+"_"+r.s.id),{studentId:r.s.id,studentName:r.s.name,roll:r.s.roll||0,guardianEmail:r.s.guardianEmail||"",examId:cur.id,examName:cur.name,year:cur.year,cls:cur.cls,
+      subjects:cur.subjects.map((s,i)=>({n:s.n,f:s.f,m:r.ms[i]})),total:r.total,fullTotal,rank,count:recs.length,published,updatedAt:serverTimestamp()})});
+  b.update(doc(db,"exams",cur.id),{published});
+  try{await b.commit();msg(pub===true?"ফল ঘোষণা হয়েছে।":pub===false?"ঘোষণা প্রত্যাহার হয়েছে।":"সংরক্ষণ হয়েছে।","okm");await loadExams();$("m_e").value=cur.id;openExam()}catch(e){msg("সংরক্ষণ করা যায়নি।")}
+}
+$("m_save").onclick=()=>saveMarks();$("m_pub").onclick=()=>saveMarks(true);$("m_unpub").onclick=()=>saveMarks(false);
+
+function tab(t){["st","ex","mk"].forEach(k=>{$("t_"+k).hidden=k!==t});document.querySelectorAll(".tabs button").forEach(b=>b.className=b.dataset.t===t?"on":"alt")}
+document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("button[data-t]");if(b)tab(b.dataset.t)};
+
+const li=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>msg("লগইন করা যায়নি ("+e.code+")"));
+$("login").onclick=li;$("login2").onclick=li;$("logout").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async u=>{
+  isAdmin=!!u&&u.emailVerified&&u.email===ADMIN;
+  $("login").hidden=!!u;$("logout").hidden=!u;$("who").hidden=!u;$("who").textContent=u?u.email:"";
+  $("guest").hidden=!!u;$("parent").hidden=!(u&&!isAdmin);$("admin").hidden=!isAdmin;
+  if(u){await loadClasses();if(isAdmin){await loadStudents();await loadExams()}else if(u.emailVerified)loadKids(u.email.toLowerCase())}
+});
+</script>
+</body>
+</html>
