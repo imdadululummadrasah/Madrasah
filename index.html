@@ -80,7 +80,7 @@ footer h3{font-size:17px;color:var(--gold);margin-bottom:8px}footer p{margin:3px
 <button id="login" class="ghost">Google দিয়ে লগইন</button><span id="who" hidden></span><button id="logout" class="ghost" hidden>লগআউট</button><button id="inst" class="ghost" hidden>অ্যাপ ইনস্টল</button></div></div>
 <nav id="nav"><div class="wrap nv"><a class="brand" href="#top"><img src="icon-192.png" alt=""><span>ইমদাদুল উলুম মাদ্রাসা</span></a>
 <button id="mb" aria-label="মেনু">☰</button>
-<ul id="mn"><li><a href="#aboutsec">পরিচিতি</a></li><li><a href="#admission">ভর্তি</a></li><li><a href="#tsec">শিক্ষকবৃন্দ</a></li><li><a href="#asec">হিসাব</a></li><li><a href="portal.html">ফলাফল</a></li><li><a href="#contact">যোগাযোগ</a></li></ul></div></nav>
+<ul id="mn"><li><a href="#aboutsec">পরিচিতি</a></li><li><a href="#admission">ভর্তি</a></li><li><a href="#tsec">শিক্ষকবৃন্দ</a></li><li><a href="#asec">হিসাব</a></li><li><a href="result.html">ফলাফল</a></li><li><a href="#contact">যোগাযোগ</a></li></ul></div></nav>
 <div id="msg" role="status"></div>
 
 <header class="hero" id="top"><div class="wrap">
@@ -88,7 +88,7 @@ footer h3{font-size:17px;color:var(--gold);margin-bottom:8px}footer p{margin:3px
 <h1 class="up d2">ইমদাদুল উলুম মাদ্রাসা</h1>
 <p class="lead up d3">খিল্লা-পাড়া, চৌদ্দগ্রাম, কুমিল্লা</p>
 <p class="up d3">ভর্তির তারিখ: <b id="hdate">শীঘ্রই জানানো হবে</b></p>
-<div class="btns up d4"><a class="btn gold" href="#apply">অনলাইনে আবেদন করুন</a><a class="btn wa" id="wa1" href="#contact" target="_blank" rel="noopener">WhatsApp-এ জানুন</a></div>
+<div class="btns up d4"><a class="btn gold" href="#apply">অনলাইনে আবেদন করুন</a><a class="btn wa" id="wa1" href="#contact" target="_blank" rel="noopener">WhatsApp-এ জানুন</a><a class="btn" href="result.html" style="background:transparent;border:2px solid #fff">ফলাফল দেখুন</a></div>
 </div></header>
 
 <section class="stats" id="stats" hidden><div class="wrap">
@@ -120,7 +120,6 @@ footer h3{font-size:17px;color:var(--gold);margin-bottom:8px}footer p{margin:3px
 <div><label>পূর্বে কোন শ্রেণি/জামাতে ছিল (না থাকলে "নেই" লিখুন)</label><input id="pc" required maxlength="80"></div>
 <div><label>জন্ম তারিখ</label><input id="b" type="date" required></div>
 <div><label>অভিভাবকের WhatsApp নম্বর</label><input id="p" type="tel" required maxlength="20" pattern="^(\+?88)?01[3-9][0-9]{8}$" title="যেমন: 01XXXXXXXXX" placeholder="01XXXXXXXXX"></div>
-<div><label>অভিভাবকের Gmail (ফল দেখার জন্য, না থাকলে ফাঁকা রাখুন)</label><input id="g" type="email" maxlength="100"></div>
 <div><label>ঠিকানা</label><input id="ad" required maxlength="200"></div>
 </div>
 <div class="row"><button type="submit">আবেদন জমা দিন</button></div>
@@ -156,7 +155,7 @@ footer h3{font-size:17px;color:var(--gold);margin-bottom:8px}footer p{margin:3px
 <footer id="contact"><div class="wrap"><div class="grid">
 <div><h3>ইমদাদুল উলুম মাদ্রাসা</h3><p>খিল্লা-পাড়া, চৌদ্দগ্রাম, কুমিল্লা</p></div>
 <div><h3>যোগাযোগ</h3><p id="fph">—</p><div class="row"><a class="btn wa" id="wa2" href="#contact" target="_blank" rel="noopener">WhatsApp-এ মেসেজ করুন</a></div></div>
-<div><h3>লিংক</h3><p><a href="#admission">ভর্তি তথ্য</a></p><p><a href="#apply">আবেদন</a></p><p><a href="#asec">বার্ষিক হিসাব</a></p><p><a href="portal.html">ফলাফল ও পোর্টাল</a></p></div>
+<div><h3>লিংক</h3><p><a href="#admission">ভর্তি তথ্য</a></p><p><a href="#apply">আবেদন</a></p><p><a href="#asec">বার্ষিক হিসাব</a></p><p><a href="result.html">ফলাফল দেখুন</a></p><p><a href="portal.html">অ্যাডমিন পোর্টাল</a></p></div>
 </div><p id="ios" style="opacity:.8;font-size:14px">iPhone-এ ইনস্টল করতে Safari-তে Share → "Add to Home Screen" চাপুন।</p>
 <p style="opacity:.7;font-size:14px;margin-top:12px">© ইমদাদুল উলুম মাদ্রাসা</p></div></footer>
 <a class="fab" id="fab" href="#contact" target="_blank" rel="noopener" aria-label="WhatsApp" hidden><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.4.7 4.7 1.9 6.600L3 29l7.100-2.300a12.600 12.600 0 0 0 5.900 1.500c6.900 0 12.600-5.600 12.600-12.500S22.900 3 16 3zm0 22.800c-1.900 0-3.700-.5-5.300-1.500l-.4-.2-4.200 1.400 1.400-4.100-.3-.4a10.200 10.200 0 0 1-1.600-5.500C5.600 9.900 10.300 5.300 16 5.300s10.400 4.600 10.400 10.300S21.700 25.800 16 25.800zm5.700-7.600c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.200-.8 1-1 1.200-.4.2-.7.100a8.500 8.500 0 0 1-4.200-3.700c-.3-.6.300-.6.900-1.700.1-.2 0-.4 0-.5s-.7-1.700-1-2.300c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.400 1 2.800 1.200 3c.1.200 2 3.100 4.900 4.300 1.800.8 2.500.8 3.400.7.600-.1 1.900-.8 2.200-1.500s.3-1.400.2-1.500-.3-.2-.6-.4z"/></svg></a>
@@ -232,7 +231,7 @@ async function loadApps(){
       return `<div class="app"><b>${esc(a.name)}</b> <span class="tag">${a.type==="old"?"পুরাতন":"নতুন"}</span> <span class="tag ${esc(a.status)}">${ST[a.status]||""}</span><br>
       পিতা: ${esc(a.father)} · ভর্তি: ${esc(a.cls)} · পূর্বে: ${esc(a.prevClass)} · জন্ম: ${esc(a.dob)}<br>
       ফোন: ${esc(a.phone)}${a.gmail?" · Gmail: "+esc(a.gmail):""}<br>ঠিকানা: ${esc(a.address)}
-      <div class="row"><button class="sm" data-id="${esc(d.id)}" data-s="approved">অনুমোদন</button><button class="alt sm" data-id="${esc(d.id)}" data-s="rejected">বাতিল</button>${w?`<a class="btn wa sm" href="${esc(w)}" target="_blank" rel="noopener" style="padding:3px 10px;font-size:14px">WhatsApp</a>`:""}</div></div>`}).join("");
+      <div class="row"><a class="btn sm" href="portal.html" style="padding:3px 10px;font-size:14px">পোর্টালে অনুমোদন করুন</a>${w?`<a class="btn wa sm" href="${esc(w)}" target="_blank" rel="noopener" style="padding:3px 10px;font-size:14px">WhatsApp</a>`:""}</div></div>`}).join("");
   }catch(e){msg("আবেদন লোড করা যায়নি।")}
 }
 
@@ -248,7 +247,6 @@ onAuthStateChanged(auth,u=>{
 $("f").addEventListener("submit",async e=>{
   e.preventDefault();const v=i=>$(i).value.trim();
   const data={name:v("n"),father:v("fa"),cls:v("c"),type:document.querySelector("input[name=t]:checked").value,prevClass:v("pc"),dob:v("b"),phone:v("p"),address:v("ad"),status:"pending",createdAt:serverTimestamp()};
-  if(v("g"))data.gmail=v("g").toLowerCase();
   try{await addDoc(collection(db,"admissions"),data);e.target.reset();msg("আবেদন জমা হয়েছে। মাদ্রাসা থেকে WhatsApp-এ যোগাযোগ করা হবে।","ok")}
   catch(err){msg("জমা করা যায়নি। তথ্য ঠিক আছে কি না দেখে আবার চেষ্টা করুন।")}
 });
