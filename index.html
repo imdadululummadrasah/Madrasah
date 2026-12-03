@@ -42,7 +42,7 @@ nav{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top
 @keyframes up{to{opacity:1;transform:none}}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .stats{background:var(--bg);margin-top:-36px;position:relative;z-index:2}
-.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px}
 .st{background:var(--card);border:1px solid var(--line);border-bottom:3px solid var(--gold);border-radius:10px;padding:16px;text-align:center;box-shadow:var(--sh)}
 .st b{display:block;font:700 30px "Noto Serif Bengali",serif;color:var(--pri2)}.st span{color:var(--mut)}
 @media(prefers-color-scheme:dark){.st b{color:var(--gold)}}
@@ -109,6 +109,8 @@ footer h3{font-size:17px;color:var(--gold);margin-bottom:8px}footer p{margin:3px
 <article class="tile rv"><div class="art"></div><div class="tb"><h3>যোগাযোগ (WhatsApp)</h3><p id="ph">—</p></div></article>
 </div></div></section>
 
+<section id="csec" class="sec" hidden><div class="wrap"><p class="eb rv">শ্রেণিভিত্তিক</p><h2 class="sh rv">শ্রেণি অনুযায়ী ছাত্রসংখ্যা</h2><div class="grid" id="cg"></div></div></section>
+
 <section id="apply" class="sec alt"><div class="wrap"><p class="eb rv">অনলাইন আবেদন</p><h2 class="sh rv">ভর্তির আবেদন ফরম</h2>
 <form id="f" class="card rv">
 <label>ছাত্রের ধরন</label>
@@ -134,7 +136,7 @@ footer h3{font-size:17px;color:var(--gold);margin-bottom:8px}footer p{margin:3px
 <div class="fg"><div><label>ভর্তির তারিখ</label><input id="s_date" maxlength="100"></div>
 <div><label>শ্রেণি/জামাত (কমা দিয়ে আলাদা করুন)</label><input id="s_cls" maxlength="200"></div>
 <div><label>যোগাযোগের WhatsApp নম্বর</label><input id="s_ph" maxlength="60"></div>
-<div><label>ছাত্র সংখ্যা</label><input id="s_stu" type="number" min="0"></div>
+<div><label>ছাত্র সংখ্যা (পোর্টালে ছাত্র তালিকা থাকলে নিজে নিজে হিসাব হয়)</label><input id="s_stu" type="number" min="0"></div>
 <div><label>শিক্ষক সংখ্যা</label><input id="s_tea" type="number" min="0"></div>
 <div><label>প্রতিষ্ঠার সাল</label><input id="s_fnd" type="number" min="1800" max="2100"></div></div>
 <label>নোটিশ (খালি রাখলে দেখাবে না)</label><textarea id="s_note" rows="2" maxlength="300"></textarea>
@@ -193,6 +195,9 @@ const so=new IntersectionObserver(es=>{if(es[0].isIntersecting){vis=true;if(read
 async function loadSite(){
   try{
     const s=await getDoc(doc(db,"settings","site")),d=s.exists()?s.data():{};
+    let ss={},tcnt=0;try{const t=await getDoc(doc(db,"settings","stats"));if(t.exists())ss=t.data()}catch(e){}try{tcnt=(await getDocs(collection(db,"teachers"))).size}catch(e){}
+    const bc=ss.byClass||{},CL=["প্লে","নার্সারি","প্রথম শ্রেণি","দ্বিতীয় শ্রেণি","তৃতীয় শ্রেণি","চতুর্থ শ্রেণি (উর্দু জামাত)","পঞ্চম শ্রেণি (ফার্সি জামাত)","ষষ্ঠ শ্রেণি (সরফ জামাত)","নাজেরা","হিফজ"].filter(c=>bc[c]>0);
+    $("csec").hidden=!CL.length;$("cg").innerHTML=CL.map(c=>`<article class="tile rv"><div class="tb"><h3>${esc(c)}</h3><p><b>${bd(bc[c])} জন</b></p></div></article>`).join("");
     const sd=d.admissionDate||"শীঘ্রই জানানো হবে";
     $("date").textContent=sd;$("hdate").textContent=sd;
     $("cls").textContent=d.classes||"শীঘ্রই জানানো হবে";
@@ -201,8 +206,8 @@ async function loadSite(){
     $("about").textContent=d.about||"";$("aboutsec").hidden=!d.about;
     $("cl").innerHTML=(d.classes||"").split(",").map(x=>x.trim()).filter(Boolean).map(x=>`<option value="${esc(x)}">`).join("");
     const w=wa(d.phone);["wa1","wa2","fab"].forEach(i=>{$(i).hidden=!w;if(w)$(i).href=w});
-    [["sS",d.statStudents],["sT",d.statTeachers],["sF",d.statFounded]].forEach(([i,v])=>{$(i).dataset.v=v||0;$(i).parentNode.hidden=!v});
-    $("stats").hidden=!(d.statStudents||d.statTeachers||d.statFounded);
+    [["sS",ss.total||d.statStudents],["sT",tcnt||d.statTeachers],["sF",d.statFounded]].forEach(([i,v])=>{$(i).dataset.v=v||0;$(i).parentNode.hidden=!v});
+    $("stats").hidden=!(ss.total||d.statStudents||d.statTeachers||d.statFounded);
     if(isAdmin){$("s_date").value=d.admissionDate||"";$("s_cls").value=d.classes||"";$("s_ph").value=d.phone||"";$("s_note").value=d.notice||"";$("s_about").value=d.about||"";$("s_stu").value=d.statStudents||"";$("s_tea").value=d.statTeachers||"";$("s_fnd").value=d.statFounded||""}
     ready=true;if(vis&&!counted){counted=true;count()}else if(counted)document.querySelectorAll("[data-v]").forEach(e=>{const v=+e.dataset.v;e.textContent=bd(e.dataset.y?v:v.toLocaleString("en"))});
     rv();

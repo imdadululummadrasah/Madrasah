@@ -27,6 +27,7 @@ input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);borde
 .item{border-top:1px solid var(--line);padding:10px 0}.mut{color:var(--mut);font-size:14px}.tag{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:0 6px}.ok{color:var(--ok)}.er{color:var(--bad)}
 ul.l{margin:6px 0;padding-left:20px}
 #msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:92vw;padding:12px 20px;border-radius:10px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);z-index:50;display:none}#msg.show{display:block}#msg.bad{color:var(--bad)}#msg.okm{color:var(--ok)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chip{border:1px solid var(--line);border-radius:20px;padding:2px 12px;font-size:14px}details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;padding:4px 0}
 </style>
 </head>
 <body>
@@ -55,10 +56,16 @@ ul.l{margin:6px 0;padding-left:20px}
 <div id="t_ad" hidden><div class="card"><h3>ভর্তির আবেদন</h3><p class="mut">"ভর্তি নিশ্চিত করুন" চাপলে ছাত্র তালিকায় যুক্ত হয়ে যায় (রোল নম্বর ওই শ্রেণির শেষ রোলের পরেরটা)।</p><div id="a_list"></div></div></div>
 
 <div id="t_st" hidden>
-<div class="card"><h3>ছাত্র যোগ করুন</h3>
+<div class="card"><h3>মোট ছাত্রসংখ্যা</h3><div id="s_sum"></div></div>
+<div class="card"><h3>Excel দিয়ে একসাথে ছাত্র যোগ করুন</h3>
+<p class="mut">প্রতি শ্রেণির জন্য আলাদা শিট: রোল, নাম, পিতার নাম, WhatsApp নম্বর। একই শ্রেণি ও রোল আগে থেকে থাকলে তার তথ্য হালনাগাদ হবে, নতুন হলে যোগ হবে। ছাত্রসংখ্যা ও শ্রেণিভিত্তিক হিসাব নিজে নিজে মিলে যাবে।</p>
+<a class="btn alt" href="student-template.xlsx" download>ছাত্র তালিকার Excel ছক নামান</a>
+<label>আপনার ভরা Excel ফাইল (.xlsx)</label><input id="b_f" type="file" accept=".xlsx">
+<div id="b_pre"></div><div class="row" id="b_btn" hidden><button id="b_go">তালিকায় যোগ করুন</button></div></div>
+<div class="card"><h3>একজন ছাত্র যোগ করুন</h3>
 <div class="fg"><div><label>নাম</label><input id="s_n" maxlength="80"></div><div><label>পিতার নাম</label><input id="s_f" maxlength="80"></div><div><label>শ্রেণি</label><select id="s_c"></select></div><div><label>রোল</label><input id="s_r" type="number" min="1"></div><div><label>WhatsApp নম্বর</label><input id="s_p" type="tel" maxlength="20"></div></div>
 <div class="row"><button id="s_add">যোগ করুন</button></div></div>
-<div class="card"><h3>ছাত্র তালিকা</h3><input id="s_q" placeholder="নাম দিয়ে খুঁজুন"><div id="s_list"></div></div>
+<div class="card"><h3>শ্রেণিভিত্তিক ছাত্র তালিকা</h3><input id="s_q" placeholder="নাম দিয়ে খুঁজুন"><div id="s_list"></div></div>
 </div>
 </section>
 </main>
@@ -67,7 +74,7 @@ ul.l{margin:6px 0;padding-left:20px}
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import{getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import{getFirestore,doc,addDoc,updateDoc,collection,query,getDocs,writeBatch,orderBy,serverTimestamp,deleteField}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import{getFirestore,doc,addDoc,updateDoc,collection,query,getDocs,writeBatch,orderBy,serverTimestamp,deleteField,setDoc}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const ADMIN="imdadululummadrasah2020@gmail.com";
 const firebaseConfig={
@@ -125,6 +132,10 @@ $("u_f").onchange=async e=>{
     const wb=XLSX.read(await f.arrayBuffer(),{type:"array"}),r=parseWB(wb);
     let h=r.out.map(c=>`<li><b>${esc(c.cls)}</b>: ${bd(c.st.length)} জন · বিষয়: ${c.subs.map(s=>esc(s.n)+" ("+bd(s.f)+")").join(", ")}</li>`).join("");
     h=`<p><b class="ok">${bd(r.out.reduce((a,c)=>a+c.st.length,0))} জন ছাত্রের ফল পাওয়া গেছে</b></p><ul class="l">${h}</ul>`;
+    const sx={};Object.values(stu).forEach(x=>sx[x.cls+"|"+x.roll]=x);let nw=0;const mm=[];
+    r.out.forEach(c=>c.st.forEach(s=>{const e=sx[c.cls+"|"+s.roll];if(!e)nw++;else if(norm(e.name)!==norm(s.name))mm.push(`${c.cls}, রোল ${bd(s.roll)}: তালিকায় "${e.name}", ফলের শিটে "${s.name}"`)}));
+    if(nw)h+=`<p class="mut">${bd(nw)} জন ছাত্র তালিকায় নেই, ফল ঘোষণার সময় তালিকায় যোগ হয়ে যাবে।</p>`;
+    if(mm.length)h+=`<p class="er"><b>নামের অমিল (${bd(mm.length)}টি):</b> অভিভাবক ফলের শিটের নাম দিয়েই ফল খুঁজবেন।</p><ul class="l er">${mm.slice(0,20).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
     if(r.errs.length)h+=`<p class="er"><b>${bd(r.errs.length)}টি ভুল (ঠিক করে আবার আপলোড করুন):</b></p><ul class="l er">${r.errs.slice(0,40).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
     $("u_pre").innerHTML=h;
     if(!r.errs.length){parsed=r.out;$("u_btn").hidden=false}
@@ -134,15 +145,15 @@ $("u_pub").onclick=async()=>{
   if(!parsed)return;const key=$("u_n").value,year=parseInt($("u_y").value);if(!(year>=2000))return msg("সাল দিন।");
   const eid=year+"_"+key;$("u_pub").disabled=true;
   try{
-    let b=writeBatch(db),n=0,total=0;
+    let b=writeBatch(db),n=0,total=0;const sx={};Object.values(stu).forEach(x=>sx[x.cls+"|"+x.roll]=x);
     for(const c of parsed)for(const s of c.st){
-      const k=await hk(c.cls,s.roll,s.name);
+      const k=await hk(c.cls,s.roll,s.name);if(!sx[c.cls+"|"+s.roll]){b.set(doc(collection(db,"students")),{name:s.name,father:"",cls:c.cls,roll:Number(s.roll),phone:"",active:true,source:"result",createdAt:serverTimestamp()});sx[c.cls+"|"+s.roll]=1;n++}
       b.set(doc(db,"publicResults",k),{name:s.name,cls:c.cls,roll:Number(s.roll),updatedAt:serverTimestamp(),exams:{[eid]:{examName:ENM[key],year,subjects:c.subs.map((x,j)=>({n:x.n,f:x.f,m:s.ms[j]})),total:s.total,fullTotal:c.subs.reduce((a,x)=>a+x.f,0),rank:s.rank,count:c.st.length}}},{merge:true});
       total++;if(++n>=400){await b.commit();b=writeBatch(db);n=0}
     }
     b.set(doc(db,"examRuns",eid),{name:ENM[key],year,key:Number(key),students:total,classes:parsed.map(c=>({cls:c.cls,count:c.st.length})),published:true,publishedAt:serverTimestamp()});
     await b.commit();
-    msg(`ফল ঘোষণা হয়েছে (${bd(total)} জন)।`,"okm");$("u_f").value="";$("u_pre").innerHTML="";$("u_btn").hidden=true;parsed=null;loadRuns();
+    msg(`ফল ঘোষণা হয়েছে (${bd(total)} জন)।`,"okm");$("u_f").value="";$("u_pre").innerHTML="";$("u_btn").hidden=true;parsed=null;loadRuns();loadStudents();
   }catch(e){msg("ঘোষণা করা যায়নি। আবার চেষ্টা করুন।")}
   $("u_pub").disabled=false;
 };
@@ -185,15 +196,71 @@ $("a_list").onclick=async e=>{
 };
 
 // ---- ছাত্র তালিকা
-async function loadStudents(){const q=await getDocs(collection(db,"students"));stu={};q.docs.forEach(d=>stu[d.id]={id:d.id,...d.data()});renderStudents()}
+async function loadStudents(){const q=await getDocs(collection(db,"students"));stu={};q.docs.forEach(d=>stu[d.id]={id:d.id,...d.data()});renderStudents();syncStats()}
 function renderStudents(){
-  const f=$("s_q").value.trim(),L=Object.values(stu).filter(s=>!f||String(s.name).includes(f)).sort((a,b)=>ci(a.cls)-ci(b.cls)||(a.roll||0)-(b.roll||0));
-  $("s_list").innerHTML=L.length?L.map(s=>`<div class="item"><b>${esc(s.name)}</b> ${s.active===false?'<span class="tag">বন্ধ</span>':""}<br><span class="mut">${esc(s.cls)} · রোল ${bd(s.roll||"")} · পিতা: ${esc(s.father)} · ${esc(s.phone||"")}</span><div class="row" style="margin-top:6px"><button class="alt sm" data-a="${esc(s.id)}">${s.active===false?"চালু করুন":"বন্ধ করুন"}</button></div></div>`).join(""):'<p class="mut">কোনো ছাত্র নেই।</p>';
+  const f=$("s_q").value.trim(),all=Object.values(stu),A=all.filter(s=>s.active!==false),on=A.filter(s=>s.admissionId).length;
+  $("s_sum").innerHTML=`<p><b style="font-size:28px">${bd(A.length)}</b> জন ছাত্র <span class="mut">(অনলাইন ভর্তি: ${bd(on)} · অফলাইন/তালিকা থেকে: ${bd(A.length-on)}${all.length>A.length?" · বন্ধ: "+bd(all.length-A.length):""})</span></p><div class="chips">${CLS.map(c=>`<span class="chip">${esc(c)}: <b>${bd(A.filter(s=>s.cls===c).length)}</b></span>`).join("")}</div>`;
+  const cs=CLS.concat([...new Set(all.map(s=>s.cls))].filter(c=>!CLS.includes(c)));
+  $("s_list").innerHTML=cs.map(c=>{
+    const L=all.filter(s=>s.cls===c&&(!f||String(s.name).includes(f))).sort((a,b)=>(a.roll||0)-(b.roll||0));
+    if(!L.length&&f)return"";
+    return `<details${f?" open":""}><summary><b>${esc(c)}</b> — ${bd(all.filter(s=>s.cls===c&&s.active!==false).length)} জন</summary>${L.length?L.map(s=>`<div class="item"><b>${esc(s.name)}</b> <span class="tag">${s.admissionId?"অনলাইন":"অফলাইন"}</span>${s.active===false?' <span class="tag">বন্ধ</span>':""}<br><span class="mut">রোল ${bd(s.roll||"")} · পিতা: ${esc(s.father||"—")} · ${esc(s.phone||"")}</span><div class="row" style="margin-top:6px"><button class="alt sm" data-a="${esc(s.id)}">${s.active===false?"চালু করুন":"বন্ধ করুন"}</button></div></div>`).join(""):'<p class="mut">কোনো ছাত্র নেই।</p>'}</details>`}).join("");
 }
 $("s_q").oninput=renderStudents;
+let lastStat="";
+async function syncStats(){
+  const A=Object.values(stu).filter(s=>s.active!==false),by={};A.forEach(s=>by[s.cls]=(by[s.cls]||0)+1);
+  const v=JSON.stringify([A.length,CLS.map(c=>by[c]||0)]);if(v===lastStat)return;
+  try{await setDoc(doc(db,"settings","stats"),{total:A.length,byClass:by,updatedAt:serverTimestamp()});lastStat=v}catch(e){}
+}
+// ---- Excel থেকে একসাথে ছাত্র
+let bparsed=null;
+function parseStu(wb){
+  const out=[],errs=[];
+  wb.SheetNames.forEach(sn=>{
+    const cls=sn.trim();if(cls==="নির্দেশিকা")return;
+    if(!CLS.includes(cls)){errs.push(`শিটের নাম "${sn}" কোনো শ্রেণির নামের সাথে মেলেনি (শিটের নাম বদলাবেন না)`);return}
+    const rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:"",blankrows:false}),seen=new Set();
+    rows.slice(1).forEach((r,k)=>{
+      const rl=toEn(r[0]),name=String(r[1]||"").trim();if(!rl&&!name)return;
+      const roll=parseInt(rl,10);
+      if(!name||isNaN(roll)||roll<1){errs.push(`${cls}, সারি ${bd(k+2)}: রোল বা নাম নেই`);return}
+      if(seen.has(roll)){errs.push(`${cls}: রোল ${bd(roll)} দুবার আছে`);return}seen.add(roll);
+      out.push({cls,roll,name,father:String(r[2]||"").trim(),phone:toEn(r[3]||"").replace(/\s/g,"")});
+    });
+  });
+  if(!out.length&&!errs.length)errs.push("কোনো ছাত্রের তথ্য পাওয়া যায়নি।");
+  return{out,errs};
+}
+$("b_f").onchange=async e=>{
+  bparsed=null;$("b_btn").hidden=true;$("b_pre").innerHTML="";const f=e.target.files[0];if(!f)return;
+  try{
+    const r=parseStu(XLSX.read(await f.arrayBuffer(),{type:"array"})),idx={};Object.values(stu).forEach(x=>idx[x.cls+"|"+x.roll]=x);
+    const nw=r.out.filter(x=>!idx[x.cls+"|"+x.roll]).length;
+    let h=`<p><b class="ok">${bd(r.out.length)} জনের তথ্য পাওয়া গেছে</b> <span class="mut">(নতুন: ${bd(nw)} · হালনাগাদ: ${bd(r.out.length-nw)})</span></p><ul class="l">${CLS.map(c=>{const n=r.out.filter(x=>x.cls===c).length;return n?`<li>${esc(c)}: ${bd(n)} জন</li>`:""}).join("")}</ul>`;
+    if(r.errs.length)h+=`<p class="er"><b>${bd(r.errs.length)}টি ভুল (ঠিক করে আবার আপলোড করুন):</b></p><ul class="l er">${r.errs.slice(0,40).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+    $("b_pre").innerHTML=h;if(!r.errs.length){bparsed=r.out;$("b_btn").hidden=false}
+  }catch(err){msg("ফাইল পড়া যায়নি। .xlsx ফাইল দিন।")}
+};
+$("b_go").onclick=async()=>{
+  if(!bparsed)return;$("b_go").disabled=true;
+  try{
+    let b=writeBatch(db),n=0,add=0,upd=0;const idx={};Object.values(stu).forEach(x=>idx[x.cls+"|"+x.roll]=x);
+    for(const r of bparsed){
+      const ex=idx[r.cls+"|"+r.roll];
+      if(ex){b.update(doc(db,"students",ex.id),{name:r.name,father:r.father||ex.father||"",phone:r.phone||ex.phone||""});upd++}
+      else{b.set(doc(collection(db,"students")),{name:r.name,father:r.father,cls:r.cls,roll:r.roll,phone:r.phone,active:true,source:"offline",createdAt:serverTimestamp()});add++}
+      if(++n>=400){await b.commit();b=writeBatch(db);n=0}
+    }
+    await b.commit();msg(`সম্পন্ন: নতুন ${bd(add)} জন, হালনাগাদ ${bd(upd)} জন।`,"okm");
+    $("b_f").value="";$("b_pre").innerHTML="";$("b_btn").hidden=true;bparsed=null;await loadStudents();
+  }catch(e){msg("যোগ করা যায়নি। আবার চেষ্টা করুন।")}
+  $("b_go").disabled=false;
+};
+
 $("s_add").onclick=async()=>{
-  const n=$("s_n").value.trim(),r=parseInt($("s_r").value);if(!n||!(r>0))return msg("নাম ও রোল দিন।");
-  try{await addDoc(collection(db,"students"),{name:n,father:$("s_f").value.trim(),cls:$("s_c").value,roll:r,phone:$("s_p").value.trim(),active:true,createdAt:serverTimestamp()});["s_n","s_f","s_r","s_p"].forEach(i=>$(i).value="");msg("যোগ হয়েছে।","okm");loadStudents()}catch(e){msg("যোগ করা যায়নি।")}
+  const n=$("s_n").value.trim(),r=parseInt($("s_r").value);if(!n||!(r>0))return msg("নাম ও রোল দিন।");if(Object.values(stu).some(x=>x.cls===$("s_c").value&&x.roll===r))return msg("এই শ্রেণিতে এই রোল আগে থেকেই আছে।");
+  try{await addDoc(collection(db,"students"),{name:n,father:$("s_f").value.trim(),cls:$("s_c").value,roll:r,phone:$("s_p").value.trim(),active:true,source:"offline",createdAt:serverTimestamp()});["s_n","s_f","s_r","s_p"].forEach(i=>$(i).value="");msg("যোগ হয়েছে।","okm");loadStudents()}catch(e){msg("যোগ করা যায়নি।")}
 };
 $("s_list").onclick=async e=>{const a=e.target.closest("button[data-a]");if(!a)return;const s=stu[a.dataset.a];try{await updateDoc(doc(db,"students",s.id),{active:s.active===false});loadStudents()}catch(err){msg("আপডেট করা যায়নি।")}};
 
