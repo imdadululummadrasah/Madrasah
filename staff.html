@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>শিক্ষক ও বেতন | ইমদাদুল উলুম মাদ্রাসা</title>
+<meta name="theme-color" content="#0f3d2a">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f3;--card:#fff;--ink:#17261d;--mut:#5d6b62;--line:#dfe5e0;--pri:#0f3d2a;--pri2:#165a3d;--prifg:#fff;--gold:#c8a24a;--bad:#b3261e;--ok:#17663a;--sh:0 8px 24px rgba(15,61,42,.10);color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1511;--card:#18211b;--ink:#e8efe9;--mut:#9fb0a4;--line:#2b3a30;--pri:#0a2a1d;--pri2:#0f3d2a;--ok:#5fd08b;--bad:#ff8a80;--sh:0 8px 24px rgba(0,0,0,.4);color-scheme:dark}}
+[hidden]{display:none!important}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Hind Siliguri","Noto Sans Bengali","Nirmala UI",system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:"Noto Serif Bengali","Hind Siliguri",serif;line-height:1.3;margin:0 0 10px}a{color:inherit}
+.top{background:var(--pri);color:var(--prifg);font-size:14px;padding:calc(8px + env(safe-area-inset-top)) 0 8px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{flex:1}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:9px 16px;background:var(--pri);color:var(--prifg);font-weight:600;transition:transform .2s}button:hover{transform:translateY(-2px)}
+button.ghost{background:transparent;color:inherit;border:1px solid currentColor;padding:2px 10px;font-weight:400;font-size:14px}
+button.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}button.sm{padding:3px 10px;font-size:14px}button.gold{background:var(--gold);color:#1c1608}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0;box-shadow:var(--sh);animation:up .5s}@keyframes up{from{opacity:0;transform:translateY(14px)}}
+label{display:block;font-size:14px;color:var(--mut);margin:10px 0 3px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.tabs{display:flex;gap:8px;margin:16px 0 0;flex-wrap:wrap}.tabs button.on{background:var(--gold);color:#1c1608}.tabs button:not(.on){background:transparent;color:var(--ink);border:1px solid var(--line)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.kp div{background:var(--card);border:1px solid var(--line);border-bottom:3px solid var(--gold);border-radius:10px;padding:12px;text-align:center}
+.kp b{display:block;font:700 22px "Noto Serif Bengali",serif}.kp span{color:var(--mut);font-size:14px}
+.in{color:var(--ok)}.out{color:var(--bad)}.mut{color:var(--mut);font-size:14px}.tag{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:320px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--mut);font-weight:500;font-size:14px}td.l,th.l{text-align:left}
+.le{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:10px 0}.le .am{font-weight:600;white-space:nowrap;text-align:right}
+.bt{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:3px}.bt i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--pri2));width:0;transition:width 1s}
+#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:92vw;padding:12px 20px;border-radius:10px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);z-index:50;display:none}#msg.show{display:block}#msg.bad{color:var(--bad)}#msg.okm{color:var(--ok)}
+.seg{display:flex;gap:10px}.seg label{flex:1;margin:0;border:1px solid var(--line);border-radius:8px;padding:9px;text-align:center;color:var(--ink);cursor:pointer}.seg input{position:absolute;opacity:0;width:0}.seg label:has(input:checked){background:var(--pri);color:var(--prifg)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap bar"><a href="./">← মূল সাইট</a><a href="portal.html">পোর্টাল</a><a href="hisab.html">হিসাবের খাতা</a><span class="sp"></span><button id="login" class="ghost">Google দিয়ে লগইন</button><span id="who" hidden></span><button id="logout" class="ghost" hidden>লগআউট</button></div></div>
+<main class="wrap">
+<h1 style="margin-top:20px">শিক্ষক ও বেতন</h1>
+<div id="msg" role="status"></div>
+<section id="guest" class="card"><p>এই পাতা শুধু মাদ্রাসার অ্যাডমিন Gmail-এর জন্য। লগইন করুন।</p></section>
+<section id="denied" class="card" hidden><p>এই পাতা দেখার অনুমতি আপনার নেই।</p></section>
+
+<section id="app" hidden>
+<div class="tabs" id="tabs"><button data-t="s" class="on">মাসিক বেতন</button><button data-t="t">শিক্ষক ও তথ্য</button><button data-t="x">Excel ও ব্যাকআপ</button></div>
+
+<div id="t_s">
+<div class="card"><div class="row" style="margin:0 0 10px"><h3 style="margin:0">মাসিক বেতন</h3><span class="sp"></span><input type="month" id="s_m" style="width:auto"></div>
+<div class="kp"><div><b id="k_t">০</b><span>শিক্ষক</span></div><div><b id="k_s">০</b><span>মাসের মোট বেতন</span></div><div><b id="k_p" class="in">০</b><span>পরিশোধ</span></div><div><b id="k_d" class="out">০</b><span>বাকি</span></div></div></div>
+<div class="card" id="pay" hidden><h3 id="p_h">বেতন দিন</h3>
+<div class="fg"><div><label>টাকা</label><input id="p_a" type="number" min="1" inputmode="decimal"></div><div><label>পরিশোধের তারিখ</label><input id="p_d" type="date"></div><div><label>কোন ফান্ড থেকে</label><select id="p_f"></select></div><div><label>মন্তব্য (ঐচ্ছিক)</label><input id="p_n" maxlength="150"></div></div>
+<div class="row"><button id="p_go">পরিশোধ করুন ও খাতায় তুলুন</button><button id="p_x" class="alt">বাতিল</button></div>
+<p class="mut">পরিশোধ করলে হিসাবের খাতায় "শিক্ষকদের বেতন" খরচ নিজে নিজে উঠে যায়।</p></div>
+<div class="card"><div id="s_list"></div>
+<div class="row"><select id="b_f" style="width:auto"></select><input type="date" id="b_d" style="width:auto"><button id="b_go" class="gold">এই মাসের সব বাকি বেতন দিন</button></div>
+<p class="mut">সবার বাকি বেতন একসাথে পরিশোধ হবে এবং প্রত্যেকের নামে আলাদা এন্ট্রি খাতায় উঠবে। নিশ্চিত করতে বোতামটা দুবার চাপুন।</p></div>
+</div>
+
+<div id="t_t" hidden>
+<div class="card"><h3>নতুন শিক্ষক যোগ করুন</h3>
+<p class="mut">নাম, পদবি ও যোগ্যতা সাইটে সবাই দেখবে। বাকি তথ্য ও বেতন শুধু অ্যাডমিন দেখবেন।</p>
+<div class="fg"><div><label>নাম</label><input id="a_n" maxlength="80"></div><div><label>পদবি</label><input id="a_d" maxlength="80"></div><div><label>যোগ্যতা (ঐচ্ছিক)</label><input id="a_q" maxlength="100"></div>
+<div><label>পিতার নাম</label><input id="a_f" maxlength="80"></div><div><label>মোবাইল/WhatsApp</label><input id="a_p" type="tel" maxlength="20"></div><div><label>মাসিক বেতন (টাকা)</label><input id="a_s" type="number" min="0"></div></div>
+<label>ঠিকানা</label><input id="a_a" maxlength="200"><label>যোগদানের তারিখ</label><input id="a_j" type="date">
+<div class="row"><button id="a_go">শিক্ষক যোগ করুন</button></div></div>
+<div class="card"><h3>শিক্ষকের তালিকা</h3><div id="t_list"></div></div>
+<div class="card" id="det" hidden><h3 id="dt_h"></h3>
+<div class="fg"><div><label>পিতার নাম</label><input id="d_f" maxlength="80"></div><div><label>মোবাইল/WhatsApp</label><input id="d_p" type="tel" maxlength="20"></div><div><label>যোগদানের তারিখ</label><input id="d_j" type="date"></div><div><label>মাসিক বেতন (টাকা) — বদলালে এই মাস থেকে কার্যকর, আগের মাসের হিসাব বদলায় না</label><input id="d_s" type="number" min="0"></div></div>
+<label>ঠিকানা</label><input id="d_a" maxlength="200"><label>মন্তব্য</label><input id="d_m" maxlength="300">
+<div class="row"><button id="d_save">সংরক্ষণ করুন</button><button id="d_left" class="alt">চাকরি শেষ (সাইট থেকে সরান)</button><button id="d_x" class="alt">বন্ধ করুন</button></div>
+<h3 style="margin-top:20px">বেতনের ইতিহাস</h3><div id="d_hist"></div></div>
+</div>
+
+<div id="t_x" hidden>
+<div class="card"><h3>ব্যাকআপ</h3><p class="mut">সব শিক্ষকের তথ্য ও বেতন পরিশোধের ইতিহাস Excel-এ নামিয়ে নিরাপদ জায়গায় রাখুন। এতে ব্যক্তিগত তথ্য আছে, তাই ফাইলটা অন্য কাউকে দেবেন না।</p><div class="row"><button id="x_ex">Excel-এ নামান</button></div></div>
+</div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import{getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import{getFirestore,doc,collection,getDocs,setDoc,deleteDoc,writeBatch,query,orderBy,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const ADMIN="imdadululummadrasah2020@gmail.com";
+const firebaseConfig={
+  apiKey:"AIzaSyDrp0KolQijl6Y6dN6wk2PBWLOahsb0OPE",
+  authDomain:"imdadul-ulum.firebaseapp.com",
+  projectId:"imdadul-ulum",
+  storageBucket:"imdadul-ulum.firebasestorage.app",
+  messagingSenderId:"895364403233",
+  appId:"1:895364403233:web:aeaa19a44b81759eb41360"
+};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const $=i=>document.getElementById(i);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bd=s=>String(s).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const fm=n=>Number(n||0).toLocaleString("bn-BD",{maximumFractionDigits:2});
+const today=()=>new Date().toISOString().slice(0,10);
+const CAT="শিক্ষকদের বেতন",FUNDS=["সাধারণ ফান্ড","যাকাত ফান্ড","ফিতরা ফান্ড","সদকা ফান্ড","চামড়া ফান্ড","নির্মাণ ফান্ড"];
+let T={},S={},P=[],M={},me="",mt,payFor=null,detId=null;
+function msg(t,k){const m=$("msg");m.textContent=t;m.className="show "+(k||"bad");clearTimeout(mt);mt=setTimeout(()=>m.className="",7000)}
+const fo=FUNDS.map(f=>`<option>${esc(f)}</option>`).join("");$("p_f").innerHTML=fo;$("b_f").innerHTML=fo;
+$("s_m").value=today().slice(0,7);$("p_d").value=today();$("b_d").value=today();
+const locked=d=>!!(M[d.slice(0,7)]&&M[d.slice(0,7)].locked);
+const ids=()=>Object.keys(T).filter(i=>!(S[i]&&S[i].active===false));
+const sal=i=>Number((S[i]||{}).salary)||0;
+const salFor=(i,ym)=>{const h=(S[i]||{}).sh;if(!h)return sal(i);const k=Object.keys(h).filter(x=>x<=ym).sort().pop();return k?Number(h[k])||0:sal(i)};
+const net=(i,ym)=>P.reduce((t,p)=>p.staffId===i&&p.ym===ym?t+(p.corrects?-p.amount:p.amount):t,0);
+async function log(action,detail){try{const b=writeBatch(db);b.set(doc(collection(db,"ledgerLog")),{action,detail,by:me,at:serverTimestamp()});await b.commit()}catch(e){}}
+
+async function load(){
+  const[t,s,p,m]=await Promise.all([getDocs(query(collection(db,"teachers"),orderBy("createdAt","asc"))),getDocs(collection(db,"staff")),getDocs(collection(db,"salaryPayments")),getDocs(collection(db,"ledgerMonths"))]);
+  T={};t.docs.forEach(d=>T[d.id]=d.data());S={};s.docs.forEach(d=>S[d.id]=d.data());
+  P=p.docs.map(d=>({id:d.id,...d.data()}));M={};m.docs.forEach(d=>M[d.id]=d.data());render();
+}
+function render(){
+  const ym=$("s_m").value,L=ids();let ts=0,tp=0,td=0;
+  $("s_list").innerHTML=L.length?L.map(i=>{const s=salFor(i,ym),p=net(i,ym),d=Math.max(0,s-p);ts+=s;tp+=p;td+=d;
+    return `<div class="le"><div><b>${esc(T[i].name)}</b> <span class="mut">${esc(T[i].designation)}</span><div class="mut">বেতন ${fm(s)} · পরিশোধ ${fm(p)} · <b class="${d?"out":"in"}">${d?"বাকি "+fm(d):(s?"পরিশোধিত":"বেতন ঠিক করা নেই")}</b></div></div><div>${s&&d?`<button class="sm" data-pay="${esc(i)}">বেতন দিন</button>`:""}</div></div>`}).join(""):'<p class="mut">কোনো শিক্ষক নেই। "শিক্ষক ও তথ্য" ট্যাব থেকে যোগ করুন।</p>';
+  $("k_t").textContent=bd(L.length);$("k_s").textContent=fm(ts);$("k_p").textContent=fm(tp);$("k_d").textContent=fm(td);
+  $("t_list").innerHTML=L.length?L.map(i=>{const t=T[i];return `<div class="le"><div><b>${esc(t.name)}</b> <span class="mut">${esc(t.designation)}</span>${S[i]?"":' <span class="tag">তথ্য নেই</span>'}<div class="mut">${S[i]&&S[i].phone?esc(S[i].phone)+" · ":""}বেতন ${fm(sal(i))}</div></div><div><button class="alt sm" data-det="${esc(i)}">তথ্য ও ইতিহাস</button></div></div>`}).join(""):'<p class="mut">কোনো শিক্ষক নেই।</p>';
+  if(detId)showDet(detId);
+}
+$("s_m").onchange=render;
+$("tabs").onclick=e=>{const b=e.target.closest("button[data-t]");if(!b)return;document.querySelectorAll("#tabs button").forEach(x=>x.className=x===b?"on":"");["s","t","x"].forEach(k=>$("t_"+k).hidden=k!==b.dataset.t)};
+
+// বেতন দেওয়া (খাতার সাথে সংযুক্ত)
+async function pay(list,ym,date,fund,note){
+  if(locked(date))return msg("এই তারিখের মাস হিসাবের খাতায় লক করা, অন্য তারিখ দিন।"),false;
+  const b=writeBatch(db);let tot=0;
+  list.forEach(({id,amount})=>{const name=T[id].name,lr=doc(collection(db,"ledger"));tot+=amount;
+    b.set(lr,{date,ym:date.slice(0,7),desc:`বেতন: ${name} (${ym})`,cat:CAT,fund,type:"out",amount,by:me,createdAt:serverTimestamp(),src:"salary"});
+    b.set(doc(collection(db,"salaryPayments")),{staffId:id,name,ym,amount,paidDate:date,note:note||"",fund,ledgerRef:lr.id,by:me,createdAt:serverTimestamp()})});
+  b.set(doc(collection(db,"ledgerLog")),{action:"বেতন পরিশোধ",detail:`${ym} · ${list.length} জন · মোট ${tot}`,by:me,at:serverTimestamp()});
+  try{await b.commit();return true}catch(e){msg("পরিশোধ করা যায়নি। আবার চেষ্টা করুন।");return false}
+}
+$("s_list").onclick=e=>{const b=e.target.closest("button[data-pay]");if(!b)return;payFor=b.dataset.pay;const i=payFor,d=Math.max(0,salFor(i,$("s_m").value)-net(i,$("s_m").value));
+  $("p_h").textContent=`বেতন দিন: ${T[i].name} (${bd($("s_m").value)})`;$("p_a").value=d;$("pay").hidden=false;$("pay").scrollIntoView({behavior:"smooth"})};
+$("p_x").onclick=()=>{$("pay").hidden=true;payFor=null};
+$("p_go").onclick=async()=>{
+  const a=Number($("p_a").value),d=$("p_d").value;if(!payFor||!(a>0)||!d)return msg("টাকা ও তারিখ দিন।");
+  if(await pay([{id:payFor,amount:a}],$("s_m").value,d,$("p_f").value,$("p_n").value.trim())){$("pay").hidden=true;payFor=null;$("p_n").value="";msg("পরিশোধ হয়েছে ও খাতায় উঠেছে।","okm");await load()}
+};
+$("b_go").onclick=async()=>{
+  const ym=$("s_m").value,list=ids().map(i=>({id:i,amount:Math.max(0,salFor(i,ym)-net(i,ym))})).filter(x=>x.amount>0);
+  if(!list.length)return msg("এই মাসে কারও বেতন বাকি নেই।");
+  const b=$("b_go"),tot=list.reduce((a,x)=>a+x.amount,0);
+  if(b.dataset.arm!==ym){b.dataset.arm=ym;b.textContent=`${bd(list.length)} জনকে মোট ${fm(tot)} টাকা দেবেন? আবার চাপুন`;return}
+  b.dataset.arm="";b.textContent="এই মাসের সব বাকি বেতন দিন";
+  if(await pay(list,ym,$("b_d").value,$("b_f").value,"")){msg("সবার বেতন পরিশোধ হয়েছে ও খাতায় উঠেছে।","okm");await load()}
+};
+
+// শিক্ষক যোগ ও তথ্য
+$("a_go").onclick=async()=>{
+  const v=i=>$(i).value.trim(),n=v("a_n"),d=v("a_d");if(!n||!d)return msg("নাম ও পদবি দিন।");
+  const tr=doc(collection(db,"teachers")),b=writeBatch(db);
+  b.set(tr,{name:n,designation:d,qual:v("a_q"),createdAt:serverTimestamp()});
+  b.set(doc(db,"staff",tr.id),{father:v("a_f"),phone:v("a_p"),address:v("a_a"),joined:v("a_j"),salary:Number($("a_s").value)||0,sh:{"0000-00":Number($("a_s").value)||0},note:"",active:true});
+  try{await b.commit();await log("শিক্ষক যোগ",n);["a_n","a_d","a_q","a_f","a_p","a_s","a_a","a_j"].forEach(i=>$(i).value="");msg("শিক্ষক যোগ হয়েছে।","okm");await load()}catch(e){msg("যোগ করা যায়নি।")}
+};
+function showDet(i){
+  detId=i;const s=S[i]||{};$("det").hidden=false;$("dt_h").textContent=T[i]?T[i].name+" — "+T[i].designation:"";
+  $("d_f").value=s.father||"";$("d_p").value=s.phone||"";$("d_j").value=s.joined||"";$("d_s").value=s.salary||"";$("d_a").value=s.address||"";$("d_m").value=s.note||"";
+  const H=P.filter(p=>p.staffId===i).sort((a,b)=>String(b.paidDate).localeCompare(String(a.paidDate))),fixed=new Set(P.filter(p=>p.corrects).map(p=>p.corrects));
+  $("d_hist").innerHTML=H.length?H.map(p=>`<div class="le"><div><b>${esc(bd(p.ym))}</b> ${p.corrects?'<span class="tag">সংশোধনী</span>':""}${fixed.has(p.id)?'<span class="tag">সংশোধিত</span>':""}<div class="mut">${esc(bd(p.paidDate))}${p.note?" · "+esc(p.note):""}</div>${!p.corrects&&!fixed.has(p.id)?`<button class="alt sm" data-fx="${esc(p.id)}" style="margin-top:4px">সংশোধন (বাতিল)</button>`:""}</div><div class="am ${p.corrects?"in":"out"}">${p.corrects?"+":"−"} ${fm(p.amount)}</div></div>`).join(""):'<p class="mut">কোনো পরিশোধ নেই।</p>';
+}
+$("t_list").onclick=e=>{const b=e.target.closest("button[data-det]");if(b){showDet(b.dataset.det);$("det").scrollIntoView({behavior:"smooth"})}};
+$("d_x").onclick=()=>{detId=null;$("det").hidden=true};
+$("d_save").onclick=async()=>{
+  if(!detId)return;const v=i=>$(i).value.trim(),old=sal(detId),ns=Number($("d_s").value)||0,sh={...((S[detId]||{}).sh||{"0000-00":old})};if(old===0)sh["0000-00"]=ns;else if(old!==ns)sh[today().slice(0,7)]=ns;
+  try{await setDoc(doc(db,"staff",detId),{father:v("d_f"),phone:v("d_p"),address:v("d_a"),joined:v("d_j"),salary:ns,sh,note:v("d_m"),active:true});
+    await log("শিক্ষকের তথ্য হালনাগাদ",T[detId].name+(old!==ns?` · বেতন ${old} → ${ns} (${today().slice(0,7)} মাস থেকে)`:""));msg("সংরক্ষণ হয়েছে।","okm");await load()}catch(e){msg("সংরক্ষণ করা যায়নি।")}
+};
+$("d_left").onclick=async()=>{
+  const b=$("d_left");if(!detId)return;if(b.dataset.arm!==detId){b.dataset.arm=detId;b.textContent="নিশ্চিত? (সাইট থেকে সরে যাবে, ইতিহাস থাকবে)";return}
+  b.dataset.arm="";b.textContent="চাকরি শেষ (সাইট থেকে সরান)";const i=detId,n=T[i].name,wb=writeBatch(db);
+  wb.delete(doc(db,"teachers",i));wb.set(doc(db,"staff",i),{...(S[i]||{}),active:false,left:today(),publicName:n,publicDesignation:T[i].designation});
+  try{await wb.commit();await log("চাকরি শেষ",n);detId=null;$("det").hidden=true;msg("সাইটের তালিকা থেকে সরানো হয়েছে।","okm");await load()}catch(e){msg("করা যায়নি।")}
+};
+$("d_hist").onclick=async e=>{
+  const b=e.target.closest("button[data-fx]");if(!b)return;const p=P.find(x=>x.id===b.dataset.fx);if(!p)return;
+  if(b.dataset.arm!==p.id){b.dataset.arm=p.id;b.textContent="নিশ্চিত? (উল্টো এন্ট্রি হবে)";return}
+  const d=today();if(locked(d))return msg("এই মাস হিসাবের খাতায় লক করা।");
+  const lr=doc(collection(db,"ledger")),wb=writeBatch(db);
+  wb.set(lr,{date:d,ym:d.slice(0,7),desc:`সংশোধন (বাতিল): বেতন ${p.name} (${p.ym})`,cat:CAT,fund:p.fund||"সাধারণ ফান্ড",type:"in",amount:p.amount,by:me,createdAt:serverTimestamp(),corrects:p.ledgerRef,src:"salary"});
+  wb.set(doc(collection(db,"salaryPayments")),{staffId:p.staffId,name:p.name,ym:p.ym,amount:p.amount,paidDate:d,note:"সংশোধন",fund:p.fund||"সাধারণ ফান্ড",ledgerRef:lr.id,corrects:p.id,by:me,createdAt:serverTimestamp()});
+  wb.set(doc(collection(db,"ledgerLog")),{action:"বেতন সংশোধন",detail:`${p.name} · ${p.ym} · ${p.amount}`,by:me,at:serverTimestamp()});
+  try{await wb.commit();msg("পরিশোধ বাতিল হয়েছে (উল্টো এন্ট্রি খাতায় উঠেছে)।","okm");await load()}catch(err){msg("সংশোধন করা যায়নি।")}
+};
+$("x_ex").onclick=()=>{
+  const wb=XLSX.utils.book_new(),all=Object.keys(S).concat(Object.keys(T).filter(i=>!S[i]));
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["নাম","পদবি","যোগ্যতা","পিতার নাম","মোবাইল","ঠিকানা","যোগদান","মাসিক বেতন","অবস্থা","মন্তব্য"],...all.map(i=>{const t=T[i]||{name:(S[i]||{}).publicName,designation:(S[i]||{}).publicDesignation},s=S[i]||{};return[t.name||"",t.designation||"",t.qual||"",s.father||"",s.phone||"",s.address||"",s.joined||"",s.salary||0,s.active===false?"চাকরি শেষ":"চলমান",s.note||""]})]),"শিক্ষক");
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["মাস","নাম","টাকা","তারিখ","ধরন","মন্তব্য","কে"],...P.sort((a,b)=>String(a.paidDate).localeCompare(String(b.paidDate))).map(p=>[p.ym,p.name,p.amount,p.paidDate,p.corrects?"সংশোধনী":"পরিশোধ",p.note||"",p.by||""])]),"বেতন");
+  XLSX.writeFile(wb,"madrasa-staff-backup-"+today()+".xlsx");
+};
+
+const li=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>msg("লগইন করা যায়নি ("+e.code+")"));
+$("login").onclick=li;$("logout").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async u=>{
+  const ok=!!u&&u.emailVerified&&u.email===ADMIN;me=ok?u.email:"";
+  $("login").hidden=!!u;$("logout").hidden=!u;$("who").hidden=!u;$("who").textContent=u?u.email:"";
+  $("guest").hidden=!!u;$("denied").hidden=!(u&&!ok);$("app").hidden=!ok;
+  if(ok){try{await load()}catch(e){msg("তথ্য লোড করা যায়নি।")}}
+});
+</script>
+</body>
+</html>
