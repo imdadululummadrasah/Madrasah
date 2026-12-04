@@ -131,7 +131,7 @@ footer h3{font-size:17px;color:var(--gold);margin-bottom:8px}footer p{margin:3px
 
 <section id="asec" class="sec alt" hidden><div class="wrap"><p class="eb rv">স্বচ্ছতা</p><h2 class="sh rv">বার্ষিক হিসাবের সারসংক্ষেপ</h2><div class="grid" id="al"></div></div></section>
 
-<section id="admin" class="sec" hidden><div class="wrap"><p class="eb">অ্যাডমিন প্যানেল</p><h2 class="sh">ব্যবস্থাপনা</h2>
+<section id="admin" class="sec" hidden><div class="wrap"><p class="eb">অ্যাডমিন প্যানেল</p><h2 class="sh">ব্যবস্থাপনা</h2><div class="row" style="margin:-8px 0 14px"><a class="btn" href="portal.html">ছাত্র, ফল ও আবেদন</a><a class="btn" href="hisab.html">হিসাবের খাতা</a></div>
 <div class="card"><h3>সাইটের তথ্য</h3>
 <div class="fg"><div><label>ভর্তির তারিখ</label><input id="s_date" maxlength="100"></div>
 <div><label>শ্রেণি/জামাত (কমা দিয়ে আলাদা করুন)</label><input id="s_cls" maxlength="200"></div>
@@ -146,12 +146,8 @@ footer h3{font-size:17px;color:var(--gold);margin-bottom:8px}footer p{margin:3px
 <div class="fg"><div><label>নাম</label><input id="t_n" maxlength="80"></div><div><label>পদবি</label><input id="t_d" maxlength="80"></div><div><label>যোগ্যতা (ঐচ্ছিক)</label><input id="t_q" maxlength="100"></div></div>
 <div class="row"><button id="t_add">যোগ করুন</button></div>
 <p class="mut">শিক্ষকের তালিকা "শিক্ষকবৃন্দ" অংশে সবাই দেখবে। এখানে বেতন বা ব্যক্তিগত তথ্য রাখা হয় না।</p></div>
-<div class="card"><h3>বার্ষিক হিসাব প্রকাশ</h3>
-<div class="fg"><div><label>সাল</label><input id="a_y" type="number" min="2000" max="2100"></div><div><label>মোট আয় (টাকা)</label><input id="a_i" type="number" min="0"></div><div><label>মোট ব্যয় (টাকা)</label><input id="a_x" type="number" min="0"></div></div>
-<label>মন্তব্য (ঐচ্ছিক)</label><textarea id="a_n" rows="2" maxlength="500"></textarea>
-<div class="row"><button id="a_save">প্রকাশ করুন</button></div>
-<p class="mut">একই সাল আবার প্রকাশ করলে আগেরটা বদলে যায়। পরের ধাপে এটা ক্যাশবুক থেকে নিজে নিজে তৈরি হবে।</p></div>
-<div class="card"><h3>ভর্তির আবেদন</h3><div id="apps"></div></div>
+<div class="card"><h3>বার্ষিক হিসাব</h3><p class="mut">বার্ষিক সারসংক্ষেপ এখন শুধু <a href="hisab.html">হিসাবের খাতা</a> থেকে প্রকাশ করা যায়, যাতে সবাই খাতার সাথে মেলানো হিসাবই দেখে। হাতে আলাদা সংখ্যা বসানো যায় না।</p></div>
+<div class="card"><h3>অপেক্ষমাণ ভর্তির আবেদন</h3><div id="apps"></div><p class="mut"><a href="portal.html">অনুমোদিত, বাতিল ও সব আবেদন পোর্টালে দেখুন</a></p></div>
 </div></section>
 
 <footer id="contact"><div class="wrap"><div class="grid">
@@ -232,7 +228,7 @@ async function loadAnnual(){
 async function loadApps(){
   try{
     const q=await getDocs(query(collection(db,"admissions"),orderBy("createdAt","desc")));
-    $("apps").innerHTML=q.empty?'<p class="mut">কোনো আবেদন নেই।</p>':q.docs.map(d=>{const a=d.data(),w=wa(a.phone,"আসসালামু আলাইকুম, আপনার ভর্তির আবেদন সম্পর্কে।");
+    const PD=q.docs.filter(d=>d.data().status==="pending");$("apps").innerHTML=!PD.length?'<p class="mut">কোনো অপেক্ষমাণ আবেদন নেই।</p>':PD.map(d=>{const a=d.data(),w=wa(a.phone,"আসসালামু আলাইকুম, আপনার ভর্তির আবেদন সম্পর্কে।");
       return `<div class="app"><b>${esc(a.name)}</b> <span class="tag">${a.type==="old"?"পুরাতন":"নতুন"}</span> <span class="tag ${esc(a.status)}">${ST[a.status]||""}</span><br>
       পিতা: ${esc(a.father)} · ভর্তি: ${esc(a.cls)} · পূর্বে: ${esc(a.prevClass)} · জন্ম: ${esc(a.dob)}<br>
       ফোন: ${esc(a.phone)}${a.gmail?" · Gmail: "+esc(a.gmail):""}<br>ঠিকানা: ${esc(a.address)}
@@ -265,12 +261,6 @@ $("t_add").onclick=async()=>{
   if(!n||!d)return msg("নাম ও পদবি দিন।");
   try{await addDoc(collection(db,"teachers"),{name:n,designation:d,qual:q,createdAt:serverTimestamp()});["t_n","t_d","t_q"].forEach(i=>$(i).value="");msg("শিক্ষক যোগ হয়েছে।","ok");loadTeachers()}
   catch(e){msg("যোগ করা যায়নি।")}
-};
-$("a_save").onclick=async()=>{
-  const y=parseInt($("a_y").value),i=Number($("a_i").value),x=Number($("a_x").value);
-  if(!(y>=2000&&y<=2100)||!($("a_i").value!==""&&i>=0)||!($("a_x").value!==""&&x>=0))return msg("সাল, আয় ও ব্যয় সঠিকভাবে দিন।");
-  try{await setDoc(doc(db,"annual",String(y)),{year:y,income:i,expense:x,note:$("a_n").value.trim()});msg("প্রকাশ হয়েছে।","ok");loadAnnual()}
-  catch(e){msg("প্রকাশ করা যায়নি।")}
 };
 $("tl").addEventListener("click",async e=>{const b=e.target.closest("button[data-del]");if(!b)return;
   if(b.dataset.arm!==b.dataset.del){b.dataset.arm=b.dataset.del;b.textContent="নিশ্চিত?";return}

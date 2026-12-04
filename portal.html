@@ -28,10 +28,11 @@ input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);borde
 ul.l{margin:6px 0;padding-left:20px}
 #msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:92vw;padding:12px 20px;border-radius:10px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);z-index:50;display:none}#msg.show{display:block}#msg.bad{color:var(--bad)}#msg.okm{color:var(--ok)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chip{border:1px solid var(--line);border-radius:20px;padding:2px 12px;font-size:14px}details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;padding:4px 0}
+.sub{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.sub button.on{background:var(--gold);color:#1c1608}
 </style>
 </head>
 <body>
-<div class="top"><div class="wrap bar"><a href="./">← মূল সাইট</a><span class="sp"></span>
+<div class="top"><div class="wrap bar"><a href="./">← মূল সাইট</a><a href="hisab.html">হিসাবের খাতা</a><span class="sp"></span>
 <button id="login" class="ghost">Google দিয়ে লগইন</button><span id="who" hidden></span><button id="logout" class="ghost" hidden>লগআউট</button></div></div>
 <main class="wrap">
 <h1 style="margin-top:20px">অ্যাডমিন পোর্টাল</h1>
@@ -53,7 +54,7 @@ ul.l{margin:6px 0;padding-left:20px}
 <div class="card"><h3>ঘোষিত পরীক্ষা</h3><div id="u_runs"></div></div>
 </div>
 
-<div id="t_ad" hidden><div class="card"><h3>ভর্তির আবেদন</h3><p class="mut">"ভর্তি নিশ্চিত করুন" চাপলে ছাত্র তালিকায় যুক্ত হয়ে যায় (রোল নম্বর ওই শ্রেণির শেষ রোলের পরেরটা)।</p><div id="a_list"></div></div></div>
+<div id="t_ad" hidden><div class="card"><h3>ভর্তির আবেদন</h3><p class="mut">অনুমোদন দিলে ছাত্র তালিকায় যোগ হয় (রোল = ওই শ্রেণির পরের নম্বর)। ভুল হলে যেকোনো সময় উল্টো তালিকায় সরানো যায়: অনুমোদিত থেকে বাতিল করলে ছাত্র "বন্ধ" হয়, বাতিল থেকে আবার অনুমোদন দিলে ছাত্র আবার চালু হয়।</p><div id="a_tabs" class="sub"></div><div id="a_list"></div></div></div>
 
 <div id="t_st" hidden>
 <div class="card"><h3>মোট ছাত্রসংখ্যা</h3><div id="s_sum"></div></div>
@@ -65,7 +66,7 @@ ul.l{margin:6px 0;padding-left:20px}
 <div class="card"><h3>একজন ছাত্র যোগ করুন</h3>
 <div class="fg"><div><label>নাম</label><input id="s_n" maxlength="80"></div><div><label>পিতার নাম</label><input id="s_f" maxlength="80"></div><div><label>শ্রেণি</label><select id="s_c"></select></div><div><label>রোল</label><input id="s_r" type="number" min="1"></div><div><label>WhatsApp নম্বর</label><input id="s_p" type="tel" maxlength="20"></div></div>
 <div class="row"><button id="s_add">যোগ করুন</button></div></div>
-<div class="card"><h3>শ্রেণিভিত্তিক ছাত্র তালিকা</h3><input id="s_q" placeholder="নাম দিয়ে খুঁজুন"><div id="s_list"></div></div>
+<div class="card"><h3>শ্রেণিভিত্তিক ছাত্র তালিকা</h3><select id="s_st" style="margin-bottom:8px"><option value="on">চালু ছাত্র</option><option value="off">বন্ধ ছাত্র (এখান থেকে আবার চালু করা যাবে)</option><option value="all">সব ছাত্র</option></select><input id="s_q" placeholder="নাম দিয়ে খুঁজুন"><div id="s_list"></div></div>
 </div>
 </section>
 </main>
@@ -174,39 +175,49 @@ $("u_runs").onclick=async e=>{
 };
 
 // ---- ভর্তির আবেদন
+let aTab="pending";const AS={pending:"অপেক্ষমাণ",approved:"অনুমোদিত",rejected:"বাতিল"};
 async function loadAdm(){
-  try{
-    const q=await getDocs(query(collection(db,"admissions"),orderBy("createdAt","desc")));adm={};q.docs.forEach(d=>adm[d.id]={id:d.id,...d.data()});
-    const L=Object.values(adm).sort((a,b)=>(a.status==="pending"?0:1)-(b.status==="pending"?0:1));
-    $("a_list").innerHTML=L.length?L.map(a=>{
-      const op=(CLS.includes(a.cls)?"":'<option value="">— শ্রেণি বাছুন —</option>')+CLS.map(c=>`<option${c===a.cls?" selected":""}>${esc(c)}</option>`).join("");
-      return `<div class="item"><b>${esc(a.name)}</b> <span class="tag">${a.type==="old"?"পুরাতন":"নতুন"}</span> <span class="tag ${a.status==="approved"?"ok":""}">${a.status==="approved"?"অনুমোদিত":a.status==="rejected"?"বাতিল":"অপেক্ষমাণ"}</span><br><span class="mut">পিতা: ${esc(a.father)} · আবেদন: ${esc(a.cls)} · পূর্বে: ${esc(a.prevClass)} · ফোন: ${esc(a.phone)}</span>
-      ${a.status==="pending"?`<div class="row" style="margin-top:6px"><select data-c="${esc(a.id)}" style="width:auto">${op}</select><button class="sm" data-ok="${esc(a.id)}">ভর্তি নিশ্চিত করুন</button><button class="alt sm" data-no="${esc(a.id)}">বাতিল</button></div>`:""}</div>`}).join(""):'<p class="mut">কোনো আবেদন নেই।</p>';
-  }catch(e){msg("আবেদন লোড করা যায়নি।")}
+  try{const q=await getDocs(query(collection(db,"admissions"),orderBy("createdAt","desc")));adm={};q.docs.forEach(d=>adm[d.id]={id:d.id,...d.data()});renderAdm()}
+  catch(e){msg("আবেদন লোড করা যায়নি।")}
 }
+function renderAdm(){
+  const all=Object.values(adm),cn=s=>all.filter(a=>a.status===s).length;
+  $("a_tabs").innerHTML=Object.keys(AS).map(s=>`<button class="${s===aTab?"on":"alt"}" data-s="${s}">${AS[s]} (${bd(cn(s))})</button>`).join("");
+  const L=all.filter(a=>a.status===aTab);
+  $("a_list").innerHTML=L.length?L.map(a=>{
+    const has=a.studentId&&stu[a.studentId],op=(CLS.includes(a.cls)?"":'<option value="">— শ্রেণি বাছুন —</option>')+CLS.map(c=>`<option${c===a.cls?" selected":""}>${esc(c)}</option>`).join("");
+    const yes=a.status!=="approved"?`<div class="row" style="margin-top:6px">${has?"":`<select data-c="${esc(a.id)}" style="width:auto">${op}</select>`}<button class="sm" data-ok="${esc(a.id)}">${has?"আবার অনুমোদন (ছাত্র আবার চালু)":"ভর্তি নিশ্চিত করুন"}</button>`:"";
+    const no=a.status!=="rejected"?(yes?"":'<div class="row" style="margin-top:6px">')+`<button class="alt sm" data-no="${esc(a.id)}">${a.status==="approved"?"বাতিল করুন (ছাত্র বন্ধ হবে)":"বাতিল"}</button>`:"";
+    return `<div class="item"><b>${esc(a.name)}</b> <span class="tag">${a.type==="old"?"পুরাতন":"নতুন"}</span><br><span class="mut">পিতা: ${esc(a.father)} · আবেদন: ${esc(a.cls)} · পূর্বে: ${esc(a.prevClass)} · ফোন: ${esc(a.phone)}${a.gmail?" · "+esc(a.gmail):""}${has?" · রোল: "+bd(has.roll):""}</span>${yes}${no}${yes||no?"</div>":""}</div>`}).join(""):'<p class="mut">এই তালিকায় কোনো আবেদন নেই।</p>';
+}
+$("a_tabs").onclick=e=>{const b=e.target.closest("button[data-s]");if(b){aTab=b.dataset.s;renderAdm()}};
 $("a_list").onclick=async e=>{
   const ok=e.target.closest("button[data-ok]"),no=e.target.closest("button[data-no]");
-  if(no){try{await updateDoc(doc(db,"admissions",no.dataset.no),{status:"rejected"});loadAdm()}catch(err){msg("আপডেট করা যায়নি।")}return}
-  if(!ok)return;const a=adm[ok.dataset.ok];if(!a||a.status!=="pending"||a.studentId)return;
-  const cls=document.querySelector(`select[data-c="${a.id}"]`).value;if(!cls)return msg("আগে শ্রেণি বেছে নিন।");
-  const roll=Object.values(stu).filter(s=>s.cls===cls).reduce((m,s)=>Math.max(m,s.roll||0),0)+1,sr=doc(collection(db,"students")),b=writeBatch(db);
-  b.set(sr,{name:a.name,father:a.father,cls,roll,phone:a.phone,dob:a.dob,address:a.address,studentType:a.type,prevClass:a.prevClass,admissionId:a.id,active:true,createdAt:serverTimestamp()});
-  b.update(doc(db,"admissions",a.id),{status:"approved",studentId:sr.id});
-  try{await b.commit();msg("ভর্তি নিশ্চিত হয়েছে। রোল: "+bd(roll),"okm");await loadStudents();loadAdm()}catch(err){msg("নিশ্চিত করা যায়নি।")}
+  try{
+    if(no){const a=adm[no.dataset.no],b=writeBatch(db);b.update(doc(db,"admissions",a.id),{status:"rejected"});if(a.studentId&&stu[a.studentId])b.update(doc(db,"students",a.studentId),{active:false});await b.commit();msg(a.studentId?"বাতিল হয়েছে, ছাত্র বন্ধ করা হয়েছে।":"বাতিল হয়েছে।","okm");await loadStudents();loadAdm();return}
+    if(!ok)return;const a=adm[ok.dataset.ok];if(!a||a.status==="approved")return;const b=writeBatch(db);
+    if(a.studentId&&stu[a.studentId]){b.update(doc(db,"admissions",a.id),{status:"approved"});b.update(doc(db,"students",a.studentId),{active:true});await b.commit();msg("আবার অনুমোদন হয়েছে, ছাত্র চালু হয়েছে।","okm")}
+    else{
+      const cls=document.querySelector(`select[data-c="${a.id}"]`).value;if(!cls)return msg("আগে শ্রেণি বেছে নিন।");
+      const roll=Object.values(stu).filter(s=>s.cls===cls).reduce((m,s)=>Math.max(m,s.roll||0),0)+1,sr=doc(collection(db,"students"));
+      b.set(sr,{name:a.name,father:a.father,cls,roll,phone:a.phone,dob:a.dob,address:a.address,studentType:a.type,prevClass:a.prevClass,admissionId:a.id,active:true,createdAt:serverTimestamp()});
+      b.update(doc(db,"admissions",a.id),{status:"approved",studentId:sr.id});await b.commit();msg("ভর্তি নিশ্চিত হয়েছে। রোল: "+bd(roll),"okm")}
+    await loadStudents();loadAdm();
+  }catch(err){msg("আপডেট করা যায়নি। আবার চেষ্টা করুন।")}
 };
 
 // ---- ছাত্র তালিকা
 async function loadStudents(){const q=await getDocs(collection(db,"students"));stu={};q.docs.forEach(d=>stu[d.id]={id:d.id,...d.data()});renderStudents();syncStats()}
 function renderStudents(){
-  const f=$("s_q").value.trim(),all=Object.values(stu),A=all.filter(s=>s.active!==false),on=A.filter(s=>s.admissionId).length;
+  const f=$("s_q").value.trim(),sf=$("s_st").value,all=Object.values(stu),A=all.filter(s=>s.active!==false),on=A.filter(s=>s.admissionId).length;
   $("s_sum").innerHTML=`<p><b style="font-size:28px">${bd(A.length)}</b> জন ছাত্র <span class="mut">(অনলাইন ভর্তি: ${bd(on)} · অফলাইন/তালিকা থেকে: ${bd(A.length-on)}${all.length>A.length?" · বন্ধ: "+bd(all.length-A.length):""})</span></p><div class="chips">${CLS.map(c=>`<span class="chip">${esc(c)}: <b>${bd(A.filter(s=>s.cls===c).length)}</b></span>`).join("")}</div>`;
   const cs=CLS.concat([...new Set(all.map(s=>s.cls))].filter(c=>!CLS.includes(c)));
   $("s_list").innerHTML=cs.map(c=>{
-    const L=all.filter(s=>s.cls===c&&(!f||String(s.name).includes(f))).sort((a,b)=>(a.roll||0)-(b.roll||0));
-    if(!L.length&&f)return"";
-    return `<details${f?" open":""}><summary><b>${esc(c)}</b> — ${bd(all.filter(s=>s.cls===c&&s.active!==false).length)} জন</summary>${L.length?L.map(s=>`<div class="item"><b>${esc(s.name)}</b> <span class="tag">${s.admissionId?"অনলাইন":"অফলাইন"}</span>${s.active===false?' <span class="tag">বন্ধ</span>':""}<br><span class="mut">রোল ${bd(s.roll||"")} · পিতা: ${esc(s.father||"—")} · ${esc(s.phone||"")}</span><div class="row" style="margin-top:6px"><button class="alt sm" data-a="${esc(s.id)}">${s.active===false?"চালু করুন":"বন্ধ করুন"}</button></div></div>`).join(""):'<p class="mut">কোনো ছাত্র নেই।</p>'}</details>`}).join("");
+    const L=all.filter(s=>s.cls===c&&(sf==="all"||(sf==="off")===(s.active===false))&&(!f||String(s.name).includes(f))).sort((a,b)=>(a.roll||0)-(b.roll||0));
+    if(!L.length&&(f||sf==="off"))return"";
+    return `<details${f||sf==="off"?" open":""}><summary><b>${esc(c)}</b> — ${bd(all.filter(s=>s.cls===c&&s.active!==false).length)} জন${all.some(s=>s.cls===c&&s.active===false)?" (বন্ধ: "+bd(all.filter(s=>s.cls===c&&s.active===false).length)+")":""}</summary>${L.length?L.map(s=>`<div class="item"><b>${esc(s.name)}</b> <span class="tag">${s.admissionId?"অনলাইন":"অফলাইন"}</span>${s.active===false?' <span class="tag">বন্ধ</span>':""}<br><span class="mut">রোল ${bd(s.roll||"")} · পিতা: ${esc(s.father||"—")} · ${esc(s.phone||"")}</span><div class="row" style="margin-top:6px"><button class="alt sm" data-a="${esc(s.id)}">${s.active===false?"চালু করুন":"বন্ধ করুন"}</button></div></div>`).join(""):'<p class="mut">কোনো ছাত্র নেই।</p>'}</details>`}).join("");
 }
-$("s_q").oninput=renderStudents;
+$("s_q").oninput=renderStudents;$("s_st").onchange=renderStudents;
 let lastStat="";
 async function syncStats(){
   const A=Object.values(stu).filter(s=>s.active!==false),by={};A.forEach(s=>by[s.cls]=(by[s.cls]||0)+1);
