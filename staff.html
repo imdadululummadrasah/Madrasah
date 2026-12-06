@@ -34,6 +34,7 @@ input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--
 .seg{display:flex;gap:10px}.seg label{flex:1;margin:0;border:1px solid var(--line);border-radius:8px;padding:9px;text-align:center;color:var(--ink);cursor:pointer}.seg input{position:absolute;opacity:0;width:0}.seg label:has(input:checked){background:var(--pri);color:var(--prifg)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="premium-ui.css">
 </head>
 <body>
 <div class="top"><div class="wrap bar"><a href="./">← মূল সাইট</a><a href="portal.html">পোর্টাল</a><a href="hisab.html">হিসাবের খাতা</a><span class="sp"></span><button id="login" class="ghost">Google দিয়ে লগইন</button><span id="who" hidden></span><button id="logout" class="ghost" hidden>লগআউট</button></div></div>
@@ -206,5 +207,6 @@ onAuthStateChanged(auth,async u=>{
   if(ok){try{await load()}catch(e){msg("তথ্য লোড করা যায়নি।")}}
 });
 </script>
+<script src="premium-ui.js"></script>
 </body>
 </html>
