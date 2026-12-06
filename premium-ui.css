@@ -382,3 +382,41 @@ button.iu-spot-active::before, .btn.iu-spot-active::before { opacity: 1; }
 }
 .iu-verify-box h4 { font-family: "Noto Serif Bengali", serif; font-size: 20px; margin: 8px 0; }
 .iu-verify-box p { font-size: 13px; color: var(--mut); line-height: 1.6; }
+
+@keyframes iuAutoSplashOut {
+  0%, 75% { opacity: 1; visibility: visible; pointer-events: auto; }
+  100% { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+#iu-splash {
+  animation: iuAutoSplashOut 1.4s ease forwards !important;
+}
+
+
+/* === EXACT AIRBNB VIDEO VIBES: PHOTO CARDS, 3D FLIP, BOOKMARK BOUNCE & MORPH CHECK === */
+.iu-hero-slide {
+  background-size: cover !important;
+  background-position: center !important;
+  box-shadow: 0 22px 48px rgba(10, 32, 22, 0.32) !important;
+}
+.iu-slide-photo-scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.08) 45%, rgba(6,24,16,0.88) 100%);
+  pointer-events: none; z-index: 1;
+}
+.iu-heart-btn.liked {
+  background: rgba(225, 29, 72, 0.9) !important;
+  border-color: rgba(255,255,255,0.6) !important;
+  transform: scale(1.16) !important;
+}
+.iu-price-pill {
+  background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.24); border-radius: 14px;
+  padding: 6px 12px; text-align: right; color: #fff; flex-shrink: 0;
+}
+.iu-price-pill b { display: block; font-size: 14px; color: #fde68a; }
+.iu-price-pill span { display: block; font-size: 10px; opacity: 0.85; }
+.iu-reserve-btn.morphed {
+  border-radius: 999px !important;
+  padding: 12px 18px !important;
+  background: linear-gradient(135deg, #16a34a, #15803d) !important;
+}
