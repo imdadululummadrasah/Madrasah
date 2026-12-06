@@ -44,7 +44,7 @@ ul.l{margin:6px 0;padding-left:20px}
   <div style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)">
     <p class="mut" style="margin:0 0 8px">অথবা সরাসরি Gmail ও পাসওয়ার্ড দিয়ে লগইন করুন (পপআপ ছাড়াই):</p>
     <div class="fg">
-      <div><input id="p_em" type="email" placeholder="imdadululummadrasah2020@gmail.com"></div>
+      <div><input id="p_em" type="email" value="imdadululummadrasah2020@gmail.com" placeholder="imdadululummadrasah2020@gmail.com"></div>
       <div><input id="p_pw" type="password" placeholder="পাসওয়ার্ড"></div>
     </div>
     <div class="row"><button type="button" id="p_ep_go">পাসওয়ার্ড দিয়ে লগইন</button></div>
@@ -318,7 +318,7 @@ function tab(t){["up","ad","st","fee","lg"].forEach(k=>{$("t_"+k).hidden=k!==t})
 document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("button[data-t]");if(b)tab(b.dataset.t)};
 const li=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>msg("লগইন করা যায়নি ("+e.code+")"));
 $("login").onclick=li;$("login2").onclick=li;$("logout").onclick=()=>signOut(auth);
-$("p_ep_go").onclick=()=>signInWithEmailAndPassword(auth,$("p_em").value.trim(),$("p_pw").value).catch(e=>msg("লগইন হয়নি ("+e.code+")"));
+$("p_ep_go").onclick=()=>{const em=$("p_em").value.trim(),pw=$("p_pw").value;if(!em||!pw)return msg("Gmail ও পাসওয়ার্ড দিন।");signInWithEmailAndPassword(auth,em,pw).catch(e=>msg("লগইন হয়নি ("+e.code+")"));};
 onAuthStateChanged(auth,async u=>{
   isAdmin=!!u&&u.emailVerified&&u.email===ADMIN;
   $("login").hidden=!!u;$("logout").hidden=!u;$("who").hidden=!u;$("who").textContent=u?u.email:"";
