@@ -642,24 +642,18 @@
     }
   });
 
-  // Google Sign In (Popup with automatic Redirect fallback for PWA/Mobile)
-  document.getElementById('iu-lg-google-btn').addEventListener('click', async () => {
-    const btn = document.getElementById('iu-lg-google-btn');
-    btn.disabled = true;
-    btn.querySelector('span').textContent = 'Google অ্যাকাউন্ট খোলা হচ্ছে...';
-    try {
-      if (window.iuAuthAPI && window.iuAuthAPI.googleSignIn) {
-        await window.iuAuthAPI.googleSignIn();
-      } else {
-        const fbLogin = document.getElementById('login');
-        if (fbLogin) fbLogin.click();
-        else window.iuUnlockGate();
-      }
-    } catch (err) {
-      btn.disabled = false;
-      btn.querySelector('span').textContent = 'Google দিয়ে এক-ক্লিক লগইন';
-      const h = document.getElementById('iu-lg-pass-hint');
-      if (h) h.textContent = 'Google পপআপ খোলা যায়নি (' + (err.code || 'blocked') + ')। অনুগ্রহ করে উপরের "নতুন অ্যাকাউন্ট" ট্যাবে গিয়ে Gmail ও পাসওয়ার্ড দিয়ে ঢুকুন।';
+  // Google Sign In (Direct synchronous popup so mobile browsers never block it)
+  document.getElementById('iu-lg-google-btn').addEventListener('click', () => {
+    const h = document.getElementById('iu-lg-pass-hint');
+    if (h) h.textContent = '';
+    if (window.iuAuthAPI && window.iuAuthAPI.googleSignIn) {
+      window.iuAuthAPI.googleSignIn().catch((err) => {
+        if (h) h.textContent = 'Google লগইন সম্পন্ন হয়নি (' + (err.code || 'popup-closed') + ')। Chrome ব্রাউজার থেকে চেষ্টা করুন।';
+      });
+    } else {
+      const fbLogin = document.getElementById('login');
+      if (fbLogin) fbLogin.click();
+      else window.iuUnlockGate();
     }
   });
 })();

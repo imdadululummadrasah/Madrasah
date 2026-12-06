@@ -250,14 +250,8 @@ $("login").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>m
 $("logout").onclick=()=>signOut(auth);
 
 window.iuAuthAPI={
-  async googleSignIn(){
-    const prov=new GoogleAuthProvider();
-    prov.setCustomParameters({prompt:"select_account"});
-    try{
-      await signInWithPopup(auth,prov);
-    }catch(e){
-      await signInWithRedirect(auth,prov);
-    }
+  googleSignIn(){
+    return signInWithPopup(auth,new GoogleAuthProvider());
   },
   async signUp(name,idVal,pass){
     const isPh=/^(\+?88)?01[3-9][0-9]{8}$/.test(idVal);
