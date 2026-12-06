@@ -38,7 +38,7 @@ html.iu-light {
 }
 
 /* Hide legacy .top bar & duplicate mobile hamburger/footer links */
-.top { display: none !important; }
+body.iu-has-shell .top { display: none !important; }
 @media (max-width: 779px) {
   #mb { display: none !important; }
 }
