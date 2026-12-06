@@ -331,12 +331,17 @@ button::before, .btn::before, .iu-slide-cta::before {
 button:hover::before, .btn:hover::before, .iu-slide-cta:hover::before,
 button.iu-spot-active::before, .btn.iu-spot-active::before { opacity: 1; }
 
+@keyframes iuMaskUp {
+  from { clip-path: inset(100% 0 0 0); opacity: 0.25; transform: translateY(16px); }
+  to { clip-path: inset(0 0 0 0); opacity: 1; transform: translateY(0); }
+}
 .rv, .iu-mask-reveal {
-  clip-path: inset(100% 0 0 0) !important; opacity: 0.15 !important; transform: translateY(22px) !important;
-  transition: clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  opacity: 1 !important;
+  clip-path: none !important;
+  transform: none !important;
 }
 .rv.in, .iu-mask-reveal.in {
-  clip-path: inset(0 0 0 0) !important; opacity: 1 !important; transform: translateY(0) !important;
+  animation: iuMaskUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both !important;
 }
 .iu-skeleton {
   height: 18px; border-radius: 10px; margin: 10px 0;
