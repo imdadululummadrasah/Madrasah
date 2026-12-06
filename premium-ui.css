@@ -1,3 +1,11 @@
+
+/* Professional Crisp Bengali & Numeral Typography (Clear ১, ২, ৩) */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
+body, input, select, textarea, button, .btn, .iu-waqt-box b {
+  font-family: "Noto Sans Bengali", system-ui, -apple-system, sans-serif !important;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Final Pro App Shell, Clean Navigation, Liquid Glass, Spotlight, Mask Reveal & Prayer System */
 @keyframes iuBlurIn {
   from { filter: blur(14px); opacity: 0; transform: scale(1.03); }
@@ -348,3 +356,29 @@ button.iu-spot-active::before, .btn.iu-spot-active::before { opacity: 1; }
   background: linear-gradient(90deg, var(--line) 25%, color-mix(in srgb, var(--bg) 60%, var(--line)) 50%, var(--line) 75%);
   background-size: 200% 100%; animation: iuShimmer 1.3s infinite;
 }
+
+
+/* Auth Tabs & Verification Card (Instagram / Facebook Style) */
+.iu-lg-tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  background: var(--alt, #f1f5f2); padding: 4px; border-radius: 14px; margin-bottom: 18px;
+}
+.iu-lg-tab {
+  padding: 9px !important; border-radius: 10px !important; font-size: 14px !important; font-weight: 700 !important;
+  background: transparent !important; color: var(--mut, #5c6d62) !important;
+  border: 0 !important; box-shadow: none !important; backdrop-filter: none !important;
+}
+.iu-lg-tab.on {
+  background: var(--card, #ffffff) !important; color: var(--pri, #0f3d2a) !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08) !important;
+}
+.iu-lg-link {
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+  color: var(--pri, #0f3d2a) !important; font-size: 12px !important; font-weight: 700 !important;
+  padding: 0 !important; backdrop-filter: none !important; text-decoration: underline;
+}
+.iu-verify-box {
+  text-align: center; padding: 14px 6px;
+}
+.iu-verify-box h4 { font-family: "Noto Serif Bengali", serif; font-size: 20px; margin: 8px 0; }
+.iu-verify-box p { font-size: 13px; color: var(--mut); line-height: 1.6; }

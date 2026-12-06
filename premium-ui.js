@@ -446,3 +446,205 @@
     }
   }
 })();
+
+// === MANDATORY FOODIE-STYLE LOGIN GATE (Sign In + Sign Up + Gmail Verification + Reset) ===
+(function () {
+  if (!document.getElementById('aboutsec')) return;
+  const isLogged = localStorage.getItem('iu_gate_authed') === '1' || sessionStorage.getItem('iu_gate_authed') === '1';
+  if (isLogged) return;
+
+  const gate = document.createElement('div');
+  gate.id = 'iu-login-gate';
+  gate.innerHTML = `
+    <div class="iu-lg-top">
+      <div class="iu-lg-brand">
+        <h2>ইমদাদুল উলুম মাদ্রাসা</h2>
+        <p>খিল্লাপাড়া, চৌদ্দগ্রাম, কুমিল্লা</p>
+      </div>
+      <div class="iu-lg-art">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fde68a" stroke-width="1.8"><path d="M12 3L4 9v12h16V9l-8-6z"/><path d="M9 21v-6a3 3 0 0 1 6 0v6"/></svg>
+      </div>
+    </div>
+    <div class="iu-lg-sheet">
+      <div class="iu-lg-tabs" id="iu-auth-tabs">
+        <button type="button" class="iu-lg-tab on" data-mode="in">লগইন (Log In)</button>
+        <button type="button" class="iu-lg-tab" data-mode="up">নতুন অ্যাকাউন্ট</button>
+      </div>
+
+      <!-- SIGN IN PANEL -->
+      <div id="iu-pane-in">
+        <form id="iu-lg-form" novalidate>
+          <div class="iu-lg-field">
+            <span class="iu-lg-ico">✉️</span>
+            <input type="text" id="iu-lg-email" placeholder="Gmail অথবা মোবাইল নম্বর" required>
+            <div class="iu-lg-hint" id="iu-lg-email-hint"></div>
+          </div>
+          <div class="iu-lg-field">
+            <span class="iu-lg-ico">🔒</span>
+            <input type="password" id="iu-lg-pass" placeholder="অ্যাপসের পাসওয়ার্ড" required>
+            <button type="button" class="iu-lg-eye" id="iu-lg-eye">👁️</button>
+            <div class="iu-lg-hint" id="iu-lg-pass-hint"></div>
+          </div>
+          <div class="iu-lg-row">
+            <label class="iu-lg-chk"><input type="checkbox" id="iu-lg-keep" checked> লগইন রাখুন</label>
+            <button type="button" class="iu-lg-link" id="iu-forgot-btn">পাসওয়ার্ড ভুলে গেছেন?</button>
+          </div>
+          <button type="submit" class="iu-lg-btn" id="iu-in-btn">লগইন করুন</button>
+        </form>
+        <div class="iu-lg-div">অথবা</div>
+        <button type="button" class="iu-lg-google" id="iu-lg-google-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/><path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.1-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5L1.6 17.1C3.5 21 7.4 24 12 24z"/></svg>
+          <span>Google দিয়ে এক-ক্লিক লগইন</span>
+        </button>
+      </div>
+
+      <!-- SIGN UP PANEL -->
+      <div id="iu-pane-up" hidden>
+        <form id="iu-up-form" novalidate>
+          <div class="iu-lg-field">
+            <span class="iu-lg-ico">👤</span>
+            <input type="text" id="iu-up-name" placeholder="আপনার পূর্ণ নাম" required>
+          </div>
+          <div class="iu-lg-field">
+            <span class="iu-lg-ico">✉️</span>
+            <input type="text" id="iu-up-email" placeholder="Gmail (ওটিপি/ভেরিফাই) বা মোবাইল নম্বর" required>
+            <div class="iu-lg-hint" id="iu-up-email-hint"></div>
+          </div>
+          <div class="iu-lg-field">
+            <span class="iu-lg-ico">🔑</span>
+            <input type="password" id="iu-up-pass" placeholder="নতুন পাসওয়ার্ড দিন (কমপক্ষে ৬ অক্ষর)" required>
+            <button type="button" class="iu-lg-eye" id="iu-up-eye">👁️</button>
+            <div class="iu-lg-hint" id="iu-up-pass-hint"></div>
+          </div>
+          <button type="submit" class="iu-lg-btn" id="iu-up-btn">অ্যাকাউন্ট তৈরি ও ভেরিফাই করুন</button>
+        </form>
+      </div>
+
+      <!-- GMAIL VERIFICATION PANEL -->
+      <div id="iu-pane-verify" class="iu-verify-box" hidden>
+        <div style="font-size:38px">📩</div>
+        <h4>আপনার Gmail যাচাই করুন</h4>
+        <p id="iu-ver-msg">আপনার Gmail ইনবক্সে একটি ভেরিফিকেশন লিংক পাঠানো হয়েছে। লিংকে ক্লিক করে নিচের বাটনে চাপ দিন।</p>
+        <button type="button" class="iu-lg-btn" id="iu-ver-check">আমি ভেরিফাই করেছি ✓</button>
+        <div style="margin-top:12px"><button type="button" class="iu-lg-link" id="iu-ver-resend">আবার লিংক পাঠান</button></div>
+        <div class="iu-lg-hint" id="iu-ver-hint" style="margin-top:8px"></div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(gate);
+
+  const tabs = gate.querySelectorAll('.iu-lg-tab');
+  const paneIn = document.getElementById('iu-pane-in');
+  const paneUp = document.getElementById('iu-pane-up');
+  const paneVer = document.getElementById('iu-pane-verify');
+
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    tabs.forEach((x) => x.classList.remove('on'));
+    t.classList.add('on');
+    paneVer.hidden = true;
+    paneIn.hidden = t.dataset.mode !== 'in';
+    paneUp.hidden = t.dataset.mode !== 'up';
+  }));
+
+  document.getElementById('iu-lg-eye').addEventListener('click', () => {
+    const p = document.getElementById('iu-lg-pass'); p.type = p.type === 'password' ? 'text' : 'password';
+  });
+  document.getElementById('iu-up-eye').addEventListener('click', () => {
+    const p = document.getElementById('iu-up-pass'); p.type = p.type === 'password' ? 'text' : 'password';
+  });
+
+  window.iuUnlockGate = function () {
+    if (document.getElementById('iu-lg-keep')?.checked) localStorage.setItem('iu_gate_authed', '1');
+    else sessionStorage.setItem('iu_gate_authed', '1');
+    gate.classList.add('hide');
+    setTimeout(() => gate.remove(), 500);
+  };
+
+  // Sign In Submit
+  document.getElementById('iu-lg-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const em = document.getElementById('iu-lg-email').value.trim();
+    const pw = document.getElementById('iu-lg-pass').value;
+    const hint = document.getElementById('iu-lg-pass-hint');
+    const btn = document.getElementById('iu-in-btn');
+    if (!em || pw.length < 6) { hint.textContent = 'সঠিক Gmail/নম্বর এবং কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন'; return; }
+    btn.disabled = true; btn.textContent = 'যাচাই হচ্ছে...'; hint.textContent = '';
+    try {
+      if (window.iuAuthAPI) await window.iuAuthAPI.signIn(em, pw);
+      window.iuUnlockGate();
+    } catch (err) {
+      hint.textContent = 'লগইন ব্যর্থ! ইমেইল/নম্বর বা পাসওয়ার্ড ভুল, অথবা নতুন অ্যাকাউন্ট তৈরি করুন।';
+    }
+    btn.disabled = false; btn.textContent = 'লগইন করুন';
+  });
+
+  // Sign Up Submit
+  document.getElementById('iu-up-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const nm = document.getElementById('iu-up-name').value.trim();
+    const em = document.getElementById('iu-up-email').value.trim();
+    const pw = document.getElementById('iu-up-pass').value;
+    const emH = document.getElementById('iu-up-email-hint');
+    const pwH = document.getElementById('iu-up-pass-hint');
+    const btn = document.getElementById('iu-up-btn');
+    emH.textContent = ''; pwH.textContent = '';
+
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) || /^(\+?88)?01[3-9][0-9]{8}$/.test(em);
+    if (!ok) { emH.textContent = 'সঠিক Gmail বা ১১ সংখ্যার মোবাইল নম্বর দিন'; return; }
+    if (pw.length < 6) { pwH.textContent = 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে'; return; }
+
+    btn.disabled = true; btn.textContent = 'তৈরি হচ্ছে...';
+    try {
+      if (window.iuAuthAPI) {
+        const res = await window.iuAuthAPI.signUp(nm, em, pw);
+        if (res.isPhone) { window.iuUnlockGate(); }
+        else { paneUp.hidden = true; paneVer.hidden = false; }
+      } else {
+        window.iuUnlockGate();
+      }
+    } catch (err) {
+      pwH.textContent = 'অ্যাকাউন্ট তৈরি হয়নি (' + (err.code || 'এই Gmail আগে থেকেই আছে') + ')';
+    }
+    btn.disabled = false; btn.textContent = 'অ্যাকাউন্ট তৈরি ও ভেরিফাই করুন';
+  });
+
+  // Gmail Verification Check
+  document.getElementById('iu-ver-check').addEventListener('click', async () => {
+    const vh = document.getElementById('iu-ver-hint');
+    if (window.iuAuthAPI) {
+      const ok = await window.iuAuthAPI.checkVerified();
+      if (ok) window.iuUnlockGate();
+      else vh.textContent = 'এখনো Gmail-এর লিংকে ক্লিক করা হয়নি (ইনবক্স বা Spam চেক করুন)।';
+    } else window.iuUnlockGate();
+  });
+  document.getElementById('iu-ver-resend').addEventListener('click', async () => {
+    if (window.iuAuthAPI) {
+      await window.iuAuthAPI.resendVerify();
+      document.getElementById('iu-ver-hint').textContent = 'নতুন ভেরিফিকেশন লিংক পাঠানো হয়েছে ✓';
+    }
+  });
+
+  // Forgot Password
+  document.getElementById('iu-forgot-btn').addEventListener('click', async () => {
+    const em = document.getElementById('iu-lg-email').value.trim();
+    const hint = document.getElementById('iu-lg-email-hint');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
+      hint.textContent = 'পাসওয়ার্ড রিসেট করতে উপরে আপনার Gmail লিখে আবার চাপুন।';
+      return;
+    }
+    try {
+      if (window.iuAuthAPI) await window.iuAuthAPI.resetPass(em);
+      hint.style.color = '#17663a';
+      hint.textContent = 'আপনার Gmail-এ পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে ✓';
+    } catch {
+      hint.textContent = 'রিসেট লিংক পাঠানো যায়নি।';
+    }
+  });
+
+  // Google Sign In
+  document.getElementById('iu-lg-google-btn').addEventListener('click', () => {
+    const fbLogin = document.getElementById('login');
+    if (fbLogin) fbLogin.click();
+    else window.iuUnlockGate();
+  });
+})();
