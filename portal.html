@@ -38,7 +38,18 @@ ul.l{margin:6px 0;padding-left:20px}
 <main class="wrap">
 <h1 style="margin-top:20px">অ্যাডমিন পোর্টাল</h1>
 <div id="msg" role="status"></div>
-<section id="guest" class="card"><p>এই পাতা শুধু মাদ্রাসার অ্যাডমিনের জন্য। মাদ্রাসার Gmail দিয়ে লগইন করুন। অভিভাবকরা ফল দেখবেন <a href="result.html"><b>ফলাফল পাতায়</b></a>।</p><button id="login2">Google দিয়ে লগইন</button></section>
+<section id="guest" class="card">
+  <p>এই পাতা শুধু মাদ্রাসার অ্যাডমিনের জন্য। মাদ্রাসার Gmail দিয়ে লগইন করুন। অভিভাবকরা ফল দেখবেন <a href="result.html"><b>ফলাফল পাতায়</b></a>।</p>
+  <button id="login2">Google দিয়ে লগইন</button>
+  <div style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)">
+    <p class="mut" style="margin:0 0 8px">অথবা সরাসরি Gmail ও পাসওয়ার্ড দিয়ে লগইন করুন (পপআপ ছাড়াই):</p>
+    <div class="fg">
+      <div><input id="p_em" type="email" placeholder="imdadululummadrasah2020@gmail.com"></div>
+      <div><input id="p_pw" type="password" placeholder="পাসওয়ার্ড"></div>
+    </div>
+    <div class="row"><button type="button" id="p_ep_go">পাসওয়ার্ড দিয়ে লগইন</button></div>
+  </div>
+</section>
 
 <section id="admin" hidden>
 <div class="tabs"><button data-t="up" class="on">ফল আপলোড</button><button data-t="ad" class="alt">ভর্তির আবেদন</button><button data-t="st" class="alt">ছাত্র তালিকা</button><button data-t="fee" class="alt">বেতন ও WhatsApp নোটিশ</button><button data-t="lg" class="alt">লগইন ইতিহাস</button></div>
@@ -102,7 +113,7 @@ ul.l{margin:6px 0;padding-left:20px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import{getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import{getAuth,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import{getFirestore,doc,addDoc,updateDoc,collection,query,getDocs,writeBatch,orderBy,serverTimestamp,deleteField,setDoc}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const ADMIN="imdadululummadrasah2020@gmail.com";
@@ -307,6 +318,7 @@ function tab(t){["up","ad","st","fee","lg"].forEach(k=>{$("t_"+k).hidden=k!==t})
 document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("button[data-t]");if(b)tab(b.dataset.t)};
 const li=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>msg("লগইন করা যায়নি ("+e.code+")"));
 $("login").onclick=li;$("login2").onclick=li;$("logout").onclick=()=>signOut(auth);
+$("p_ep_go").onclick=()=>signInWithEmailAndPassword(auth,$("p_em").value.trim(),$("p_pw").value).catch(e=>msg("লগইন হয়নি ("+e.code+")"));
 onAuthStateChanged(auth,async u=>{
   isAdmin=!!u&&u.emailVerified&&u.email===ADMIN;
   $("login").hidden=!!u;$("logout").hidden=!u;$("who").hidden=!u;$("who").textContent=u?u.email:"";
