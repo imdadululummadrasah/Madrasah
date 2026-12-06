@@ -1,4 +1,4 @@
-/* Premium Motion & UI Enhancements for Imdadul Ulum Madrasah */
+/* Premium Motion, Islamic Widget & UI Enhancements for Imdadul Ulum Madrasah */
 @keyframes pulseRing {
   0% { transform: scale(0.72); opacity: 0.9; }
   100% { transform: scale(1.9); opacity: 0; }
@@ -26,6 +26,52 @@
 }
 @keyframes rippleEffect {
   to { transform: scale(4); opacity: 0; }
+}
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Manual Dark Mode Override */
+html.iu-dark {
+  --bg: #0c1410 !important;
+  --alt: #121d17 !important;
+  --card: #16221b !important;
+  --ink: #eaf2ec !important;
+  --mut: #9db2a3 !important;
+  --line: #283a2f !important;
+  --pri: #0b2e1f !important;
+  --pri2: #124630 !important;
+  --ok: #5fd08b !important;
+  --bad: #ff8a80 !important;
+  --sh: 0 10px 28px rgba(0, 0, 0, 0.48) !important;
+  color-scheme: dark !important;
+}
+html.iu-light {
+  --bg: #ffffff !important;
+  --alt: #f4f6f3 !important;
+  --card: #ffffff !important;
+  --ink: #17261d !important;
+  --mut: #5d6b62 !important;
+  --line: #dfe5e0 !important;
+  --pri: #0f3d2a !important;
+  --pri2: #165a3d !important;
+  --ok: #17663a !important;
+  --bad: #b3261e !important;
+  --sh: 0 8px 24px rgba(15, 61, 42, 0.10) !important;
+  color-scheme: light !important;
+}
+
+body {
+  animation: pageFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Top Scroll Progress Bar */
+#iu-scroll-prog {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 9998;
+  background: linear-gradient(90deg, #10b981, #c8a24a, #34d399);
+  transition: width 0.1s linear;
+  pointer-events: none;
 }
 
 /* Splash Screen */
@@ -75,7 +121,7 @@ nav {
 }
 nav.sc .nv { min-height: 52px !important; }
 
-/* Aurora Glow & Liquid Glass & Tactile 3D Buttons */
+/* Aurora Glow & Tactile Buttons */
 .btn.gold {
   position: relative;
   background: linear-gradient(90deg, #c8a24a, #eab308, #1fa855, #c8a24a) !important;
@@ -94,11 +140,52 @@ button:active, .btn:active { transform: translateY(2px) scale(0.98) !important; 
   transform: scale(0); animation: rippleEffect 0.55s linear; pointer-events: none;
 }
 
-/* Text Gradient Flow on Hero Title */
+/* Hero Gradient Text */
 .hero h1 {
   background: linear-gradient(90deg, #ffffff 0%, #fde68a 45%, #ffffff 70%, #a7f3d0 100%);
   background-size: 250% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   animation: gradientFlow 6s linear infinite;
+}
+
+/* Islamic Bar Widget (Hijri Date, Prayer Times & Rotating Hadith) */
+.iu-islamic-bar {
+  max-width: 1080px; margin: 22px auto 0; padding: 0 18px;
+}
+.iu-islamic-card {
+  background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--gold);
+  border-radius: 14px; padding: 14px 18px; box-shadow: var(--sh);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; align-items: center;
+}
+.iu-hijri-pill {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600;
+  color: var(--gold); background: rgba(200, 162, 74, 0.12); padding: 3px 10px; border-radius: 99px;
+}
+.iu-waqt-row {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;
+}
+.iu-waqt {
+  font-size: 12px; padding: 4px 9px; border-radius: 8px;
+  background: var(--alt); border: 1px solid var(--line); color: var(--ink);
+}
+.iu-waqt.now {
+  background: var(--pri); color: #fff; border-color: var(--gold); font-weight: 600;
+}
+.iu-hadith-box {
+  font-size: 14px; color: var(--mut); border-left: 1px dashed var(--line); padding-left: 14px;
+  transition: opacity 0.35s ease;
+}
+.iu-hadith-box b { color: var(--ink); display: block; margin-bottom: 2px; }
+@media (max-width: 640px) {
+  .iu-hadith-box { border-left: 0; border-top: 1px dashed var(--line); padding-left: 0; padding-top: 10px; }
+}
+
+/* Theme Toggle Floating Pill */
+#iu-theme-btn {
+  position: fixed; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 44;
+  width: 44px; height: 44px; border-radius: 50%; padding: 0;
+  display: grid; place-items: center; font-size: 18px;
+  background: var(--card); color: var(--ink); border: 1px solid var(--line);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
 }
 
 /* Scroll Reveal: Blur-In & Tilt-In */
@@ -125,12 +212,11 @@ button:active, .btn:active { transform: translateY(2px) scale(0.98) !important; 
 }
 
 /* Mobile Bottom App Navigation Bar */
-.iu-bottom-nav {
-  display: none;
-}
+.iu-bottom-nav { display: none; }
 @media (max-width: 779px) {
   body { padding-bottom: calc(68px + env(safe-area-inset-bottom)) !important; }
   .fab { bottom: calc(76px + env(safe-area-inset-bottom)) !important; }
+  #iu-theme-btn { bottom: calc(76px + env(safe-area-inset-bottom)) !important; }
   .iu-bottom-nav {
     display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
     background: color-mix(in srgb, var(--bg) 92%, transparent);
