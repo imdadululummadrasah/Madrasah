@@ -41,7 +41,7 @@ ul.l{margin:6px 0;padding-left:20px}
 <section id="guest" class="card"><p>এই পাতা শুধু মাদ্রাসার অ্যাডমিনের জন্য। মাদ্রাসার Gmail দিয়ে লগইন করুন। অভিভাবকরা ফল দেখবেন <a href="result.html"><b>ফলাফল পাতায়</b></a>।</p><button id="login2">Google দিয়ে লগইন</button></section>
 
 <section id="admin" hidden>
-<div class="tabs"><button data-t="up" class="on">ফল আপলোড</button><button data-t="ad" class="alt">ভর্তির আবেদন</button><button data-t="st" class="alt">ছাত্র তালিকা</button></div>
+<div class="tabs"><button data-t="up" class="on">ফল আপলোড</button><button data-t="ad" class="alt">ভর্তির আবেদন</button><button data-t="st" class="alt">ছাত্র তালিকা</button><button data-t="fee" class="alt">বেতন ও WhatsApp নোটিশ</button><button data-t="lg" class="alt">লগইন ইতিহাস</button></div>
 
 <div id="t_up">
 <div class="card"><h3>পরীক্ষার ফল আপলোড (Excel)</h3>
@@ -68,6 +68,33 @@ ul.l{margin:6px 0;padding-left:20px}
 <div class="fg"><div><label>নাম</label><input id="s_n" maxlength="80"></div><div><label>পিতার নাম</label><input id="s_f" maxlength="80"></div><div><label>শ্রেণি</label><select id="s_c"></select></div><div><label>রোল</label><input id="s_r" type="number" min="1"></div><div><label>WhatsApp নম্বর</label><input id="s_p" type="tel" maxlength="20"></div></div>
 <div class="row"><button id="s_add">যোগ করুন</button></div></div>
 <div class="card"><h3>শ্রেণিভিত্তিক ছাত্র তালিকা</h3><select id="s_st" style="margin-bottom:8px"><option value="on">চালু ছাত্র</option><option value="off">বন্ধ ছাত্র (এখান থেকে আবার চালু করা যাবে)</option><option value="all">সব ছাত্র</option></select><input id="s_q" placeholder="নাম দিয়ে খুঁজুন"><div id="s_list"></div></div>
+</div>
+
+<div id="t_fee" hidden>
+  <div class="card">
+    <h3>মাসিক বেতন ও বকেয়া WhatsApp নোটিশ</h3>
+    <p class="mut">মাস নির্বাচন করে ছাত্রের বেতন পরিশোধিত/বকেয়া চিহ্নিত করুন। বকেয়া ছাত্রদের অভিভাবকের WhatsApp-এ এক ক্লিকেই নোটিশ পাঠানো যাবে।</p>
+    <div class="fg">
+      <div><label>মাস নির্বাচন</label><input id="fee_m" type="month"></div>
+      <div><label>শ্রেণি ফিল্টার</label><select id="fee_c"></select></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>বকেয়া ছাত্রদের তালিকা (যাদের বেতন বাকি)</h3>
+    <div id="fee_due_list"></div>
+  </div>
+  <div class="card">
+    <h3>পরিশোধিত ছাত্রদের তালিকা</h3>
+    <div id="fee_all_list"></div>
+  </div>
+</div>
+
+<div id="t_lg" hidden>
+  <div class="card">
+    <h3>অ্যাপ লগইন ইতিহাস (Firebase)</h3>
+    <p class="mut">কে কে এবং কখন অ্যাপে প্রবেশ করেছে তার সংরক্ষিত তালিকা।</p>
+    <div id="lg_list"></div>
+  </div>
 </div>
 </section>
 </main>
@@ -276,7 +303,7 @@ $("s_add").onclick=async()=>{
 };
 $("s_list").onclick=async e=>{const a=e.target.closest("button[data-a]");if(!a)return;const s=stu[a.dataset.a];try{await updateDoc(doc(db,"students",s.id),{active:s.active===false});loadStudents()}catch(err){msg("আপডেট করা যায়নি।")}};
 
-function tab(t){["up","ad","st"].forEach(k=>{$("t_"+k).hidden=k!==t});document.querySelectorAll(".tabs button").forEach(b=>b.className=b.dataset.t===t?"on":"alt")}
+function tab(t){["up","ad","st","fee","lg"].forEach(k=>{$("t_"+k).hidden=k!==t});document.querySelectorAll(".tabs button").forEach(b=>b.className=b.dataset.t===t?"on":"alt");if(t==="fee")renderFees();if(t==="lg")loadLoginLogs();}
 document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("button[data-t]");if(b)tab(b.dataset.t)};
 const li=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>msg("লগইন করা যায়নি ("+e.code+")"));
 $("login").onclick=li;$("login2").onclick=li;$("logout").onclick=()=>signOut(auth);
@@ -287,6 +314,57 @@ onAuthStateChanged(auth,async u=>{
   if(u&&!isAdmin)msg("এই পাতা শুধু অ্যাডমিনের জন্য।");
   if(isAdmin){await loadStudents();loadAdm();loadRuns()}
 });
+
+// ---- মাসিক বেতন ও বকেয়া WhatsApp নোটিশ
+$("fee_m").value=new Date().toISOString().slice(0,7);
+$("fee_c").innerHTML='<option value="all">সব শ্রেণি</option>'+CLS.map(c=>`<option>${esc(c)}</option>`).join("");
+const waLink=(ph,txt)=>{const d=toEn(ph||"").replace(/\D/g,"");const n=d.startsWith("880")?d:(d.startsWith("01")?"88"+d:"");return n?`https://wa.me/${n}?text=${encodeURIComponent(txt)}`:""};
+const smsLink=(ph,txt)=>{const d=toEn(ph||"").replace(/\D/g,"");return d?`sms:${d}?body=${encodeURIComponent(txt)}`:""};
+
+function renderFees(){
+  const m=$("fee_m").value||new Date().toISOString().slice(0,7);
+  const cf=$("fee_c").value;
+  const activeStu=Object.values(stu).filter(s=>s.active!==false&&(cf==="all"||s.cls===cf)).sort((a,b)=>ci(a.cls)-ci(b.cls)||a.roll-b.roll);
+  const due=activeStu.filter(s=>!(s.feeStatus&&s.feeStatus[m]));
+  const paidList=activeStu.filter(s=>Boolean(s.feeStatus&&s.feeStatus[m]));
+
+  $("fee_due_list").innerHTML=!due.length?'<p class="ok">আলহামদুলিল্লাহ! এই মাসে কারও বেতন বকেয়া নেই।</p>':due.map(s=>{
+    const msgTxt=`আসসালামু আলাইকুম। ইমদাদুল উলুম মাদ্রাসা থেকে জানানো যাচ্ছে যে আপনার সন্তান ${s.name} (শ্রেণি: ${s.cls}, রোল: ${bd(s.roll)})-এর ${m} মাসের মাদ্রাসা বেতন এখনো বকেয়া রয়েছে। অনুগ্রহ করে দ্রুত পরিশোধ করার অনুরোধ রইল।`;
+    const wl=waLink(s.phone,msgTxt), sl=smsLink(s.phone,msgTxt);
+    return `<div class="item"><b>${esc(s.name)}</b> <span class="tag">${esc(s.cls)} · রোল ${bd(s.roll)}</span><br><span class="mut">নম্বর: ${esc(s.phone||"নেই")}</span><div class="row">${wl?`<a class="btn wa sm" href="${esc(wl)}" target="_blank" rel="noopener">📲 WhatsApp</a>`:""}${sl?`<a class="btn sm" href="${esc(sl)}">💬 SMS মেসেজ</a>`:`<span class="er">নম্বর নেই</span>`}<button class="sm" data-pay="${esc(s.id)}" data-val="1">পরিশোধিত ✓</button></div></div>`;
+  }).join("");
+
+  $("fee_all_list").innerHTML=!paidList.length?'<p class="mut">এখনো কেউ পরিশোধ করেনি।</p>':paidList.map(s=>{
+    return `<div class="item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div><b>${esc(s.name)}</b> <span class="tag">${esc(s.cls)} · রোল ${bd(s.roll)}</span> <span class="ok">পরিশোধিত ✓</span></div><button class="sm alt" data-pay="${esc(s.id)}" data-val="0">অপরিশোধিতে সরান</button></div>`;
+  }).join("");
+}
+$("fee_m").onchange=renderFees;$("fee_c").onchange=renderFees;
+["fee_due_list","fee_all_list"].forEach(id=>$(id).addEventListener("click",async e=>{
+  const b=e.target.closest("button[data-pay]");if(!b)return;
+  const s=stu[b.dataset.pay],m=$("fee_m").value||new Date().toISOString().slice(0,7);
+  const nextVal=b.dataset.val==="1";
+  try{
+    const fs={...(s.feeStatus||{}),[m]:nextVal};
+    await updateDoc(doc(db,"students",s.id),{feeStatus:fs});
+    s.feeStatus=fs;
+    msg(nextVal?"বেতন পরিশোধিত হিসেবে সংরক্ষিত হয়েছে।":"বকেয়া হিসেবে চিহ্নিত হয়েছে।","okm");
+    renderFees();
+  }catch(err){msg("আপডেট করা যায়নি।")}
+}));
+
+// ---- লগইন ইতিহাস (Firebase loginLogs)
+async function loadLoginLogs(){
+  $("lg_list").innerHTML='<p class="mut">লোড হচ্ছে...</p>';
+  try{
+    const q=await getDocs(query(collection(db,"loginLogs"),orderBy("at","desc")));
+    $("lg_list").innerHTML=q.empty?'<p class="mut">এখনো কোনো লগইন রেকর্ড নেই।</p>':q.docs.slice(0,50).map(d=>{
+      const x=d.data();
+      const dt=x.at&&x.at.toDate?x.at.toDate().toLocaleString("bn-BD"):"সদ্য";
+      return `<div class="item"><b>${esc(x.email||"অজ্ঞাত")}</b> ${x.name?`(${esc(x.name)})`:""} <span class="tag">${esc(x.method||"login")}</span><br><span class="mut">সময়: ${esc(dt)}</span></div>`;
+    }).join("");
+  }catch(e){$("lg_list").innerHTML='<p class="er">লগইন তালিকা আনা যায়নি। Firestore Rules আপডেট আছে কি না দেখুন।</p>'}
+}
+
 </script>
 <script src="premium-ui.js"></script>
 </body>

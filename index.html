@@ -248,10 +248,18 @@ async function loadApps(){
 
 $("login").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>msg("লগইন করা যায়নি ("+e.code+")"));
 $("logout").onclick=()=>signOut(auth);
-onAuthStateChanged(auth,u=>{
+window.iuLogVisitor=async(em,m)=>{try{await addDoc(collection(db,"loginLogs"),{email:em,method:m||"form",at:serverTimestamp()})}catch(e){}};
+onAuthStateChanged(auth,async u=>{
   isAdmin=!!u&&u.emailVerified&&u.email===ADMIN;
   $("login").hidden=!!u;$("logout").hidden=!u;$("who").hidden=!u;$("who").textContent=u?u.email:"";
   $("admin").hidden=!isAdmin;
+  if(u){
+    if(window.iuUnlockGate)window.iuUnlockGate();
+    if(sessionStorage.getItem("iu_logged_uid")!==u.uid){
+      sessionStorage.setItem("iu_logged_uid",u.uid);
+      try{await addDoc(collection(db,"loginLogs"),{email:u.email||"",name:u.displayName||"",uid:u.uid,method:"google",at:serverTimestamp()})}catch(e){}
+    }
+  }
   loadSite();loadTeachers();if(isAdmin)loadApps();
 });
 

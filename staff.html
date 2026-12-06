@@ -80,6 +80,23 @@ input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--
 </section>
 </main>
 
+
+<section class="card" id="sig_box" style="margin-top:20px">
+  <h3>✍️ শিক্ষকের বেতন গ্রহণের ডিজিটাল স্বাক্ষর</h3>
+  <p class="mut">বেতন পাওয়ার পর শিক্ষক নিজে এখানে নাম, বেতন কোড ও হাতে স্বাক্ষর লিখে জমা দেবেন।</p>
+  <div class="fg">
+    <div><label>শিক্ষকের নাম *</label><input id="sg_name" maxlength="80" placeholder="আপনার পূর্ণ নাম"></div>
+    <div><label>বেতন কোড *</label><input id="sg_code" maxlength="30" placeholder="যেমন: PAY-4821"></div>
+  </div>
+  <label>হাতে স্বাক্ষর করুন (আঙুল বা মাউস দিয়ে):</label>
+  <canvas id="sg_pad" width="460" height="150" style="width:100%;max-width:460px;height:150px;background:var(--bg);border:1.5px dashed var(--gold);border-radius:12px;touch-action:none;cursor:crosshair"></canvas>
+  <div class="row">
+    <button type="button" id="sg_clear" class="alt sm">মুছুন</button>
+    <button type="button" id="sg_send">স্বাক্ষর জমা দিন ✓</button>
+  </div>
+  <div id="sg_list" style="margin-top:14px"></div>
+</section>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -119,8 +136,13 @@ async function load(){
 }
 function render(){
   const ym=$("s_m").value,L=ids();let ts=0,tp=0,td=0;
+  const mkWa=(ph,t)=>{const d=String(ph||"").replace(/\D/g,"");const n=d.startsWith("880")?d:(d.startsWith("01")?"88"+d:"");return n?`https://wa.me/${n}?text=${encodeURIComponent(t)}`:""};
+  const mkSms=(ph,t)=>{const d=String(ph||"").replace(/\D/g,"");return d?`sms:${d}?body=${encodeURIComponent(t)}`:""};
   $("s_list").innerHTML=L.length?L.map(i=>{const s=salFor(i,ym),p=net(i,ym),d=Math.max(0,s-p);ts+=s;tp+=p;td+=d;
-    return `<div class="le"><div><b>${esc(T[i].name)}</b> <span class="mut">${esc(T[i].designation)}</span><div class="mut">বেতন ${fm(s)} · পরিশোধ ${fm(p)} · <b class="${d?"out":"in"}">${d?"বাকি "+fm(d):(s?"পরিশোধিত":"বেতন ঠিক করা নেই")}</b></div></div><div>${s&&d?`<button class="sm" data-pay="${esc(i)}">বেতন দিন</button>`:""}</div></div>`}).join(""):'<p class="mut">কোনো শিক্ষক নেই। "শিক্ষক ও তথ্য" ট্যাব থেকে যোগ করুন।</p>';
+    const ph=(S[i]||{}).phone||"";const lp=P.find(x=>x.staffId===i&&x.ym===ym&&!x.corrects);const code=lp&&lp.payCode?lp.payCode:"PAY-2026";
+    const mTxt=d===0&&s?`আসসালামু আলাইকুম ${T[i].name}। ইমদাদুল উলুম মাদ্রাসা থেকে ${bd(ym)} মাসের বেতন (${fm(p)} টাকা) পরিশোধ করা হয়েছে। বেতন কোড: ${code}। অনুগ্রহ করে অ্যাপে ডিজিটাল স্বাক্ষর দিন।`:"";
+    const wl=mTxt?mkWa(ph,mTxt):"", sl=mTxt?mkSms(ph,mTxt):"";
+    return `<div class="le"><div><b>${esc(T[i].name)}</b> <span class="mut">${esc(T[i].designation)}</span><div class="mut">বেতন ${fm(s)} · পরিশোধ ${fm(p)} · <b class="${d?"out":"in"}">${d?"অপরিশোধিত ("+fm(d)+")":(s?`পরিশোধিত ✓ (কোড: ${esc(code)})`:"বেতন ঠিক করা নেই")}</b></div></div><div class="row" style="margin:0">${s&&d?`<button class="sm" data-pay="${esc(i)}">বেতন দিন</button>`:""}${wl?`<a class="btn wa sm" href="${esc(wl)}" target="_blank" rel="noopener">📲 WhatsApp</a>`:""}${sl?`<a class="btn sm" href="${esc(sl)}">💬 SMS</a>`:""}</div></div>`}).join(""):'<p class="mut">কোনো শিক্ষক নেই। "শিক্ষক ও তথ্য" ট্যাব থেকে যোগ করুন।</p>';
   $("k_t").textContent=bd(L.length);$("k_s").textContent=fm(ts);$("k_p").textContent=fm(tp);$("k_d").textContent=fm(td);
   $("t_list").innerHTML=L.length?L.map(i=>{const t=T[i];return `<div class="le"><div><b>${esc(t.name)}</b> <span class="mut">${esc(t.designation)}</span>${S[i]?"":' <span class="tag">তথ্য নেই</span>'}<div class="mut">${S[i]&&S[i].phone?esc(S[i].phone)+" · ":""}বেতন ${fm(sal(i))}</div></div><div><button class="alt sm" data-det="${esc(i)}">তথ্য ও ইতিহাস</button></div></div>`}).join(""):'<p class="mut">কোনো শিক্ষক নেই।</p>';
   if(detId)showDet(detId);
@@ -134,7 +156,7 @@ async function pay(list,ym,date,fund,note){
   const b=writeBatch(db);let tot=0;
   list.forEach(({id,amount})=>{const name=T[id].name,lr=doc(collection(db,"ledger"));tot+=amount;
     b.set(lr,{date,ym:date.slice(0,7),desc:`বেতন: ${name} (${ym})`,cat:CAT,fund,type:"out",amount,by:me,createdAt:serverTimestamp(),src:"salary"});
-    b.set(doc(collection(db,"salaryPayments")),{staffId:id,name,ym,amount,paidDate:date,note:note||"",fund,ledgerRef:lr.id,by:me,createdAt:serverTimestamp()})});
+    const payCode="PAY-"+Math.floor(1000+Math.random()*9000);b.set(doc(collection(db,"salaryPayments")),{staffId:id,name,ym,amount,paidDate:date,note:note||"",payCode,fund,ledgerRef:lr.id,by:me,createdAt:serverTimestamp()})});
   b.set(doc(collection(db,"ledgerLog")),{action:"বেতন পরিশোধ",detail:`${ym} · ${list.length} জন · মোট ${tot}`,by:me,at:serverTimestamp()});
   try{await b.commit();return true}catch(e){msg("পরিশোধ করা যায়নি। আবার চেষ্টা করুন।");return false}
 }
@@ -206,6 +228,38 @@ onAuthStateChanged(auth,async u=>{
   $("guest").hidden=!!u;$("denied").hidden=!(u&&!ok);$("app").hidden=!ok;
   if(ok){try{await load()}catch(e){msg("তথ্য লোড করা যায়নি।")}}
 });
+
+// ---- ডিজিটাল স্বাক্ষর (ক্যানভাস প্যাড + Firestore)
+(function(){
+  const cv=$("sg_pad"),ctx=cv.getContext("2d");
+  let drawing=false,hasInk=false;
+  ctx.lineWidth=2.4;ctx.lineCap="round";ctx.strokeStyle="#0f3d2a";
+  const pos=e=>{const r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return{x:(t.clientX-r.left)*(cv.width/r.width),y:(t.clientY-r.top)*(cv.height/r.height)}};
+  const st=e=>{drawing=true;hasInk=true;const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);e.preventDefault()};
+  const mv=e=>{if(!drawing)return;const p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();e.preventDefault()};
+  const en=()=>{drawing=false};
+  cv.addEventListener("mousedown",st);cv.addEventListener("mousemove",mv);addEventListener("mouseup",en);
+  cv.addEventListener("touchstart",st,{passive:false});cv.addEventListener("touchmove",mv,{passive:false});cv.addEventListener("touchend",en);
+  $("sg_clear").onclick=()=>{ctx.clearRect(0,0,cv.width,cv.height);hasInk=false};
+
+  async function loadSigs(){
+    try{
+      const q=await getDocs(query(collection(db,"staffSignatures"),orderBy("at","desc")));
+      $("sg_list").innerHTML=q.empty?"":'<h4>সাম্প্রতিক স্বাক্ষরসমূহ</h4>'+q.docs.slice(0,15).map(d=>{const x=d.data();return `<div class="le"><div><b>${esc(x.name)}</b> <span class="tag">${esc(x.payCode)}</span></div><img src="${esc(x.sig)}" alt="স্বাক্ষর" style="height:40px;background:#fff;border-radius:6px;padding:2px"></div>`}).join("");
+    }catch(e){}
+  }
+  $("sg_send").onclick=async()=>{
+    const nm=$("sg_name").value.trim(),cd=$("sg_code").value.trim();
+    if(!nm||!cd||!hasInk)return msg("নাম, বেতন কোড এবং হাতে স্বাক্ষর দিন।");
+    try{
+      await addDoc(collection(db,"staffSignatures"),{name:nm,payCode:cd,sig:cv.toDataURL("image/png"),at:serverTimestamp()});
+      $("sg_name").value="";$("sg_code").value="";$("sg_clear").click();
+      msg("ডিজিটাল স্বাক্ষর সফলভাবে সংরক্ষিত হয়েছে ✓","okm");loadSigs();
+    }catch(e){msg("স্বাক্ষর সেভ করা যায়নি।")}
+  };
+  loadSigs();
+})();
+
 </script>
 <script src="premium-ui.js"></script>
 </body>
