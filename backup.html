@@ -55,7 +55,7 @@ input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import{getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import{getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import{getFirestore,doc,getDoc,collection,getDocs}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const ADMIN="imdadululummadrasah2020@gmail.com";
 const firebaseConfig={
@@ -101,9 +101,10 @@ $("b_j").onclick=async()=>{
   const{out,err}=await grab();showCnt(out,err);
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({exportedAt:new Date().toISOString(),data:out},null,1)],{type:"application/json"}));a.download="madrasa-full-backup-"+today()+".json";a.click();stamp();msg("JSON ব্যাকআপ নামানো হয়েছে।","okm");
 };
-const li=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>msg("লগইন করা যায়নি ("+e.code+")"));
+const li=()=>(()=>{const g=new GoogleAuthProvider();g.setCustomParameters({prompt:"select_account"});return signInWithPopup(auth,g)})().catch(e=>msg("লগইন করা যায়নি ("+e.code+")"));
 $("login").onclick=li;$("logout").onclick=()=>signOut(auth);
-onAuthStateChanged(auth,u=>{const ok=!!u&&u.emailVerified&&u.email===ADMIN;
+getRedirectResult(auth).catch(e=>{});
+onAuthStateChanged(auth,u=>{const ok=!!u&&u.email===ADMIN;
   $("login").hidden=!!u;$("logout").hidden=!u;$("who").hidden=!u;$("who").textContent=u?u.email:"";
   $("guest").hidden=!!u;$("denied").hidden=!(u&&!ok);$("app").hidden=!ok;if(ok)last()});
 </script>

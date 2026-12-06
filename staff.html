@@ -100,7 +100,7 @@ input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import{getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import{getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import{getFirestore,doc,collection,getDocs,setDoc,deleteDoc,writeBatch,query,orderBy,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const ADMIN="imdadululummadrasah2020@gmail.com";
 const firebaseConfig={
@@ -220,10 +220,11 @@ $("x_ex").onclick=()=>{
   XLSX.writeFile(wb,"madrasa-staff-backup-"+today()+".xlsx");
 };
 
-const li=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>msg("লগইন করা যায়নি ("+e.code+")"));
+const li=()=>(()=>{const g=new GoogleAuthProvider();g.setCustomParameters({prompt:"select_account"});return signInWithPopup(auth,g)})().catch(e=>msg("লগইন করা যায়নি ("+e.code+")"));
 $("login").onclick=li;$("logout").onclick=()=>signOut(auth);
+getRedirectResult(auth).catch(e=>{});
 onAuthStateChanged(auth,async u=>{
-  const ok=!!u&&u.emailVerified&&u.email===ADMIN;me=ok?u.email:"";
+  const ok=!!u&&u.email===ADMIN;me=ok?u.email:"";
   $("login").hidden=!!u;$("logout").hidden=!u;$("who").hidden=!u;$("who").textContent=u?u.email:"";
   $("guest").hidden=!!u;$("denied").hidden=!(u&&!ok);$("app").hidden=!ok;
   if(ok){try{await load()}catch(e){msg("তথ্য লোড করা যায়নি।")}}

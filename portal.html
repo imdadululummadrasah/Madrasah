@@ -40,7 +40,7 @@ ul.l{margin:6px 0;padding-left:20px}
 <div id="msg" role="status"></div>
 <section id="guest" class="card">
   <p>এই পাতা শুধু মাদ্রাসার অ্যাডমিনের জন্য। মাদ্রাসার Gmail দিয়ে লগইন করুন। অভিভাবকরা ফল দেখবেন <a href="result.html"><b>ফলাফল পাতায়</b></a>।</p>
-  <button id="login2">Google দিয়ে লগইন</button>
+  <button id="login2">Google দিয়ে লগইন</button> <button id="login_red" class="alt" style="margin-left:6px">পপআপ না খুললে (Redirect)</button>
   <div style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)">
     <p class="mut" style="margin:0 0 8px">অথবা সরাসরি Gmail ও পাসওয়ার্ড দিয়ে লগইন করুন (পপআপ ছাড়াই):</p>
     <div class="fg">
@@ -113,7 +113,7 @@ ul.l{margin:6px 0;padding-left:20px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import{getAuth,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import{getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import{getFirestore,doc,addDoc,updateDoc,collection,query,getDocs,writeBatch,orderBy,serverTimestamp,deleteField,setDoc}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const ADMIN="imdadululummadrasah2020@gmail.com";
@@ -316,14 +316,16 @@ $("s_list").onclick=async e=>{const a=e.target.closest("button[data-a]");if(!a)r
 
 function tab(t){["up","ad","st","fee","lg"].forEach(k=>{$("t_"+k).hidden=k!==t});document.querySelectorAll(".tabs button").forEach(b=>b.className=b.dataset.t===t?"on":"alt");if(t==="fee")renderFees();if(t==="lg")loadLoginLogs();}
 document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("button[data-t]");if(b)tab(b.dataset.t)};
-const li=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>msg("লগইন করা যায়নি ("+e.code+")"));
-$("login").onclick=li;$("login2").onclick=li;$("logout").onclick=()=>signOut(auth);
+const li=()=>(()=>{const g=new GoogleAuthProvider();g.setCustomParameters({prompt:"select_account"});return signInWithPopup(auth,g)})().catch(e=>msg("লগইন করা যায়নি ("+e.code+")"));
+$("login").onclick=li;$("login2").onclick=li;
+$("login_red").onclick=()=>{const g=new GoogleAuthProvider();g.setCustomParameters({prompt:"select_account"});signInWithRedirect(auth,g);};$("logout").onclick=()=>signOut(auth);
 $("p_ep_go").onclick=()=>{const em=$("p_em").value.trim(),pw=$("p_pw").value;if(!em||!pw)return msg("Gmail ও পাসওয়ার্ড দিন।");signInWithEmailAndPassword(auth,em,pw).catch(e=>msg("লগইন হয়নি ("+e.code+")"));};
+getRedirectResult(auth).catch(e=>{});
 onAuthStateChanged(auth,async u=>{
-  isAdmin=!!u&&u.emailVerified&&u.email===ADMIN;
+  isAdmin=!!u&&u.email===ADMIN;
   $("login").hidden=!!u;$("logout").hidden=!u;$("who").hidden=!u;$("who").textContent=u?u.email:"";
   $("guest").hidden=isAdmin;$("admin").hidden=!isAdmin;
-  if(u&&!isAdmin)msg("এই পাতা শুধু অ্যাডমিনের জন্য।");
+  if(u&&!isAdmin)msg("আপনি "+u.email+" দিয়ে লগইন আছেন। লগআউট করে "+ADMIN+" বেছে নিন।");
   if(isAdmin){await loadStudents();loadAdm();loadRuns()}
 });
 
