@@ -641,10 +641,22 @@
     }
   });
 
-  // Google Sign In
-  document.getElementById('iu-lg-google-btn').addEventListener('click', () => {
-    const fbLogin = document.getElementById('login');
-    if (fbLogin) fbLogin.click();
-    else window.iuUnlockGate();
+  // Google Sign In (Popup with automatic Redirect fallback for PWA/Mobile)
+  document.getElementById('iu-lg-google-btn').addEventListener('click', async () => {
+    const btn = document.getElementById('iu-lg-google-btn');
+    btn.disabled = true;
+    btn.querySelector('span').textContent = 'Google অ্যাকাউন্ট খোলা হচ্ছে...';
+    try {
+      if (window.iuAuthAPI && window.iuAuthAPI.googleSignIn) {
+        await window.iuAuthAPI.googleSignIn();
+      } else {
+        const fbLogin = document.getElementById('login');
+        if (fbLogin) fbLogin.click();
+        else window.iuUnlockGate();
+      }
+    } catch (err) {
+      btn.disabled = false;
+      btn.querySelector('span').textContent = 'Google দিয়ে এক-ক্লিক লগইন';
+    }
   });
 })();

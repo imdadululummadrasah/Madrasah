@@ -315,7 +315,7 @@ body.iu-has-shell section#stats { display: none !important; }
 }
 
 /* Liquid Glass Buttons + Spotlight Interaction + Mask Reveal Scroll */
-button:not(.iu-cat):not(.ghost):not(.iu-theme-inline):not(.iu-logout-inline):not(.iu-sp-close):not(.iu-glass-icon):not(.iu-lg-eye):not(.iu-loc-btn),
+button:not(.iu-cat):not(.ghost):not(.iu-theme-inline):not(.iu-logout-inline):not(.iu-sp-close):not(.iu-glass-icon):not(.iu-lg-eye):not(.iu-loc-btn):not(.iu-lg-tab):not(.iu-lg-link):not(.iu-lg-google),
 .btn, .iu-slide-cta, .iu-reserve-btn {
   position: relative !important; overflow: hidden !important;
   background: linear-gradient(135deg, rgba(22, 92, 63, 0.86), rgba(15, 61, 42, 0.76)) !important;
