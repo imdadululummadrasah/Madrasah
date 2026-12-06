@@ -526,7 +526,7 @@
         <h4>আপনার Gmail যাচাই করুন</h4>
         <p id="iu-ver-msg">আপনার Gmail ইনবক্সে একটি ভেরিফিকেশন লিংক পাঠানো হয়েছে। লিংকে ক্লিক করে নিচের বাটনে চাপ দিন।</p>
         <button type="button" class="iu-lg-btn" id="iu-ver-check">আমি ভেরিফাই করেছি ✓</button>
-        <div style="margin-top:12px"><button type="button" class="iu-lg-link" id="iu-ver-resend">আবার লিংক পাঠান</button></div>
+        <div style="margin-top:12px;display:flex;justify-content:center;gap:16px"><button type="button" class="iu-lg-link" id="iu-ver-resend">আবার লিংক পাঠান</button><button type="button" class="iu-lg-link" id="iu-ver-skip">পরে যাচাই করে ঢুকুন →</button></div>
         <div class="iu-lg-hint" id="iu-ver-hint" style="margin-top:8px"></div>
       </div>
     </div>
@@ -617,6 +617,7 @@
       else vh.textContent = 'এখনো Gmail-এর লিংকে ক্লিক করা হয়নি (ইনবক্স বা Spam চেক করুন)।';
     } else window.iuUnlockGate();
   });
+  document.getElementById('iu-ver-skip').addEventListener('click', () => window.iuUnlockGate());
   document.getElementById('iu-ver-resend').addEventListener('click', async () => {
     if (window.iuAuthAPI) {
       await window.iuAuthAPI.resendVerify();
@@ -657,6 +658,8 @@
     } catch (err) {
       btn.disabled = false;
       btn.querySelector('span').textContent = 'Google দিয়ে এক-ক্লিক লগইন';
+      const h = document.getElementById('iu-lg-pass-hint');
+      if (h) h.textContent = 'Google পপআপ খোলা যায়নি (' + (err.code || 'blocked') + ')। অনুগ্রহ করে উপরের "নতুন অ্যাকাউন্ট" ট্যাবে গিয়ে Gmail ও পাসওয়ার্ড দিয়ে ঢুকুন।';
     }
   });
 })();
