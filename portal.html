@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>অ্যাডমিন পোর্টাল | ইমদাদুল উলুম মাদ্রাসা</title>
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f3d2a">
 <link rel="icon" href="icon-192.png?v=8">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
@@ -38,18 +39,7 @@ ul.l{margin:6px 0;padding-left:20px}
 <main class="wrap">
 <h1 style="margin-top:20px">অ্যাডমিন পোর্টাল</h1>
 <div id="msg" role="status"></div>
-<section id="guest" class="card">
-  <p>এই পাতা শুধু মাদ্রাসার অ্যাডমিনের জন্য। মাদ্রাসার Gmail দিয়ে লগইন করুন। অভিভাবকরা ফল দেখবেন <a href="result.html"><b>ফলাফল পাতায়</b></a>।</p>
-  <button id="login2">Google দিয়ে লগইন</button> <button id="login_red" class="alt" style="margin-left:6px">পপআপ না খুললে (Redirect)</button>
-  <div style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)">
-    <p class="mut" style="margin:0 0 8px">অথবা সরাসরি Gmail ও পাসওয়ার্ড দিয়ে লগইন করুন (পপআপ ছাড়াই):</p>
-    <div class="fg">
-      <div><input id="p_em" type="email" value="imdadululummadrasah2020@gmail.com" placeholder="imdadululummadrasah2020@gmail.com"></div>
-      <div><input id="p_pw" type="password" placeholder="পাসওয়ার্ড"></div>
-    </div>
-    <div class="row"><button type="button" id="p_ep_go">পাসওয়ার্ড দিয়ে লগইন</button></div>
-  </div>
-</section>
+<section id="guest" class="card"><p>এই পাতা শুধু মাদ্রাসার অ্যাডমিনের জন্য। অভিভাবকরা ফল দেখবেন <a href="result.html"><b>ফলাফল পাতায়</b></a>।</p><button id="login2">অ্যাডমিন লগইন (Google)</button></section>
 
 <section id="admin" hidden>
 <div class="tabs"><button data-t="up" class="on">ফল আপলোড</button><button data-t="ad" class="alt">ভর্তির আবেদন</button><button data-t="st" class="alt">ছাত্র তালিকা</button><button data-t="fee" class="alt">বেতন ও WhatsApp নোটিশ</button><button data-t="lg" class="alt">লগইন ইতিহাস</button></div>
@@ -317,9 +307,8 @@ $("s_list").onclick=async e=>{const a=e.target.closest("button[data-a]");if(!a)r
 function tab(t){["up","ad","st","fee","lg"].forEach(k=>{$("t_"+k).hidden=k!==t});document.querySelectorAll(".tabs button").forEach(b=>b.className=b.dataset.t===t?"on":"alt");if(t==="fee")renderFees();if(t==="lg")loadLoginLogs();}
 document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("button[data-t]");if(b)tab(b.dataset.t)};
 const li=()=>(()=>{const g=new GoogleAuthProvider();g.setCustomParameters({prompt:"select_account"});return signInWithPopup(auth,g)})().catch(e=>msg("লগইন করা যায়নি ("+e.code+")"));
-$("login").onclick=li;$("login2").onclick=li;
-$("login_red").onclick=()=>{const g=new GoogleAuthProvider();g.setCustomParameters({prompt:"select_account"});signInWithRedirect(auth,g);};$("logout").onclick=()=>signOut(auth);
-$("p_ep_go").onclick=()=>{const em=$("p_em").value.trim(),pw=$("p_pw").value;if(!em||!pw)return msg("Gmail ও পাসওয়ার্ড দিন।");signInWithEmailAndPassword(auth,em,pw).catch(e=>msg("লগইন হয়নি ("+e.code+")"));};
+$("login").onclick=li;$("login2").onclick=li;$("logout").onclick=()=>signOut(auth);
+
 getRedirectResult(auth).catch(e=>{});
 onAuthStateChanged(auth,async u=>{
   isAdmin=!!u&&u.email===ADMIN;

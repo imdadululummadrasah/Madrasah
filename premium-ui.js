@@ -47,6 +47,15 @@
       syncIcon();
     });
     acts.appendChild(tBtn);
+    if (document.getElementById('aboutsec')) {
+      const admBtn = document.createElement('a');
+      admBtn.href = 'portal.html';
+      admBtn.id = 'iu-admin-login-nav';
+      admBtn.className = 'iu-logout-inline';
+      admBtn.style.textDecoration = 'none';
+      admBtn.textContent = 'লগইন';
+      acts.appendChild(admBtn);
+    }
     navInner.appendChild(acts);
   }
 

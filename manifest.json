@@ -1,24 +1,37 @@
 {
+  "id": "/Madrasah/",
   "name": "ইমদাদুল উলুম মাদ্রাসা",
   "short_name": "ইমদাদুল উলুম মাদ্রাসা",
+  "description": "খিল্লাপাড়া, উনকোট, চৌদ্দগ্রাম, কুমিল্লা • স্থাপিত ২০২০",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#14532d",
-  "lang": "bn",
+  "background_color": "#0f3d2a",
+  "theme_color": "#0f3d2a",
   "icons": [
     {
       "src": "icon-192.png?v=8",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png?v=8",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "icon-512.png?v=8",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png?v=8",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
