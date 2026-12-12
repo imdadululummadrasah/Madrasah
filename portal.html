@@ -241,11 +241,13 @@ function renderAdm(){
     const has=a.studentId&&stu[a.studentId],op=(CLS.includes(a.cls)?"":'<option value="">— শ্রেণি বাছুন —</option>')+CLS.map(c=>`<option${c===a.cls?" selected":""}>${esc(c)}</option>`).join("");
     const yes=a.status!=="approved"?`<div class="row" style="margin-top:6px">${has?"":`<select data-c="${esc(a.id)}" style="width:auto">${op}</select>`}<button class="sm" data-ok="${esc(a.id)}">${has?"আবার অনুমোদন (ছাত্র আবার চালু)":"ভর্তি নিশ্চিত করুন"}</button>`:"";
     const no=a.status!=="rejected"?(yes?"":'<div class="row" style="margin-top:6px">')+`<button class="alt sm" data-no="${esc(a.id)}">${a.status==="approved"?"বাতিল করুন (ছাত্র বন্ধ হবে)":"বাতিল"}</button>`:"";
-    return `<div class="item"><b>${esc(a.name)}</b> <span class="tag">${a.type==="old"?"পুরাতন":"নতুন"}</span><br><span class="mut">পিতা: ${esc(a.father)} · আবেদন: ${esc(a.cls)} · পূর্বে: ${esc(a.prevClass)} · ফোন: ${esc(a.phone)}${a.gmail?" · "+esc(a.gmail):""}${has?" · রোল: "+bd(has.roll):""}</span>${yes}${no}${yes||no?"</div>":""}</div>`}).join(""):'<p class="mut">এই তালিকায় কোনো আবেদন নেই।</p>';
+    const del=(yes||no?"":'<div class="row" style="margin-top:6px">')+`<button class="bad sm" data-adel="${esc(a.id)}">ডিলিট</button></div>`;
+    return `<div class="item"><b>${esc(a.name)}</b> <span class="tag">${a.type==="old"?"পুরাতন":"নতুন"}</span><br><span class="mut">পিতা: ${esc(a.father)} · আবেদন: ${esc(a.cls)} · পূর্বে: ${esc(a.prevClass)} · ফোন: ${esc(a.phone)}${a.gmail?" · "+esc(a.gmail):""}${has?" · রোল: "+bd(has.roll):""}</span>${yes}${no}${del}</div>`}).join(""):'<p class="mut">এই তালিকায় কোনো আবেদন নেই।</p>';
 }
 $("a_tabs").onclick=e=>{const b=e.target.closest("button[data-s]");if(b){aTab=b.dataset.s;renderAdm()}};
 $("a_list").onclick=async e=>{
-  const ok=e.target.closest("button[data-ok]"),no=e.target.closest("button[data-no]");
+  const ok=e.target.closest("button[data-ok]"),no=e.target.closest("button[data-no]"),adel=e.target.closest("button[data-adel]");
+  if(adel){const id=adel.dataset.adel;if(adel.dataset.arm!==id){adel.dataset.arm=id;adel.textContent="নিশ্চিত? মুছুন";return}try{await deleteDoc(doc(db,"admissions",id));msg("আবেদনটি ডিলিট করা হয়েছে।","okm");loadAdm()}catch(err){msg("ডিলিট করা যায়নি (Firestore Rules দেখুন)।")}return}
   try{
     if(no){const a=adm[no.dataset.no],b=writeBatch(db);b.update(doc(db,"admissions",a.id),{status:"rejected"});if(a.studentId&&stu[a.studentId])b.update(doc(db,"students",a.studentId),{active:false});await b.commit();msg(a.studentId?"বাতিল হয়েছে, ছাত্র বন্ধ করা হয়েছে।":"বাতিল হয়েছে।","okm");await loadStudents();loadAdm();return}
     if(!ok)return;const a=adm[ok.dataset.ok];if(!a||a.status==="approved")return;const b=writeBatch(db);

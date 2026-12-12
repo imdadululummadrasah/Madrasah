@@ -72,7 +72,7 @@ input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--
 <div class="kp"><div><b id="k_c" class="out">০</b><span>বর্তমান জের (সব সময়)</span></div><div><b id="k_i" class="in">০</b><span>এই বছরের আয়</span></div><div><b id="k_o" class="out">০</b><span>এই বছরের ব্যয়</span></div><div><b id="k_n">০</b><span>এই বছরের নিট</span></div></div></div>
 <div class="card"><h3>ফান্ডওয়ারি জের (সব সময়)</h3><div class="scroll"><table id="d_f"></table></div></div>
 <div class="card"><h3>খাতওয়ারি (এই বছর)</h3><div id="d_c"></div></div>
-<div class="card"><h3>বার্ষিক সারসংক্ষেপ প্রকাশ</h3><p class="mut">উপরে বেছে নেওয়া সালের মোট আয় ও ব্যয় (প্রারম্ভিক জের বাদে) ওয়েবসাইটে সবার জন্য প্রকাশ হবে। খাতার বিস্তারিত কেউ দেখবে না।</p><label>মন্তব্য (ঐচ্ছিক)</label><input id="p_n" maxlength="500"><div class="row"><button id="p_go" class="gold">এই বছরের সারসংক্ষেপ প্রকাশ করুন</button></div></div>
+<div class="card"><h3>বার্ষিক সারসংক্ষেপ প্রকাশ</h3><p class="mut">উপরে বেছে নেওয়া সালের মোট আয় ও ব্যয় (প্রারম্ভিক জের বাদে) ওয়েবসাইটে সবার জন্য প্রকাশ হবে। খাতার বিস্তারিত কেউ দেখবে না।</p><label>মন্তব্য (ঐচ্ছিক)</label><input id="p_n" maxlength="500"><div class="row"><button id="p_go" class="gold">এই বছরের সারসংক্ষেপ প্রকাশ করুন</button><button id="p_del" class="alt" style="color:var(--bad);border-color:var(--bad)">এই বছরের প্রকাশিত সারসংক্ষেপ মুছুন</button></div></div>
 </div>
 
 <div id="t_n" hidden><div class="card"><h3>নতুন এন্ট্রি</h3>
@@ -103,7 +103,7 @@ input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import{getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import{getFirestore,doc,collection,getDocs,addDoc,setDoc,writeBatch,query,orderBy,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import{getFirestore,doc,collection,getDocs,addDoc,setDoc,deleteDoc,writeBatch,query,orderBy,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const ADMIN="imdadululummadrasah2020@gmail.com";
 const firebaseConfig={
   apiKey:"AIzaSyDrp0KolQijl6Y6dN6wk2PBWLOahsb0OPE",
@@ -170,7 +170,7 @@ function render(){
 function renderList(){
   const m=$("l_m").value,q=$("l_q").value.trim(),fixed=new Set(E.filter(e=>e.corrects).map(e=>e.corrects));
   const L=E.filter(e=>(!m||e.ym===m)&&(!q||String(e.desc).includes(q)||String(e.voucher||"").includes(q))).slice().reverse().slice(0,300);
-  $("l_list").innerHTML=L.length?L.map(e=>`<div class="le"><div><b>${esc(e.desc)}</b> ${fixed.has(e.id)?'<span class="tag">সংশোধিত</span>':""}${e.corrects?'<span class="tag">সংশোধনী</span>':""}<div class="mut">${dt(e.date)} · ${esc(e.voucher||"নং নেই")} · ${esc(e.cat)} · ${esc(e.fund)}</div>${!fixed.has(e.id)&&!e.corrects?`<button class="alt sm" data-fx="${esc(e.id)}" style="margin-top:4px">সংশোধন</button>`:""}</div>
+  $("l_list").innerHTML=L.length?L.map(e=>`<div class="le"><div><b>${esc(e.desc)}</b> ${fixed.has(e.id)?'<span class="tag">সংশোধিত</span>':""}${e.corrects?'<span class="tag">সংশোধনী</span>':""}<div class="mut">${dt(e.date)} · ${esc(e.voucher||"নং নেই")} · ${esc(e.cat)} · ${esc(e.fund)}</div><div class="row" style="margin-top:4px;gap:6px">${!fixed.has(e.id)&&!e.corrects?`<button class="alt sm" data-fx="${esc(e.id)}">সংশোধন</button>`:""}<button class="alt sm" data-del="${esc(e.id)}" style="color:var(--bad);border-color:var(--bad)">ডিলিট</button></div></div>
   <div class="am ${e.type==="in"?"in":"out"}">${e.type==="in"?"+":"−"} ${fm(e.amount)}<div class="mut">জের ${fm(e.bal)}</div></div></div>`).join(""):'<p class="mut">কোনো এন্ট্রি নেই।</p>';
 }
 $("d_y").onchange=render;$("l_m").onchange=renderList;$("l_q").oninput=renderList;
@@ -184,6 +184,8 @@ $("n_go").onclick=async()=>{
     ["n_a","n_s","n_v"].forEach(i=>$(i).value="");msg("খাতায় উঠেছে।","okm");await load()}catch(e){msg("তোলা যায়নি। আবার চেষ্টা করুন।")}
 };
 $("l_list").onclick=async e=>{
+  const dbBtn=e.target.closest("button[data-del]");
+  if(dbBtn){const id=dbBtn.dataset.del;if(dbBtn.dataset.arm!==id){dbBtn.dataset.arm=id;dbBtn.textContent="নিশ্চিত? মুছুন";return}try{await deleteDoc(doc(db,"ledger",id));await addLog("এন্ট্রি ডিলিট",id);msg("এন্ট্রি মুছে ফেলা হয়েছে।","okm");await load()}catch(err){msg("ডিলিট করা যায়নি (Firestore Rules দেখুন)।")}return}
   const b=e.target.closest("button[data-fx]");if(!b)return;const o=E.find(x=>x.id===b.dataset.fx);if(!o)return;
   if(b.dataset.arm!==o.id){b.dataset.arm=o.id;b.textContent="নিশ্চিত? (উল্টো এন্ট্রি হবে)";return}
   const d=today();try{await addEntries([{date:d,desc:"সংশোধন (বাতিল): "+o.desc,cat:o.cat,fund:o.fund,type:o.type==="in"?"out":"in",amount:o.amount,ym:d.slice(0,7),corrects:o.id}]);
@@ -195,6 +197,12 @@ $("m_list").onclick=async e=>{
   const b=e.target.closest("button[data-lk]");if(!b)return;const m=b.dataset.lk,v=b.dataset.v==="1";
   if(b.dataset.arm!==m){b.dataset.arm=m;b.textContent="নিশ্চিত?";return}
   try{await setDoc(doc(db,"ledgerMonths",m),{locked:v,by:me,at:serverTimestamp()});await addLog(v?"মাস লক":"মাস খোলা",m);await load();msg(v?"মাস লক হয়েছে।":"মাস খোলা হয়েছে।","okm")}catch(err){msg("করা যায়নি।")}
+};
+$("p_del").onclick=async()=>{
+  const y=$("d_y").value,b=$("p_del");
+  if(b.dataset.arm!==y){b.dataset.arm=y;b.textContent=`নিশ্চিত? ${bd(y)} সালের প্রকাশিত সারসংক্ষেপ মুছুন`;return}
+  b.dataset.arm="";b.textContent="এই বছরের প্রকাশিত সারসংক্ষেপ মুছুন";
+  try{await deleteDoc(doc(db,"annual",y));await addLog("বার্ষিক সারসংক্ষেপ ডিলিট",y);msg(bd(y)+" সালের প্রকাশিত সারসংক্ষেপ মুছে ফেলা হয়েছে।","okm")}catch(e){msg("মোছা যায়নি।")}
 };
 $("p_go").onclick=async()=>{
   const y=$("d_y").value,Y=E.filter(e=>e.date.startsWith(y)),inc=sum(Y,"in",true),exp=sum(Y,"out");
