@@ -59,11 +59,56 @@
     navInner.appendChild(acts);
   }
 
-  // 3. Upgrade Mobile Bottom Nav Center Button
+  // 3. 01 - LIQUID GLASS Sliding Tab Bar
   const mobNav = document.querySelector('.iu-bottom-nav');
   if (mobNav) {
-    const links = mobNav.querySelectorAll('a');
-    if (links[2]) links[2].classList.add('iu-center-fab');
+    const links = Array.from(mobNav.querySelectorAll('a'));
+    const ind = document.createElement('div');
+    ind.className = 'iu-lg-indicator';
+    mobNav.prepend(ind);
+
+    const pName = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    let activeIdx = 0;
+    if (pName.includes('result')) activeIdx = 2;
+    else if (pName.includes('archive')) activeIdx = 3;
+    else if (pName.includes('portal')) activeIdx = 4;
+    else if (location.hash === '#apply') activeIdx = 1;
+
+    const placeInd = (idx, animate) => {
+      const target = links[idx];
+      if (!target) return;
+      links.forEach((a, i) => a.classList.toggle('active', i === idx));
+      if (!animate) ind.style.transition = 'none';
+      const x = target.offsetLeft;
+      const w = target.offsetWidth;
+      if (w > 0) {
+        ind.style.width = w + 'px';
+        ind.style.transform = `translateX(${x}px)`;
+      }
+      if (!animate) {
+        ind.offsetHeight;
+        ind.style.transition = '';
+      } else {
+        ind.classList.add('gliding');
+        setTimeout(() => ind.classList.remove('gliding'), 380);
+      }
+    };
+
+    requestAnimationFrame(() => placeInd(activeIdx, false));
+    window.addEventListener('resize', () => placeInd(activeIdx, false));
+
+    links.forEach((a, i) => {
+      a.addEventListener('click', (e) => {
+        activeIdx = i;
+        placeInd(i, true);
+        const href = a.getAttribute('href') || '';
+        const isSamePage = (href.startsWith('#') || (href.includes('#') && pName === 'index.html'));
+        if (!isSamePage && href && !href.endsWith(pName)) {
+          e.preventDefault();
+          setTimeout(() => { location.href = href; }, 200);
+        }
+      });
+    });
   }
 
   // 4. AIRBNB-STYLE APP SHELL ON index.html
