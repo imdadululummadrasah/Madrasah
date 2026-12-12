@@ -30,6 +30,25 @@ ul.l{margin:6px 0;padding-left:20px}
 #msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:92vw;padding:12px 20px;border-radius:10px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);z-index:50;display:none}#msg.show{display:block}#msg.bad{color:var(--bad)}#msg.okm{color:var(--ok)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chip{border:1px solid var(--line);border-radius:20px;padding:2px 12px;font-size:14px}details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;padding:4px 0}
 .sub{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.sub button.on{background:var(--gold);color:#1c1608}
+
+#a4_print_sheet{display:none}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+  body{background:#fff!important;color:#000!important;padding:0!important}
+  body > *:not(#a4_print_sheet){display:none!important}
+  #a4_print_sheet{display:block!important;width:100%;font-family:"Noto Sans Bengali","Nirmala UI",sans-serif;color:#111}
+  .a4-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid #0f3d2a;padding-bottom:10px;margin-bottom:14px}
+  .a4-head img{width:48px;height:48px;border-radius:8px}
+  .a4-head h2{margin:0;font-size:20px;color:#0f3d2a}
+  .a4-head p{margin:2px 0 0;font-size:12px;color:#444}
+  .a4-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;margin-bottom:10px;background:#f4f6f3;padding:8px 12px;border-radius:6px;border:1px solid #d5ddd7}
+  .a4-cls{margin:12px 0 4px;font-size:15px;font-weight:700;color:#0f3d2a;border-left:4px solid #c8a24a;padding-left:8px}
+  .a4-tbl{width:100%;border-collapse:collapse;margin-bottom:12px;font-size:12.5px}
+  .a4-tbl th,.a4-tbl td{border:1px solid #cfd8d1;padding:5px 7px;text-align:left}
+  .a4-tbl th{background:#0f3d2a;color:#fff;font-weight:600}
+  .a4-tbl tr:nth-child(even) td{background:#f9fbf9}
+  .a4-foot{margin-top:16px;font-size:11px;color:#555;text-align:right}
+}
 </style>
 <link rel="stylesheet" href="premium-ui.css">
 </head>
@@ -68,7 +87,7 @@ ul.l{margin:6px 0;padding-left:20px}
 <div class="card"><h3>একজন ছাত্র যোগ করুন</h3>
 <div class="fg"><div><label>নাম</label><input id="s_n" maxlength="80"></div><div><label>পিতার নাম</label><input id="s_f" maxlength="80"></div><div><label>শ্রেণি</label><select id="s_c"></select></div><div><label>রোল</label><input id="s_r" type="number" min="1"></div><div><label>WhatsApp নম্বর</label><input id="s_p" type="tel" maxlength="20"></div></div>
 <div class="row"><button id="s_add">যোগ করুন</button></div></div>
-<div class="card"><h3>শ্রেণিভিত্তিক ছাত্র তালিকা</h3><select id="s_st" style="margin-bottom:8px"><option value="on">চালু ছাত্র</option><option value="off">বন্ধ ছাত্র (এখান থেকে আবার চালু করা যাবে)</option><option value="all">সব ছাত্র</option></select><input id="s_q" placeholder="নাম দিয়ে খুঁজুন"><div id="s_list"></div></div>
+<div class="card"><div class="row" style="margin:0 0 10px"><h3 style="margin:0">শ্রেণিভিত্তিক ছাত্র তালিকা</h3><span class="sp"></span><button type="button" class="alt sm" id="s_print">🖨️ প্রিন্ট (A4)</button><button type="button" class="sm" id="s_pdf">📄 PDF ডাউনলোড (A4)</button></div><select id="s_st" style="margin-bottom:8px"><option value="on">চালু ছাত্র</option><option value="off">বন্ধ ছাত্র (এখান থেকে আবার চালু করা যাবে)</option><option value="all">সব ছাত্র</option></select><input id="s_q" placeholder="নাম দিয়ে খুঁজুন"><div id="s_list"></div></div>
 </div>
 
 <div id="t_fee" hidden>
@@ -78,6 +97,10 @@ ul.l{margin:6px 0;padding-left:20px}
     <div class="fg">
       <div><label>মাস নির্বাচন</label><input id="fee_m" type="month"></div>
       <div><label>শ্রেণি ফিল্টার</label><select id="fee_c"></select></div>
+    </div>
+    <div class="row">
+      <button type="button" class="alt sm" id="fee_print">🖨️ মাসিক বেতন প্রিন্ট (A4)</button>
+      <button type="button" class="sm" id="fee_pdf">📄 মাসিক বেতন PDF ডাউনলোড (A4)</button>
     </div>
   </div>
   <div class="card">
@@ -99,12 +122,13 @@ ul.l{margin:6px 0;padding-left:20px}
 </div>
 </section>
 </main>
+<div id="a4_print_sheet" aria-hidden="true"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import{getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import{getFirestore,doc,addDoc,updateDoc,collection,query,getDocs,writeBatch,orderBy,serverTimestamp,deleteField,setDoc}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import{getFirestore,doc,addDoc,updateDoc,deleteDoc,collection,query,getDocs,writeBatch,orderBy,serverTimestamp,deleteField,setDoc}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const ADMIN="imdadululummadrasah2020@gmail.com";
 const firebaseConfig={
@@ -244,7 +268,7 @@ function renderStudents(){
   $("s_list").innerHTML=cs.map(c=>{
     const L=all.filter(s=>s.cls===c&&(sf==="all"||(sf==="off")===(s.active===false))&&(!f||String(s.name).includes(f))).sort((a,b)=>(a.roll||0)-(b.roll||0));
     if(!L.length&&(f||sf==="off"))return"";
-    return `<details${f||sf==="off"?" open":""}><summary><b>${esc(c)}</b> — ${bd(all.filter(s=>s.cls===c&&s.active!==false).length)} জন${all.some(s=>s.cls===c&&s.active===false)?" (বন্ধ: "+bd(all.filter(s=>s.cls===c&&s.active===false).length)+")":""}</summary>${L.length?L.map(s=>`<div class="item"><b>${esc(s.name)}</b> <span class="tag">${s.admissionId?"অনলাইন":"অফলাইন"}</span>${s.active===false?' <span class="tag">বন্ধ</span>':""}<br><span class="mut">রোল ${bd(s.roll||"")} · পিতা: ${esc(s.father||"—")} · ${esc(s.phone||"")}</span><div class="row" style="margin-top:6px"><button class="alt sm" data-a="${esc(s.id)}">${s.active===false?"চালু করুন":"বন্ধ করুন"}</button></div></div>`).join(""):'<p class="mut">কোনো ছাত্র নেই।</p>'}</details>`}).join("");
+    return `<details${f||sf==="off"?" open":""}><summary><b>${esc(c)}</b> — ${bd(all.filter(s=>s.cls===c&&s.active!==false).length)} জন${all.some(s=>s.cls===c&&s.active===false)?" (বন্ধ: "+bd(all.filter(s=>s.cls===c&&s.active===false).length)+")":""}</summary>${L.length?L.map(s=>`<div class="item"><b>${esc(s.name)}</b> <span class="tag">${s.admissionId?"অনলাইন":"অফলাইন"}</span>${s.active===false?' <span class="tag">বন্ধ</span>':""}<br><span class="mut">রোল ${bd(s.roll||"")} · পিতা: ${esc(s.father||"—")} · ${esc(s.phone||"")}</span><div class="row" style="margin-top:6px;gap:6px"><button class="sm${s.active!==false?"":" alt"}" data-on="${esc(s.id)}"${s.active!==false?" disabled":""}>${s.active!==false?"অন ✓":"অন করুন"}</button><button class="sm${s.active===false?"":" alt"}" data-off="${esc(s.id)}"${s.active===false?" disabled":""}>${s.active===false?"অফ ✓":"অফ করুন"}</button><button class="bad sm" data-del="${esc(s.id)}">ডিলিট</button></div></div>`).join(""):'<p class="mut">কোনো ছাত্র নেই।</p>'}</details>`}).join("");
 }
 $("s_q").oninput=renderStudents;$("s_st").onchange=renderStudents;
 let lastStat="";
@@ -302,7 +326,15 @@ $("s_add").onclick=async()=>{
   const n=$("s_n").value.trim(),r=parseInt($("s_r").value);if(!n||!(r>0))return msg("নাম ও রোল দিন।");if(Object.values(stu).some(x=>x.cls===$("s_c").value&&x.roll===r))return msg("এই শ্রেণিতে এই রোল আগে থেকেই আছে।");
   try{await addDoc(collection(db,"students"),{name:n,father:$("s_f").value.trim(),cls:$("s_c").value,roll:r,phone:$("s_p").value.trim(),active:true,source:"offline",createdAt:serverTimestamp()});["s_n","s_f","s_r","s_p"].forEach(i=>$(i).value="");msg("যোগ হয়েছে।","okm");loadStudents()}catch(e){msg("যোগ করা যায়নি।")}
 };
-$("s_list").onclick=async e=>{const a=e.target.closest("button[data-a]");if(!a)return;const s=stu[a.dataset.a];try{await updateDoc(doc(db,"students",s.id),{active:s.active===false});loadStudents()}catch(err){msg("আপডেট করা যায়নি।")}};
+$("s_list").onclick=async e=>{
+  const onB=e.target.closest("button[data-on]"),offB=e.target.closest("button[data-off]"),delB=e.target.closest("button[data-del]");
+  if(onB){const s=stu[onB.dataset.on];if(!s)return;try{await updateDoc(doc(db,"students",s.id),{active:true});msg("ছাত্র চালু করা হয়েছে।","okm");loadStudents()}catch(err){msg("আপডেট করা যায়নি।")}return}
+  if(offB){const s=stu[offB.dataset.off];if(!s)return;try{await updateDoc(doc(db,"students",s.id),{active:false});msg("ছাত্র বন্ধ করা হয়েছে।","okm");loadStudents()}catch(err){msg("আপডেট করা যায়নি।")}return}
+  if(delB){const s=stu[delB.dataset.del];if(!s)return;
+    if(delB.dataset.arm!==s.id){delB.dataset.arm=s.id;delB.textContent="নিশ্চিত? মুছুন";return}
+    try{await deleteDoc(doc(db,"students",s.id));msg("ছাত্র তালিকা থেকে ডিলিট করা হয়েছে।","okm");loadStudents()}catch(err){msg("ডিলিট করা যায়নি।")}
+  }
+};
 
 function tab(t){["up","ad","st","fee","lg"].forEach(k=>{$("t_"+k).hidden=k!==t});document.querySelectorAll(".tabs button").forEach(b=>b.className=b.dataset.t===t?"on":"alt");if(t==="fee")renderFees();if(t==="lg")loadLoginLogs();}
 document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("button[data-t]");if(b)tab(b.dataset.t)};
@@ -368,6 +400,40 @@ async function loadLoginLogs(){
   }catch(e){$("lg_list").innerHTML='<p class="er">লগইন তালিকা আনা যায়নি। Firestore Rules আপডেট আছে কি না দেখুন।</p>'}
 }
 
+
+function printA4(title,metaHtml,bodyHtml,isPdf){
+  const sh=$("a4_print_sheet");
+  sh.innerHTML=`<div class="a4-head"><img src="icon-192.png?v=8" alt=""><div><h2>ইমদাদুল উলুম মাদ্রাসা</h2><p>খিল্লা-পাড়া, চৌদ্দগ্রাম, কুমিল্লা · ${esc(title)}</p></div></div><div class="a4-meta">${metaHtml}</div>${bodyHtml}<div class="a4-foot">প্রিন্টের তারিখ: ${esc(new Date().toLocaleDateString("bn-BD"))} · সাইজ: A4</div>`;
+  if(isPdf)msg("প্রিন্ট মেনু থেকে 'Save as PDF' (A4) নির্বাচন করে সেভ করুন।","okm");
+  setTimeout(()=>window.print(),150);
+}
+function exportStudentA4(isPdf){
+  const f=$("s_q").value.trim(),sf=$("s_st").value,all=Object.values(stu);
+  const cs=CLS.concat([...new Set(all.map(s=>s.cls))].filter(c=>!CLS.includes(c)));
+  let total=0,html="";
+  cs.forEach(c=>{
+    const L=all.filter(s=>s.cls===c&&(sf==="all"||(sf==="off")===(s.active===false))&&(!f||String(s.name).includes(f))).sort((a,b)=>(a.roll||0)-(b.roll||0));
+    if(!L.length)return;
+    total+=L.length;
+    html+=`<div class="a4-cls">${esc(c)} (${bd(L.length)} জন)</div><table class="a4-tbl"><thead><tr><th>ক্রমিক</th><th>রোল</th><th>ছাত্রের নাম</th><th>পিতার নাম</th><th>মোবাইল/WhatsApp</th><th>অবস্থা</th></tr></thead><tbody>${L.map((s,idx)=>`<tr><td>${bd(idx+1)}</td><td>${bd(s.roll||"—")}</td><td><b>${esc(s.name)}</b></td><td>${esc(s.father||"—")}</td><td>${esc(s.phone||"—")}</td><td>${s.active===false?"বন্ধ":"চালু"}</td></tr>`).join("")}</tbody></table>`;
+  });
+  if(!html)return msg("প্রিন্ট করার মতো কোনো ছাত্র পাওয়া যায়নি।");
+  const stLabel=sf==="on"?"চালু ছাত্র":(sf==="off"?"বন্ধ ছাত্র":"সব ছাত্র");
+  printA4("শ্রেণিভিত্তিক ছাত্র তালিকা",`<span><b>অবস্থা:</b> ${esc(stLabel)}</span><span><b>মোট ছাত্র:</b> ${bd(total)} জন</span>`,html,isPdf);
+}
+function exportFeeA4(isPdf){
+  const m=$("fee_m").value||new Date().toISOString().slice(0,7),cf=$("fee_c").value;
+  const activeStu=Object.values(stu).filter(s=>s.active!==false&&(cf==="all"||s.cls===cf)).sort((a,b)=>ci(a.cls)-ci(b.cls)||(a.roll||0)-(b.roll||0));
+  if(!activeStu.length)return msg("এই ফিল্টারে কোনো ছাত্র নেই।");
+  const paid=activeStu.filter(s=>Boolean(s.feeStatus&&s.feeStatus[m])).length;
+  const due=activeStu.length-paid;
+  const html=`<table class="a4-tbl"><thead><tr><th>ক্রমিক</th><th>নাম</th><th>শ্রেণি</th><th>রোল</th><th>মোবাইল</th><th>বেতনের অবস্থা</th></tr></thead><tbody>${activeStu.map((s,idx)=>{const ok=Boolean(s.feeStatus&&s.feeStatus[m]);return `<tr><td>${bd(idx+1)}</td><td><b>${esc(s.name)}</b></td><td>${esc(s.cls)}</td><td>${bd(s.roll||"—")}</td><td>${esc(s.phone||"—")}</td><td><b>${ok?"পরিশোধিত ✓":"বকেয়া"}</b></td></tr>`}).join("")}</tbody></table>`;
+  printA4("মাসিক ছাত্র বেতন রিপোর্ট",`<span><b>মাস:</b> ${bd(m)}</span><span><b>শ্রেণি:</b> ${esc(cf==="all"?"সব শ্রেণি":cf)}</span><span><b>মোট:</b> ${bd(activeStu.length)} · <b>পরিশোধিত:</b> ${bd(paid)} · <b>বকেয়া:</b> ${bd(due)}</span>`,html,isPdf);
+}
+$("s_print").onclick=()=>exportStudentA4(false);
+$("s_pdf").onclick=()=>exportStudentA4(true);
+$("fee_print").onclick=()=>exportFeeA4(false);
+$("fee_pdf").onclick=()=>exportFeeA4(true);
 </script>
 <script src="premium-ui.js"></script>
 </body>

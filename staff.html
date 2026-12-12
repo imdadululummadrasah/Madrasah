@@ -34,6 +34,25 @@ input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--
 #msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:92vw;padding:12px 20px;border-radius:10px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);z-index:50;display:none}#msg.show{display:block}#msg.bad{color:var(--bad)}#msg.okm{color:var(--ok)}
 .seg{display:flex;gap:10px}.seg label{flex:1;margin:0;border:1px solid var(--line);border-radius:8px;padding:9px;text-align:center;color:var(--ink);cursor:pointer}.seg input{position:absolute;opacity:0;width:0}.seg label:has(input:checked){background:var(--pri);color:var(--prifg)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#a4_print_sheet{display:none}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+  body{background:#fff!important;color:#000!important;padding:0!important}
+  body > *:not(#a4_print_sheet){display:none!important}
+  #a4_print_sheet{display:block!important;width:100%;font-family:"Noto Sans Bengali","Nirmala UI",sans-serif;color:#111}
+  .a4-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid #0f3d2a;padding-bottom:10px;margin-bottom:12px}
+  .a4-head img{width:46px;height:46px;border-radius:8px}
+  .a4-head h2{margin:0;font-size:20px;color:#0f3d2a}
+  .a4-head p{margin:2px 0 0;font-size:12px;color:#444}
+  .a4-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;margin-bottom:10px;background:#f4f6f3;padding:8px 12px;border-radius:6px;border:1px solid #d5ddd7}
+  .a4-tbl{width:100%;border-collapse:collapse;font-size:12px}
+  .a4-tbl th,.a4-tbl td{border:1px solid #cfd8d1;padding:5px 6px;text-align:left}
+  .a4-tbl th{background:#0f3d2a;color:#fff;font-weight:600}
+  .a4-tbl td.num,.a4-tbl th.num{text-align:right}
+  .a4-tbl tr:nth-child(even) td{background:#f9fbf9}
+  .a4-foot{margin-top:14px;font-size:11px;color:#555;text-align:right}
+}
 </style>
 <link rel="stylesheet" href="premium-ui.css">
 </head>
@@ -49,7 +68,7 @@ input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--
 <div class="tabs" id="tabs"><button data-t="s" class="on">মাসিক বেতন</button><button data-t="t">শিক্ষক ও তথ্য</button><button data-t="x">Excel ও ব্যাকআপ</button></div>
 
 <div id="t_s">
-<div class="card"><div class="row" style="margin:0 0 10px"><h3 style="margin:0">মাসিক বেতন</h3><span class="sp"></span><input type="month" id="s_m" style="width:auto"></div>
+<div class="card"><div class="row" style="margin:0 0 10px"><h3 style="margin:0">মাসিক বেতন</h3><span class="sp"></span><input type="month" id="s_m" style="width:auto"><button type="button" class="alt sm" id="st_print">🖨️ প্রিন্ট (A4)</button><button type="button" class="sm" id="st_pdf">📄 PDF ডাউনলোড (A4)</button></div>
 <div class="kp"><div><b id="k_t">০</b><span>শিক্ষক</span></div><div><b id="k_s">০</b><span>মাসের মোট বেতন</span></div><div><b id="k_p" class="in">০</b><span>পরিশোধ</span></div><div><b id="k_d" class="out">০</b><span>বাকি</span></div></div></div>
 <div class="card" id="pay" hidden><h3 id="p_h">বেতন দিন</h3>
 <div class="fg"><div><label>টাকা</label><input id="p_a" type="number" min="1" inputmode="decimal"></div><div><label>পরিশোধের তারিখ</label><input id="p_d" type="date"></div><div><label>কোন ফান্ড থেকে</label><select id="p_f"></select></div><div><label>মন্তব্য (ঐচ্ছিক)</label><input id="p_n" maxlength="150"></div></div>
@@ -80,6 +99,7 @@ input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--
 </div>
 </section>
 </main>
+<div id="a4_print_sheet" aria-hidden="true"></div>
 
 
 <section class="card" id="sig_box" style="margin-top:20px">
@@ -262,6 +282,23 @@ onAuthStateChanged(auth,async u=>{
   loadSigs();
 })();
 
+
+function exportStaffA4(isPdf){
+  const ym=$("s_m").value,L=ids();
+  if(!L.length)return msg("কোনো শিক্ষক নেই।");
+  let ts=0,tp=0,td=0;
+  const rows=L.map((i,idx)=>{
+    const sv=salFor(i,ym),pv=net(i,ym),dv=Math.max(0,sv-pv);ts+=sv;tp+=pv;td+=dv;
+    const lp=P.find(x=>x.staffId===i&&x.ym===ym&&!x.corrects);
+    const stText=dv===0&&sv?`পরিশোধিত ✓ (${lp&&lp.payCode?lp.payCode:""})`:(sv?`বাকি (${fm(dv)})`:"বেতন ঠিক নেই");
+    return `<tr><td>${bd(idx+1)}</td><td><b>${esc(T[i].name)}</b></td><td>${esc(T[i].designation)}</td><td class="num">${fm(sv)}</td><td class="num">${fm(pv)}</td><td class="num">${fm(dv)}</td><td>${esc(stText)}</td></tr>`;
+  }).join("");
+  $("a4_print_sheet").innerHTML=`<div class="a4-head"><img src="icon-192.png?v=8" alt=""><div><h2>ইমদাদুল উলুম মাদ্রাসা</h2><p>খিল্লা-পাড়া, চৌদ্দগ্রাম, কুমিল্লা · শিক্ষকদের মাসিক বেতন বিবরণী</p></div></div><div class="a4-meta"><span><b>মাস:</b> ${bd(ym)}</span><span><b>মোট শিক্ষক:</b> ${bd(L.length)} জন</span><span><b>মোট বেতন:</b> ${fm(ts)}</span><span><b>পরিশোধিত:</b> ${fm(tp)}</span><span><b>বাকি:</b> ${fm(td)}</span></div><table class="a4-tbl"><thead><tr><th>ক্রমিক</th><th>শিক্ষকের নাম</th><th>পদবি</th><th class="num">নির্ধারিত বেতন</th><th class="num">পরিশোধ</th><th class="num">বাকি</th><th>অবস্থা</th></tr></thead><tbody>${rows}</tbody></table><div class="a4-foot">প্রিন্টের তারিখ: ${esc(new Date().toLocaleDateString("bn-BD"))} · সাইজ: A4</div>`;
+  if(isPdf)msg("প্রিন্ট মেনু থেকে 'Save as PDF' (A4) নির্বাচন করে সেভ করুন।","okm");
+  setTimeout(()=>window.print(),150);
+}
+$("st_print").onclick=()=>exportStaffA4(false);
+$("st_pdf").onclick=()=>exportStaffA4(true);
 </script>
 <script src="premium-ui.js"></script>
 </body>

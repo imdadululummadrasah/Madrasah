@@ -34,6 +34,25 @@ input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--
 #msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:92vw;padding:12px 20px;border-radius:10px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);z-index:50;display:none}#msg.show{display:block}#msg.bad{color:var(--bad)}#msg.okm{color:var(--ok)}
 .seg{display:flex;gap:10px}.seg label{flex:1;margin:0;border:1px solid var(--line);border-radius:8px;padding:9px;text-align:center;color:var(--ink);cursor:pointer}.seg input{position:absolute;opacity:0;width:0}.seg label:has(input:checked){background:var(--pri);color:var(--prifg)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#a4_print_sheet{display:none}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+  body{background:#fff!important;color:#000!important;padding:0!important}
+  body > *:not(#a4_print_sheet){display:none!important}
+  #a4_print_sheet{display:block!important;width:100%;font-family:"Noto Sans Bengali","Nirmala UI",sans-serif;color:#111}
+  .a4-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid #0f3d2a;padding-bottom:10px;margin-bottom:12px}
+  .a4-head img{width:46px;height:46px;border-radius:8px}
+  .a4-head h2{margin:0;font-size:20px;color:#0f3d2a}
+  .a4-head p{margin:2px 0 0;font-size:12px;color:#444}
+  .a4-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;margin-bottom:10px;background:#f4f6f3;padding:8px 12px;border-radius:6px;border:1px solid #d5ddd7}
+  .a4-tbl{width:100%;border-collapse:collapse;font-size:12px}
+  .a4-tbl th,.a4-tbl td{border:1px solid #cfd8d1;padding:5px 6px;text-align:left}
+  .a4-tbl th{background:#0f3d2a;color:#fff;font-weight:600}
+  .a4-tbl td.num,.a4-tbl th.num{text-align:right}
+  .a4-tbl tr:nth-child(even) td{background:#f9fbf9}
+  .a4-foot{margin-top:14px;font-size:11px;color:#555;text-align:right}
+}
 </style>
 <link rel="stylesheet" href="premium-ui.css">
 </head>
@@ -64,7 +83,7 @@ input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--
 <div class="row"><button id="n_go">খাতায় তুলুন</button></div>
 <p class="mut">একবার তোলা এন্ট্রি মোছা বা বদলানো যায় না। ভুল হলে "খাতা" থেকে "সংশোধন" করুন। শুরুর জমা টাকা "প্রারম্ভিক জের" খাতে তুলুন।</p></div></div>
 
-<div id="t_l" hidden><div class="card"><div class="row" style="margin:0 0 8px"><h3 style="margin:0">খাতা</h3><span class="sp"></span><select id="l_m" style="width:auto"></select></div><input id="l_q" placeholder="বিবরণ বা ভাউচার দিয়ে খুঁজুন"><div id="l_list"></div></div></div>
+<div id="t_l" hidden><div class="card"><div class="row" style="margin:0 0 8px"><h3 style="margin:0">খাতা</h3><span class="sp"></span><select id="l_m" style="width:auto"></select><button type="button" class="alt sm" id="h_print">🖨️ প্রিন্ট (A4)</button><button type="button" class="sm" id="h_pdf">📄 PDF ডাউনলোড (A4)</button></div><input id="l_q" placeholder="বিবরণ বা ভাউচার দিয়ে খুঁজুন"><div id="l_list"></div></div></div>
 
 <div id="t_m" hidden><div class="card"><h3>মাস লক</h3><p class="mut">মাস শেষে হিসাব মিলিয়ে লক করুন। লক করা মাসে নতুন এন্ট্রি করা যায় না। খোলা-বন্ধ করার প্রতিটি কাজ অডিট লগে লেখা থাকে।</p><div id="m_list"></div></div></div>
 
@@ -78,6 +97,7 @@ input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--
 <div id="t_g" hidden><div class="card"><h3>অডিট লগ</h3><div id="g_list"></div></div></div>
 </section>
 </main>
+<div id="a4_print_sheet" aria-hidden="true"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script type="module">
@@ -242,6 +262,19 @@ onAuthStateChanged(auth,async u=>{
   $("guest").hidden=!!u;$("denied").hidden=!(u&&!ok);$("app").hidden=!ok;
   if(ok){try{await load()}catch(e){msg("খাতা লোড করা যায়নি।")}}
 });
+
+function exportHisabA4(isPdf){
+  const m=$("l_m").value,q=$("l_q").value.trim();
+  const L=E.filter(e=>(!m||e.ym===m)&&(!q||String(e.desc).includes(q)||String(e.voucher||"").includes(q)));
+  if(!L.length)return msg("প্রিন্ট করার মতো কোনো এন্ট্রি নেই।");
+  const inc=sum(L,"in",true),exp=sum(L,"out");
+  const rows=L.map(e=>`<tr><td>${dt(e.date)}</td><td>${esc(e.voucher||"—")}</td><td>${esc(e.desc)}</td><td>${esc(e.cat)}</td><td>${esc(e.fund)}</td><td class="num">${e.type==="in"?fm(e.amount):"—"}</td><td class="num">${e.type==="out"?fm(e.amount):"—"}</td><td class="num"><b>${fm(e.bal)}</b></td></tr>`).join("");
+  $("a4_print_sheet").innerHTML=`<div class="a4-head"><img src="icon-192.png?v=8" alt=""><div><h2>ইমদাদুল উলুম মাদ্রাসা</h2><p>খিল্লা-পাড়া, চৌদ্দগ্রাম, কুমিল্লা · মাসিক হিসাবের খাতা</p></div></div><div class="a4-meta"><span><b>মাস:</b> ${m?bd(m):"সব মাস"}</span><span><b>মোট জমা:</b> ${fm(inc)} টাকা</span><span><b>মোট খরচ:</b> ${fm(exp)} টাকা</span><span><b>নিট:</b> ${fm(inc-exp)} টাকা</span></div><table class="a4-tbl"><thead><tr><th>তারিখ</th><th>ভাউচার</th><th>বিবরণ</th><th>খাত</th><th>ফান্ড</th><th class="num">জমা</th><th class="num">খরচ</th><th class="num">জের</th></tr></thead><tbody>${rows}</tbody></table><div class="a4-foot">মোট এন্ট্রি: ${bd(L.length)}টি · প্রিন্টের তারিখ: ${esc(new Date().toLocaleDateString("bn-BD"))} · সাইজ: A4</div>`;
+  if(isPdf)msg("প্রিন্ট মেনু থেকে 'Save as PDF' (A4) নির্বাচন করে সেভ করুন।","okm");
+  setTimeout(()=>window.print(),150);
+}
+$("h_print").onclick=()=>exportHisabA4(false);
+$("h_pdf").onclick=()=>exportHisabA4(true);
 </script>
 <script src="premium-ui.js"></script>
 </body>

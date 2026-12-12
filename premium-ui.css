@@ -420,3 +420,188 @@ button.iu-spot-active::before, .btn.iu-spot-active::before { opacity: 1; }
   padding: 12px 18px !important;
   background: linear-gradient(135deg, #16a34a, #15803d) !important;
 }
+
+
+/* === PRO INSTITUTIONAL GRAPHICS & DESIGN SYSTEM UPGRADE === */
+nav {
+  border-bottom: 2px solid color-mix(in srgb, var(--gold) 45%, var(--line)) !important;
+  box-shadow: 0 6px 24px rgba(15, 61, 42, 0.06) !important;
+}
+.brand img {
+  border: 1.5px solid rgba(200, 162, 74, 0.55);
+  box-shadow: 0 3px 10px rgba(15, 61, 42, 0.14);
+}
+.iu-logout-inline#iu-admin-login-nav {
+  background: linear-gradient(135deg, #0f3d2a, #175c3f) !important;
+  color: #fff !important;
+  border: 1px solid rgba(200, 162, 74, 0.5) !important;
+  padding: 0 14px !important;
+  gap: 6px;
+  display: inline-flex !important;
+  align-items: center;
+}
+
+/* Quick Access Bento Grid */
+.iu-bento-wrap {
+  max-width: 1080px;
+  margin: 18px auto 6px;
+  padding: 0 16px;
+}
+.iu-bento-title {
+  font-family: "Noto Serif Bengali", serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 10px 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.iu-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+@media (min-width: 700px) {
+  .iu-bento-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+}
+.iu-bento-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 20px;
+  text-decoration: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 26px -8px rgba(15, 61, 42, 0.12);
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+.iu-bento-card::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--pri), var(--gold));
+  opacity: 0.85;
+}
+.iu-bento-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(200, 162, 74, 0.65);
+  box-shadow: 0 16px 34px -8px rgba(15, 61, 42, 0.2);
+}
+.iu-bento-ico {
+  width: 44px; height: 44px;
+  border-radius: 14px;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg, rgba(15, 61, 42, 0.12), rgba(200, 162, 74, 0.18));
+  border: 1px solid rgba(200, 162, 74, 0.32);
+  color: var(--pri);
+}
+html.iu-dark .iu-bento-ico { color: #fde68a; background: linear-gradient(135deg, rgba(22, 92, 63, 0.45), rgba(200, 162, 74, 0.22)); }
+.iu-bento-ico svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.9; }
+.iu-bento-card b { display: block; font-size: 15px; color: var(--ink); line-height: 1.3; }
+.iu-bento-card span { display: block; font-size: 12px; color: var(--mut); margin-top: 2px; }
+
+/* Richer Islamic Prayer Card */
+.iu-islamic-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--gold) 35%, var(--line)) !important;
+  box-shadow: 0 14px 34px -10px rgba(15, 61, 42, 0.14) !important;
+}
+.iu-islamic-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, #0f3d2a, #c8a24a, #175c3f);
+}
+.iu-waqt-box {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.iu-waqt-box.now {
+  background: linear-gradient(145deg, #165a3d, #0a2a1d) !important;
+  box-shadow: 0 8px 20px rgba(15, 61, 42, 0.28);
+  transform: translateY(-2px);
+}
+
+/* Section Typography & Decorative Islamic Star Accent */
+.sec { padding: 48px 0 !important; }
+.eb {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--gold) !important;
+  background: rgba(200, 162, 74, 0.12);
+  border: 1px solid rgba(200, 162, 74, 0.3);
+  padding: 3px 12px; border-radius: 99px;
+  font-size: 12.5px !important;
+  margin-bottom: 8px !important;
+}
+.eb::before { content: "۞"; font-size: 13px; }
+.sh {
+  font-size: clamp(22px, 4.5vw, 30px) !important;
+  margin-bottom: 20px !important;
+  letter-spacing: -0.01em;
+}
+
+/* Enhanced Tiles & Cards with Vector Artwork */
+.tile, .card {
+  border-radius: 20px !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 0 12px 30px -10px rgba(15, 61, 42, 0.11) !important;
+}
+.tile .art {
+  height: 118px !important;
+  background: linear-gradient(135deg, #0f3d2a 0%, #175c3f 60%, #1f7350 100%) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.iu-art-svg {
+  position: relative;
+  z-index: 2;
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(200, 162, 74, 0.65);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+.iu-art-svg svg {
+  width: 30px;
+  height: 30px;
+  stroke: #fde68a;
+  fill: none;
+  stroke-width: 1.8;
+}
+.av {
+  border: 2px solid rgba(200, 162, 74, 0.65) !important;
+  box-shadow: 0 8px 18px rgba(15, 61, 42, 0.2);
+}
+
+/* Form Inputs & Cards */
+form.card#f {
+  border-top: 4px solid var(--gold) !important;
+}
+input, select, textarea {
+  border-radius: 12px !important;
+}
+
+/* Refined Footer */
+footer {
+  border-top: 3px solid var(--gold);
+  background: linear-gradient(145deg, #0a2a1d 0%, #0f3d2a 55%, #165a3d 100%) !important;
+}
+
+.btn.fb {
+  background: linear-gradient(135deg, rgba(24, 119, 242, 0.9), rgba(13, 89, 194, 0.82)) !important;
+}
+.btn.yt {
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.9), rgba(185, 28, 28, 0.82)) !important;
+}

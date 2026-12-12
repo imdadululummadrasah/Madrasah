@@ -48,7 +48,18 @@ button.alt{background:transparent;color:var(--ink);border:1px solid var(--line);
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:300px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center}th{color:var(--mut);font-weight:500;font-size:14px}td.l,th.l{text-align:left}
 .err{border-left:4px solid var(--bad);padding:14px 16px;border-radius:10px;background:var(--card);box-shadow:var(--sh);animation:up .5s}
 footer{text-align:center;color:var(--mut);font-size:14px;padding:0 0 30px}
-@media print{nav,.search,footer,.noprint{display:none!important}.hero{display:none}.ex{box-shadow:none;opacity:1;transform:none}}
+.ex-madrasa{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--gold);padding-bottom:12px;margin-bottom:14px}
+.ex-madrasa img{width:46px;height:46px;border-radius:10px;border:1px solid var(--line);background:#fff;padding:2px}
+.ex-madrasa h2{font-size:19px;color:var(--pri);margin:0}
+@media(prefers-color-scheme:dark){.ex-madrasa h2{color:var(--gold)}}
+.ex-madrasa p{margin:2px 0 0;font-size:12.5px;color:var(--mut)}
+.ex-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ex-badge{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(15,61,42,.08);border:1px solid var(--line)}
+@media(prefers-color-scheme:dark){.ex-badge{background:rgba(200,162,74,.14)}}
+.res-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+#pdf_hint{font-size:13px;color:var(--ok);margin-top:8px;display:none}
+@page{size:A4 portrait;margin:12mm}
+@media print{body{background:#fff!important;color:#000!important;padding:0!important}nav,.search,footer,.noprint,.iu-bottom-nav{display:none!important}.hero{display:none}.wrap{max-width:100%;padding:0}.ex{box-shadow:none!important;opacity:1!important;transform:none!important;border:1.5px solid #0f3d2a!important;break-inside:avoid;margin-bottom:14px}.stu{margin-bottom:10px}.ex-madrasa h2{color:#0f3d2a!important}.pb i,.mb i{width:var(--w)!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ex{opacity:1;transform:none}.pb i,.mb i{width:var(--w)}}
 </style>
 <link rel="stylesheet" href="premium-ui.css">
@@ -88,10 +99,13 @@ async function key(cls,roll,name){const t=["imdadul",cls,String(parseInt(en(roll
   const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 $("c").innerHTML=CLASSES.map(c=>`<option>${esc(c)}</option>`).join("");
 
-function card(e,i){
+function card(e,i,stuInfo){
   const p=e.fullTotal?Math.round(e.total*1000/e.fullTotal)/10:0;
   const rows=e.subjects.map(s=>{const sp=s.m!=null&&s.f?Math.round(s.m*100/s.f):0;return `<tr><td class="l">${esc(s.n)}</td><td>${bd(s.f)}</td><td><b>${s.m==null?"—":bd(s.m)}</b></td><td><div class="mb"><i style="--w:${sp}%"></i></div></td></tr>`}).join("");
-  return `<article class="ex" style="--d:${(i*.15).toFixed(2)}s"><div class="eh"><div><h3>${esc(e.examName)} ${bd(e.year)}</h3><span class="mut">${esc(e.cls)}</span></div>
+  return `<article class="ex" style="--d:${(i*.15).toFixed(2)}s">
+  <div class="ex-madrasa"><img src="icon-192.png?v=8" alt="লোগো"><div><h2>ইমদাদুল উলুম মাদ্রাসা</h2><p>খিল্লা-পাড়া, চৌদ্দগ্রাম, কুমিল্লা · একাডেমিক ফলাফল বিবরণী</p></div></div>
+  <div class="eh"><div><h3>${esc(e.examName)} — ${bd(e.year)} সাল</h3>
+  <div class="ex-badges"><span class="ex-badge">ছাত্র: ${esc(stuInfo.name)}</span><span class="ex-badge">শ্রেণি: ${esc(e.cls)}</span><span class="ex-badge">রোল: ${bd(stuInfo.roll)}</span><span class="ex-badge">পরীক্ষা: ${esc(e.examName)}</span><span class="ex-badge">সাল: ${bd(e.year)}</span></div></div>
   <div class="rk"><b>${bd(e.rank)}</b><span>মেধাক্রম<br>${bd(e.count)} জনের মধ্যে</span></div></div>
   <div class="tot"><div class="big"><b data-n="${e.total}">০</b><span class="mut">/ ${bd(e.fullTotal)}</span><span class="mut">&nbsp;(${bd(p)}%)</span></div><div class="pb"><i style="--w:${p}%"></i></div></div>
   <div class="scroll"><table><tr><th class="l">বিষয়</th><th>পূর্ণমান</th><th>প্রাপ্ত</th><th></th></tr>${rows}</table></div></article>`;
@@ -105,7 +119,9 @@ $("f").addEventListener("submit",async ev=>{
     const d=s.exists()?s.data():null,L=d?Object.values(d.exams||{}).map(e=>({cls:d.cls,...e})):[];
     if(!L.length){out.className="";out.innerHTML='<div class="err"><b>ফল পাওয়া যায়নি।</b><br>শ্রেণি, রোল ও নামের বানান মাদ্রাসার তালিকার সাথে মিলিয়ে আবার চেষ্টা করুন। ফল এখনো ঘোষণা না হয়ে থাকলেও এমন দেখাতে পারে।</div>'}
     else{L.sort((a,b)=>b.year-a.year||String(a.examName).localeCompare(String(b.examName),"bn"));
-      out.className="";out.innerHTML=`<div class="stu"><div class="av">${esc(d.name.trim().charAt(0))}</div><div><h2>${esc(d.name)}</h2><span class="mut">${esc(d.cls)} · রোল ${bd(d.roll)}</span></div></div>`+L.map(card).join("")+'<button class="alt noprint" onclick="print()" style="margin:0">প্রিন্ট করুন</button>';
+      out.className="";out.innerHTML=`<div class="stu"><div class="av">${esc(d.name.trim().charAt(0))}</div><div><h2>${esc(d.name)}</h2><span class="mut">${esc(d.cls)} · রোল ${bd(d.roll)}</span></div></div>`+L.map((e,i)=>card(e,i,d)).join("")+'<div class="res-actions noprint"><button type="button" class="alt" id="res_print" style="margin:0">🖨️ প্রিন্ট করুন (A4)</button><button type="button" id="res_pdf" style="margin:0">📄 PDF ডাউনলোড (A4)</button></div><div id="pdf_hint" class="noprint">প্রিন্ট মেনু থেকে "Save as PDF" (Paper size: A4) বেছে সেভ করুন ✓</div>';
+      document.getElementById("res_print").onclick=()=>{document.getElementById("pdf_hint").style.display="none";window.print()};
+      document.getElementById("res_pdf").onclick=()=>{document.getElementById("pdf_hint").style.display="block";setTimeout(()=>window.print(),150)};
       requestAnimationFrame(()=>requestAnimationFrame(()=>{out.className="go";countUp()}));out.scrollIntoView({behavior:"smooth"})}
   }catch(e){out.innerHTML='<div class="err">ফল আনা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।</div>'}
   b.disabled=false;b.textContent="ফল দেখুন";

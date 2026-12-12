@@ -1,4 +1,4 @@
-const CACHE_NAME = 'madrasa-app-v7';
+const CACHE_NAME = 'madrasa-app-v10';
 const ASSETS = ['./', './index.html', './portal.html', './result.html', './archive.html', './hisab.html', './staff.html', './backup.html', './premium-ui.css', './premium-ui.js', './manifest.json'];
 
 self.addEventListener('install', (e) => {

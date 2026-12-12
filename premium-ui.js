@@ -53,7 +53,7 @@
       admBtn.id = 'iu-admin-login-nav';
       admBtn.className = 'iu-logout-inline';
       admBtn.style.textDecoration = 'none';
-      admBtn.textContent = 'লগইন';
+      admBtn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>অ্যাডমিন</span>';
       acts.appendChild(admBtn);
     }
     navInner.appendChild(acts);
@@ -297,90 +297,45 @@
       });
     });
 
-    // 5. International Location-Based Prayer Times (Aladhan API)
-    const bar = document.createElement('section');
-    bar.className = 'iu-islamic-bar';
-    bar.innerHTML = `
-      <div class="iu-islamic-card iu-mask-reveal">
-        <div class="iu-prayer-head">
-          <span class="iu-hijri-pill" id="iu-hijri-label">🌙 হিজরি তারিখ ও নামাজের সময়...</span>
-          <button type="button" class="iu-loc-btn" id="iu-gps-btn">📍 আমার লোকেশন</button>
-        </div>
-        <div class="iu-waqt-grid" id="iu-waqt-grid"><div class="iu-skeleton" style="grid-column:1/-1;height:48px;margin:0"></div></div>
-        <div class="iu-prayer-foot">
-          <span class="iu-next-cd" id="iu-next-cd">পরবর্তী ওয়াক্ত হিসাব হচ্ছে...</span>
-          <span id="iu-tz-label"></span>
-        </div>
+    const bento = document.createElement('section');
+    bento.className = 'iu-bento-wrap iu-mask-reveal';
+    bento.innerHTML = `
+      <h3 class="iu-bento-title">✨ দ্রুত সেবা ও তথ্য</h3>
+      <div class="iu-bento-grid">
+        <a class="iu-bento-card" href="result.html">
+          <div class="iu-bento-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M8.5 13.5L7 22l5-3 5 3-1.5-8.5"/></svg></div>
+          <div><b>পরীক্ষার ফলাফল</b><span>রোল দিয়ে A4 মার্কশিট</span></div>
+        </a>
+        <a class="iu-bento-card" href="#apply">
+          <div class="iu-bento-ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/></svg></div>
+          <div><b>ভর্তি আবেদন</b><span>প্লে – ষষ্ঠ শ্রেণি</span></div>
+        </a>
+        <a class="iu-bento-card" href="archive.html">
+          <div class="iu-bento-ico"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 16 12 10 15 10 9"/></svg></div>
+          <div><b>ভিডিও ও ফটো</b><span>মাদ্রাসার আর্কাইভ</span></div>
+        </a>
+        <a class="iu-bento-card" href="#asec">
+          <div class="iu-bento-ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></div>
+          <div><b>বার্ষিক হিসাব</b><span>আয়-ব্যয়ের স্বচ্ছ তথ্য</span></div>
+        </a>
       </div>`;
-    shell.insertAdjacentElement('afterend', bar);
+    shell.insertAdjacentElement('afterend', bento);
 
-    const to12 = (hhmm) => { const [h, m] = hhmm.split(':').map(Number); return bd(`${h % 12 || 12}:${String(m).padStart(2, '0')}`); };
-    const toMins = (hhmm) => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
-    let cdTimer = null;
-
-    function renderTimings(timings, hijriText, locName, tz) {
-      document.getElementById('iu-hijri-label').textContent = `🌙 ${hijriText} · ${locName}`;
-      document.getElementById('iu-tz-label').textContent = `টাইমজোন: ${tz}`;
-      const list = [
-        { name: 'ফজর', key: 'Fajr' }, { name: 'সূর্যোদয়', key: 'Sunrise' },
-        { name: 'যোহর', key: 'Dhuhr' }, { name: 'আসর', key: 'Asr' },
-        { name: 'মাগরিব', key: 'Maghrib' }, { name: 'এশা', key: 'Isha' }
-      ];
-      function tick() {
-        const now = new Date();
-        const curSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
-        let nextIdx = list.findIndex((w) => toMins(timings[w.key]) * 60 > curSec);
-        if (nextIdx === -1) nextIdx = 0;
-        const activeIdx = nextIdx === 0 ? list.length - 1 : nextIdx - 1;
-        document.getElementById('iu-waqt-grid').innerHTML = list.map((w, i) => `
-          <div class="iu-waqt-box ${i === activeIdx ? 'now' : ''}"><span>${w.name}</span><b>${to12(timings[w.key])}</b></div>`).join('');
-        let diff = toMins(timings[list[nextIdx].key]) * 60 - curSec;
-        if (diff < 0) diff += 86400;
-        document.getElementById('iu-next-cd').textContent =
-          `⏳ পরবর্তী (${list[nextIdx].name}): ${bd(Math.floor(diff / 3600))} ঘণ্টা ${bd(Math.floor((diff % 3600) / 60))} মি. ${bd(diff % 60)} সে.`;
+    const tileIcons = [
+      '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4"/></svg>',
+      '<svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+      '<svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>'
+    ];
+    document.querySelectorAll('#admission .tile .art').forEach((art, idx) => {
+      if (!art.querySelector('.iu-art-svg')) {
+        const box = document.createElement('div');
+        box.className = 'iu-art-svg';
+        box.innerHTML = tileIcons[idx % tileIcons.length];
+        art.appendChild(box);
       }
-      if (cdTimer) clearInterval(cdTimer);
-      tick();
-      cdTimer = setInterval(tick, 1000);
-    }
-
-    async function fetchPrayerTimes(lat, lng, locName) {
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Dhaka';
-      const todayKey = new Date().toISOString().slice(0, 10) + `_${lat.toFixed(2)}_${lng.toFixed(2)}`;
-      try {
-        const cached = JSON.parse(lGet('iu_prayer_cache') || 'null');
-        if (cached && cached.key === todayKey) { renderTimings(cached.timings, cached.hijri, locName, tz); return; }
-      } catch {}
-      try {
-        const url = `https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lng}&method=1&school=1&timezonestring=${encodeURIComponent(tz)}`;
-        const res = await fetch(url);
-        const json = await res.json();
-        if (json?.data?.timings) {
-          const t = json.data.timings, h = json.data.date.hijri;
-          const hijriText = `${bd(h.day)} ${h.month.en} ${bd(h.year)} হিজরি`;
-          lSet('iu_prayer_cache', JSON.stringify({ key: todayKey, timings: t, hijri: hijriText }));
-          renderTimings(t, hijriText, locName, tz);
-        }
-      } catch {}
-    }
-    const savedLoc = JSON.parse(lGet('iu_user_loc') || 'null');
-    if (savedLoc) fetchPrayerTimes(savedLoc.lat, savedLoc.lng, savedLoc.name);
-    else fetchPrayerTimes(23.2194, 91.3189, 'চৌদ্দগ্রাম, কুমিল্লা');
-
-    document.getElementById('iu-gps-btn').addEventListener('click', () => {
-      const btn = document.getElementById('iu-gps-btn');
-      if (!navigator.geolocation) return;
-      btn.textContent = 'খোঁজা হচ্ছে...';
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const loc = { lat: pos.coords.latitude, lng: pos.coords.longitude, name: 'আপনার লোকেশন' };
-          lSet('iu_user_loc', JSON.stringify(loc));
-          btn.textContent = '✓ আপডেট হয়েছে';
-          fetchPrayerTimes(loc.lat, loc.lng, loc.name);
-        },
-        () => { btn.textContent = '📍 অনুমতি নেই'; }
-      );
     });
+
+
   }
 
   // 6. Spotlight & Mask Reveal Observer

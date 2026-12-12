@@ -74,7 +74,7 @@ footer{position:relative;background:linear-gradient(135deg,var(--pri),var(--pri2
 footer h3{font-size:17px;color:var(--gold);margin-bottom:8px}footer p{margin:3px 0}footer .grid{margin-bottom:18px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.up{opacity:1;transform:none}}
 </style>
-<link rel="stylesheet" href="premium-ui.css?v=7">
+<link rel="stylesheet" href="premium-ui.css?v=10">
 </head>
 <body>
 <div id="iu-splash" aria-hidden="true">
@@ -116,7 +116,7 @@ footer h3{font-size:17px;color:var(--gold);margin-bottom:8px}footer p{margin:3px
 <div class="grid">
 <article class="tile rv"><div class="art"></div><div class="tb"><h3>ভর্তির তারিখ</h3><p id="date">শীঘ্রই জানানো হবে</p></div></article>
 <article class="tile rv"><div class="art"></div><div class="tb"><h3>শ্রেণি/জামাত</h3><p id="cls">শীঘ্রই জানানো হবে</p></div></article>
-<article class="tile rv"><div class="art"></div><div class="tb"><h3>যোগাযোগ (WhatsApp)</h3><p id="ph">—</p></div></article>
+<article class="tile rv"><div class="art"></div><div class="tb"><h3>যোগাযোগ (WhatsApp)</h3><p id="ph">—</p><div class="row" style="margin-top:8px;gap:6px"><a class="btn fb sm" id="fb1" href="#contact" target="_blank" rel="noopener" hidden>Facebook</a><a class="btn yt sm" id="yt1" href="#contact" target="_blank" rel="noopener" hidden>YouTube</a></div></div></article>
 </div></div></section>
 
 <section id="csec" class="sec" hidden><div class="wrap"><p class="eb rv">শ্রেণিভিত্তিক</p><h2 class="sh rv">শ্রেণি অনুযায়ী ছাত্রসংখ্যা</h2><div class="grid" id="cg"></div></div></section>
@@ -146,6 +146,8 @@ footer h3{font-size:17px;color:var(--gold);margin-bottom:8px}footer p{margin:3px
 <div class="fg"><div><label>ভর্তির তারিখ</label><input id="s_date" maxlength="100"></div>
 <div><label>শ্রেণি/জামাত (কমা দিয়ে আলাদা করুন)</label><input id="s_cls" maxlength="200"></div>
 <div><label>যোগাযোগের WhatsApp নম্বর</label><input id="s_ph" maxlength="60"></div>
+<div><label>Facebook পেজ/লিংক (ঐচ্ছিক)</label><input id="s_fb" type="url" maxlength="200" placeholder="https://facebook.com/..."></div>
+<div><label>YouTube চ্যানেল লিংক (ঐচ্ছিক)</label><input id="s_yt" type="url" maxlength="200" placeholder="https://youtube.com/@..."></div>
 <div><label>ছাত্র সংখ্যা (পোর্টালে ছাত্র তালিকা থাকলে নিজে নিজে হিসাব হয়)</label><input id="s_stu" type="number" min="0"></div>
 <div><label>শিক্ষক সংখ্যা</label><input id="s_tea" type="number" min="0"></div>
 <div><label>প্রতিষ্ঠার সাল</label><input id="s_fnd" type="number" min="1800" max="2100"></div></div>
@@ -162,7 +164,7 @@ footer h3{font-size:17px;color:var(--gold);margin-bottom:8px}footer p{margin:3px
 
 <footer id="contact"><div class="wrap"><div class="grid">
 <div><h3>ইমদাদুল উলুম মাদ্রাসা</h3><p>খিল্লা-পাড়া, চৌদ্দগ্রাম, কুমিল্লা</p></div>
-<div><h3>যোগাযোগ</h3><p id="fph">—</p><div class="row"><a class="btn wa" id="wa2" href="#contact" target="_blank" rel="noopener">WhatsApp-এ মেসেজ করুন</a></div></div>
+<div><h3>যোগাযোগ</h3><p id="fph">—</p><div class="row"><a class="btn wa" id="wa2" href="#contact" target="_blank" rel="noopener">WhatsApp-এ মেসেজ করুন</a><a class="btn fb" id="fb2" href="#contact" target="_blank" rel="noopener" hidden>Facebook পেজ</a><a class="btn yt" id="yt2" href="#contact" target="_blank" rel="noopener" hidden>YouTube চ্যানেল</a></div></div>
 <div><h3>লিংক</h3><p><a href="#admission">ভর্তি তথ্য</a></p><p><a href="#apply">আবেদন</a></p><p><a href="#asec">বার্ষিক হিসাব</a></p><p><a href="result.html">ফলাফল দেখুন</a></p><p><a href="archive.html">ভিডিও ও ফটো আর্কাইভ</a></p><p><a href="portal.html">অ্যাডমিন পোর্টাল</a></p></div>
 </div><p id="ios" style="opacity:.8;font-size:14px">iPhone-এ ইনস্টল করতে Safari-তে Share → "Add to Home Screen" চাপুন।</p>
 <p style="opacity:.7;font-size:14px;margin-top:12px">© ইমদাদুল উলুম মাদ্রাসা</p></div></footer>
@@ -212,9 +214,13 @@ async function loadSite(){
     $("about").textContent=d.about||"";$("aboutsec").hidden=!d.about;
     $("cl").innerHTML=(d.classes||"").split(",").map(x=>x.trim()).filter(Boolean).map(x=>`<option value="${esc(x)}">`).join("");
     const w=wa(d.phone);["wa1","wa2","fab"].forEach(i=>{$(i).hidden=!w;if(w)$(i).href=w});
+    const su=u=>{const s=String(u||"").trim();return /^https?:\/\//i.test(s)?s:(s?"https://"+s:"")};
+    const fb=su(d.facebook),yt=su(d.youtube);
+    ["fb1","fb2"].forEach(i=>{$(i).hidden=!fb;if(fb)$(i).href=fb});
+    ["yt1","yt2"].forEach(i=>{$(i).hidden=!yt;if(yt)$(i).href=yt});
     [["sS",ss.total||d.statStudents],["sT",tcnt||d.statTeachers],["sF",d.statFounded]].forEach(([i,v])=>{$(i).dataset.v=v||0;$(i).parentNode.hidden=!v});
     $("stats").hidden=!(ss.total||d.statStudents||d.statTeachers||d.statFounded);
-    if(isAdmin){$("s_date").value=d.admissionDate||"";$("s_cls").value=d.classes||"";$("s_ph").value=d.phone||"";$("s_note").value=d.notice||"";$("s_about").value=d.about||"";$("s_stu").value=d.statStudents||"";$("s_tea").value=d.statTeachers||"";$("s_fnd").value=d.statFounded||""}
+    if(isAdmin){$("s_date").value=d.admissionDate||"";$("s_cls").value=d.classes||"";$("s_ph").value=d.phone||"";$("s_fb").value=d.facebook||"";$("s_yt").value=d.youtube||"";$("s_note").value=d.notice||"";$("s_about").value=d.about||"";$("s_stu").value=d.statStudents||"";$("s_tea").value=d.statTeachers||"";$("s_fnd").value=d.statFounded||""}
     ready=true;if(vis&&!counted){counted=true;count()}else if(counted)document.querySelectorAll("[data-v]").forEach(e=>{const v=+e.dataset.v;e.textContent=bd(e.dataset.y?v:v.toLocaleString("en"))});
     rv();
   }catch(e){}
@@ -305,7 +311,7 @@ $("f").addEventListener("submit",async e=>{
 });
 $("s_save").onclick=async()=>{
   const n=i=>{const x=parseInt($(i).value);return isNaN(x)?0:x};
-  try{await setDoc(doc(db,"settings","site"),{admissionDate:$("s_date").value.trim(),classes:$("s_cls").value.trim(),phone:$("s_ph").value.trim(),notice:$("s_note").value.trim(),about:$("s_about").value.trim(),statStudents:n("s_stu"),statTeachers:n("s_tea"),statFounded:n("s_fnd")});msg("সংরক্ষণ হয়েছে।","ok");loadSite()}
+  try{await setDoc(doc(db,"settings","site"),{admissionDate:$("s_date").value.trim(),classes:$("s_cls").value.trim(),phone:$("s_ph").value.trim(),facebook:$("s_fb").value.trim(),youtube:$("s_yt").value.trim(),notice:$("s_note").value.trim(),about:$("s_about").value.trim(),statStudents:n("s_stu"),statTeachers:n("s_tea"),statFounded:n("s_fnd")});msg("সংরক্ষণ হয়েছে।","ok");loadSite()}
   catch(e){msg("সংরক্ষণ করা যায়নি।")}
 };
 $("t_add").onclick=async()=>{
@@ -338,6 +344,6 @@ loadSite();loadTeachers();loadAnnual();rv();
   <a href="portal.html"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>পোর্টাল</span></a>
 </div>
 
-<script src="premium-ui.js?v=7"></script>
+<script src="premium-ui.js?v=10"></script>
 </body>
 </html>
