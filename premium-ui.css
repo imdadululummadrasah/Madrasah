@@ -694,3 +694,47 @@ footer {
     filter: drop-shadow(0 0 6px rgba(253, 230, 138, 0.45));
   }
 }
+
+/* === SMOOTH 60FPS TRANSITIONS, VIEW TRANSITIONS & ANIMATED TABS === */
+@view-transition { navigation: auto; }
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+
+@keyframes iuPageEnter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+main, #iu-app-shell {
+  animation: iuPageEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes iuTabPanelIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.992); }
+  to { opacity: 1; transform: none; }
+}
+.iu-tab-anim {
+  animation: iuTabPanelIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+.tabs button, .sub button {
+  transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, filter 0.2s ease !important;
+}
+.tabs button:active, .sub button:active, .btn:active, button:active {
+  transform: scale(0.95) !important;
+}
+.tabs button.on, .sub button.on {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(200, 162, 74, 0.35) !important;
+}
+
+/* Liquid Glass Indicator Drag & Stretch */
+.iu-lg-indicator {
+  transition: transform 0.52s cubic-bezier(0.34, 1.4, 0.64, 1), width 0.36s cubic-bezier(0.34, 1.2, 0.64, 1), filter 0.25s ease !important;
+}
+.iu-lg-indicator.gliding {
+  transform-origin: center center;
+  filter: brightness(1.18) saturate(1.15);
+}
+.iu-lg-indicator.dragging {
+  transition: none !important;
+  filter: brightness(1.2);
+}

@@ -59,7 +59,7 @@
     navInner.appendChild(acts);
   }
 
-  // 3. 01 - LIQUID GLASS Sliding Tab Bar
+  // 3. 01 - LIQUID GLASS Sliding Tab Bar (Cross-page glide + Touch Scrubbing)
   const mobNav = document.querySelector('.iu-bottom-nav');
   if (mobNav) {
     const links = Array.from(mobNav.querySelectorAll('a'));
@@ -74,7 +74,7 @@
     else if (pName.includes('portal')) activeIdx = 4;
     else if (location.hash === '#apply') activeIdx = 1;
 
-    const placeInd = (idx, animate) => {
+    const placeInd = (idx, animate, extraScale) => {
       const target = links[idx];
       if (!target) return;
       links.forEach((a, i) => a.classList.toggle('active', i === idx));
@@ -83,33 +83,93 @@
       const w = target.offsetWidth;
       if (w > 0) {
         ind.style.width = w + 'px';
-        ind.style.transform = `translateX(${x}px)`;
+        ind.style.transform = `translate3d(${x}px, 0, 0)${extraScale ? ' scaleX(1.10) scaleY(0.94)' : ''}`;
       }
       if (!animate) {
         ind.offsetHeight;
         ind.style.transition = '';
       } else {
         ind.classList.add('gliding');
-        setTimeout(() => ind.classList.remove('gliding'), 380);
+        setTimeout(() => {
+          ind.classList.remove('gliding');
+          if (w > 0) ind.style.transform = `translate3d(${x}px, 0, 0)`;
+        }, 280);
       }
     };
 
-    requestAnimationFrame(() => placeInd(activeIdx, false));
-    window.addEventListener('resize', () => placeInd(activeIdx, false));
+    const prevSaved = sGet('iu_prev_tab');
+    const prevIdx = prevSaved !== null ? parseInt(prevSaved, 10) : activeIdx;
+    sSet('iu_prev_tab', String(activeIdx));
+
+    requestAnimationFrame(() => {
+      if (!isNaN(prevIdx) && prevIdx >= 0 && prevIdx < links.length && prevIdx !== activeIdx) {
+        placeInd(prevIdx, false, false);
+        requestAnimationFrame(() => placeInd(activeIdx, true, true));
+      } else {
+        placeInd(activeIdx, false, false);
+      }
+    });
+    window.addEventListener('resize', () => placeInd(activeIdx, false, false));
+
+    // Touch drag scrubbing across Liquid Glass bar
+    let scrubbing = false, scrubIdx = activeIdx;
+    mobNav.addEventListener('touchstart', () => { scrubbing = true; }, { passive: true });
+    mobNav.addEventListener('touchmove', (e) => {
+      if (!scrubbing) return;
+      const rect = mobNav.getBoundingClientRect();
+      const tx = Math.max(6, Math.min(rect.width - 6, e.touches[0].clientX - rect.left));
+      const idx = Math.min(links.length - 1, Math.max(0, Math.floor((tx / rect.width) * links.length)));
+      scrubIdx = idx;
+      const target = links[idx];
+      if (target) {
+        ind.classList.add('dragging');
+        const clampedX = Math.max(6, Math.min(rect.width - target.offsetWidth - 6, tx - target.offsetWidth / 2));
+        ind.style.width = target.offsetWidth + 'px';
+        ind.style.transform = `translate3d(${clampedX}px, 0, 0) scale(1.04)`;
+        links.forEach((a, i) => a.classList.toggle('active', i === idx));
+      }
+    }, { passive: true });
+    mobNav.addEventListener('touchend', () => {
+      if (!scrubbing) return;
+      scrubbing = false;
+      ind.classList.remove('dragging');
+      if (scrubIdx !== activeIdx) {
+        sSet('iu_prev_tab', String(activeIdx));
+        placeInd(scrubIdx, true, true);
+        const href = links[scrubIdx].getAttribute('href') || '';
+        setTimeout(() => { location.href = href; }, 160);
+      } else {
+        placeInd(activeIdx, true, false);
+      }
+    }, { passive: true });
 
     links.forEach((a, i) => {
       a.addEventListener('click', (e) => {
+        sSet('iu_prev_tab', String(activeIdx));
         activeIdx = i;
-        placeInd(i, true);
+        placeInd(i, true, true);
         const href = a.getAttribute('href') || '';
         const isSamePage = (href.startsWith('#') || (href.includes('#') && pName === 'index.html'));
         if (!isSamePage && href && !href.endsWith(pName)) {
           e.preventDefault();
-          setTimeout(() => { location.href = href; }, 200);
+          setTimeout(() => { location.href = href; }, 220);
         }
       });
     });
   }
+
+  // Smooth Tab Panel Animation for Portal, Hisab & Staff tabs
+  document.addEventListener('click', (e) => {
+    const tb = e.target.closest('.tabs button, .sub button');
+    if (!tb) return;
+    requestAnimationFrame(() => {
+      document.querySelectorAll('[id^="t_"]:not([hidden]), #a_list, #s_list').forEach((panel) => {
+        panel.classList.remove('iu-tab-anim');
+        panel.offsetHeight;
+        panel.classList.add('iu-tab-anim');
+      });
+    });
+  });
 
   // 4. AIRBNB-STYLE APP SHELL ON index.html
   if (document.getElementById('aboutsec') && document.querySelector('header.hero')) {
