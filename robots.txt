@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /portal.html
+Disallow: /hisab.html
+Disallow: /staff.html
+Disallow: /backup.html
+
+Sitemap: https://imdadululummadrasah.github.io/Madrasah/sitemap.xml
