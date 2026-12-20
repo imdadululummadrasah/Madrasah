@@ -123,8 +123,9 @@ const fm=n=>Number(n||0).toLocaleString("bn-BD",{maximumFractionDigits:2});
 const dt=d=>bd(d.split("-").reverse().join("/"));
 const p2=n=>String(n).padStart(2,"0");
 const OPEN="প্রারম্ভিক জের";
-const CATS={in:["মাসিক চাঁদা","সাধারণ দান","যাকাত","ফিতরা","সদকা","কোরবানির চামড়া","ছাত্রদের ফি",OPEN,"অন্যান্য আয়"],out:["শিক্ষকদের বেতন","খাবার ও রান্না","বিদ্যুৎ ও পানি","ভাড়া","মেরামত ও রক্ষণাবেক্ষণ","কিতাব ও শিক্ষা সামগ্রী","নির্মাণ ব্যয়","যাতায়াত","অন্যান্য ব্যয়"]};
-const FUNDS=["সাধারণ ফান্ড","যাকাত ফান্ড","ফিতরা ফান্ড","সদকা ফান্ড","চামড়া ফান্ড","নির্মাণ ফান্ড"];
+const HEADS=["মাসিক শিক্ষার্থী বেতন","পরিবহন ভাড়া","কোচিং ফি","সাধারণ দান","বোর্ডিং ফি","পরীক্ষার ফি","যাকাত","ফিতরা","মান্নত","বিবিধ"];
+const CATS={in:HEADS,out:HEADS};
+const FUNDS=["জেনারেল ফান্ড","গোরাবা ফান্ড"];
 let E=[],M={},LG=[],me="",mt,parsed=null,fix={};
 const ts=x=>x&&x.toMillis?x.toMillis():(x||0);
 // সংশোধনী (উল্টো) এন্ট্রি মূল এন্ট্রির পাশ থেকে বিয়োগ হয়, তাই আয়-ব্যয়ের মোট ঠিক থাকে
@@ -157,7 +158,7 @@ function render(){
   $("d_y").innerHTML=yrs.map(y=>`<option value="${y}"${y===cy?" selected":""}>${bd(y)} সাল</option>`).join("");
   const Y=E.filter(e=>e.date.startsWith(cy)),inc=sum(Y,"in",true),exp=sum(Y,"out"),cur=E.length?E[E.length-1].bal:0;
   $("k_c").textContent=fm(cur);$("k_i").textContent=fm(inc);$("k_o").textContent=fm(exp);$("k_n").textContent=fm(inc-exp);
-  $("d_f").innerHTML='<tr><th class="l">ফান্ড</th><th>জমা</th><th>খরচ</th><th>জের</th></tr>'+FUNDS.map(f=>{const FE=E.filter(e=>e.fund===f),a=sum(FE,"in"),o=sum(FE,"out");return `<tr><td class="l">${esc(f)}</td><td class="in">${fm(a)}</td><td class="out">${fm(o)}</td><td><b class="${a-o<0?"out":""}">${fm(a-o)}</b></td></tr>`}).join("");
+  $("d_f").innerHTML='<tr><th class="l">ফান্ড</th><th>জমা</th><th>খরচ</th><th>জের</th></tr>'+FUNDS.map(f=>{const FE=E.filter(e=>e.fund===f||(f==="জেনারেল ফান্ড"&&e.fund==="সাধারণ ফান্ড")),a=sum(FE,"in"),o=sum(FE,"out");return `<tr><td class="l">${esc(f)}</td><td class="in">${fm(a)}</td><td class="out">${fm(o)}</td><td><b class="${a-o<0?"out":""}">${fm(a-o)}</b></td></tr>`}).join("");
   const cs={};Y.forEach(e=>{if(e.cat===OPEN)return;const x=eff(e),k=x.s+"|"+e.cat;cs[k]=(cs[k]||0)+x.a});Object.keys(cs).forEach(k=>{if(!cs[k])delete cs[k]});const mx=Math.max(1,...Object.values(cs));
   $("d_c").innerHTML=Object.keys(cs).length?Object.entries(cs).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const[t,c]=k.split("|");return `<div style="margin:8px 0"><div style="display:flex;justify-content:space-between"><span>${esc(c)} <span class="tag">${t==="in"?"আয়":"ব্যয়"}</span></span><b class="${t==="in"?"in":"out"}">${fm(v)}</b></div><div class="bt"><i style="width:0" data-w="${Math.round(v*100/mx)}%"></i></div></div>`}).join(""):'<p class="mut">এই বছরে কোনো এন্ট্রি নেই।</p>';
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll("#d_c i").forEach(i=>i.style.width=i.dataset.w)));
@@ -165,7 +166,7 @@ function render(){
   $("l_m").innerHTML='<option value="">সব</option>'+ms.map(m=>`<option value="${m}"${m===cm?" selected":""}>${bd(m)}${M[m]&&M[m].locked?" 🔒":""}</option>`).join("");
   renderList();
   $("m_list").innerHTML=ms.length?ms.map(m=>{const L=E.filter(e=>e.ym===m),i=sum(L,"in",true),o=sum(L,"out"),lk=M[m]&&M[m].locked;
-    return `<div class="le"><div><b>${bd(m)}</b> ${lk?'<span class="tag">🔒 লক করা</span>':""}<div class="mut">${bd(L.length)}টি এন্ট্রি · আয় ${fm(i)} · ব্যয় ${fm(o)}</div></div><div><button class="sm ${lk?"alt":""}" data-lk="${m}" data-v="${lk?0:1}">${lk?"খুলুন":"লক করুন"}</button></div></div>`}).join(""):'<p class="mut">কোনো এন্ট্রি নেই।</p>';
+    return `<div class="le"><div><b>${bd(m)}</b> ${lk?'<span class="tag">🔒 লক করা</span>':""}<div class="mut">${bd(L.length)}টি এন্ট্রি · আয় ${fm(i)} · ব্যয় ${fm(o)}</div></div><div><button class="sm ${lk?"alt":""}" data-lk="${m}" data-v="${lk?0:1}">${lk?"খুলুন":"লক করুন"}</button> <button class="alt sm" data-mdel="${m}" style="color:var(--bad);border-color:var(--bad)">ডিলিট</button></div></div>`}).join(""):'<p class="mut">কোনো এন্ট্রি নেই।</p>';
   $("g_list").innerHTML=LG.length?LG.map(l=>`<div class="le"><div><b>${esc(l.action)}</b><div class="mut">${esc(l.detail)}</div></div><div class="mut">${l.at&&l.at.toDate?esc(bd(l.at.toDate().toLocaleString("en-GB"))):""}<br>${esc(l.by||"")}</div></div>`).join(""):'<p class="mut">কিছু নেই।</p>';
 }
 function renderList(){
@@ -186,7 +187,7 @@ $("n_go").onclick=async()=>{
 };
 $("l_list").onclick=async e=>{
   const dbBtn=e.target.closest("button[data-del]");
-  if(dbBtn){const id=dbBtn.dataset.del;if(dbBtn.dataset.arm!==id){dbBtn.dataset.arm=id;dbBtn.textContent="নিশ্চিত? মুছুন";return}try{await deleteDoc(doc(db,"ledger",id));await addLog("এন্ট্রি ডিলিট",id);msg("এন্ট্রি মুছে ফেলা হয়েছে।","okm");await load()}catch(err){msg("ডিলিট করা যায়নি (Firestore Rules দেখুন)।")}return}
+  if(dbBtn){const id=dbBtn.dataset.del;const row=E.find(x=>x.id===id);const label=row?`${row.desc} (${fm(row.amount)} টাকা)`:"এই এন্ট্রিটি";if(!confirm(`${label} স্থায়ীভাবে ডিলিট করতে চান?`))return;dbBtn.disabled=true;dbBtn.textContent="মুছছে...";try{await deleteDoc(doc(db,"ledger",id));try{await addLog("এন্ট্রি ডিলিট",label)}catch(_){}msg("এন্ট্রি মুছে ফেলা হয়েছে।","okm");await load()}catch(err){dbBtn.disabled=false;dbBtn.textContent="ডিলিট";const em="ডিলিট করা যায়নি! Firebase Console -> Firestore Rules-এ ledger কালেকশনে allow delete: if isMadrasaAdmin(); চালু করুন।\n\n("+(err&&err.message?err.message:err)+")";msg("ডিলিট করা যায়নি (Firestore Rules-এ delete অনুমতি দিন)।");alert(em)}return}
   const b=e.target.closest("button[data-fx]");if(!b)return;const o=E.find(x=>x.id===b.dataset.fx);if(!o)return;
   if(b.dataset.arm!==o.id){b.dataset.arm=o.id;b.textContent="নিশ্চিত? (উল্টো এন্ট্রি হবে)";return}
   const d=today();try{await addEntries([{date:d,desc:"সংশোধন (বাতিল): "+o.desc,cat:o.cat,fund:o.fund,type:o.type==="in"?"out":"in",amount:o.amount,ym:d.slice(0,7),corrects:o.id}]);
@@ -195,8 +196,27 @@ $("l_list").onclick=async e=>{
     document.querySelector(`input[name=ty][value=${o.type}]`).checked=true;cats();$("n_c").value=o.cat;$("n_f").value=o.fund;msg("পুরোনো এন্ট্রি বাতিল হয়েছে। এবার সঠিক তথ্য দিয়ে তুলুন।","okm")}catch(err){msg("সংশোধন করা যায়নি।")}
 };
 $("m_list").onclick=async e=>{
+  const md=e.target.closest("button[data-mdel]");
+  if(md){
+    const m=md.dataset.mdel;
+    const rows=E.filter(x=>x.ym===m);
+    if(!confirm(`${bd(m)} মাসের সব (${bd(rows.length)}টি) এন্ট্রি ও লক স্ট্যাটাস স্থায়ীভাবে ডিলিট করতে চান?`))return;
+    md.disabled=true;md.textContent="মুছছে...";
+    try{
+      let b=writeBatch(db),n=0;
+      for(const r of rows){b.delete(doc(db,"ledger",r.id));if(++n>=400){await b.commit();b=writeBatch(db);n=0}}
+      b.delete(doc(db,"ledgerMonths",m));await b.commit();
+      try{await addLog("মাস ডিলিট",`${m} (${rows.length}টি এন্ট্রি)`)}catch(_){}
+      await load();msg(bd(m)+" মাসের সব এন্ট্রি ডিলিট হয়েছে।","okm");
+    }catch(err){
+      md.disabled=false;md.textContent="ডিলিট";
+      msg("মাস ডিলিট করা যায়নি (Firestore Rules-এ ledger ও ledgerMonths-এ allow delete চালু করুন)।");
+      alert("ডিলিট করা যায়নি! Firebase Console -> Firestore Rules-এ ledger ও ledgerMonths কালেকশনে allow delete: if isMadrasaAdmin(); চালু করুন।");
+    }
+    return;
+  }
   const b=e.target.closest("button[data-lk]");if(!b)return;const m=b.dataset.lk,v=b.dataset.v==="1";
-  if(b.dataset.arm!==m){b.dataset.arm=m;b.textContent="নিশ্চিত?";return}
+  if(!confirm(`${bd(m)} মাসটি ${v?"লক":"আনলক (খোলা)"} করতে চান?`))return;
   try{await setDoc(doc(db,"ledgerMonths",m),{locked:v,by:me,at:serverTimestamp()});await addLog(v?"মাস লক":"মাস খোলা",m);await load();msg(v?"মাস লক হয়েছে।":"মাস খোলা হয়েছে।","okm")}catch(err){msg("করা যায়নি।")}
 };
 $("p_del").onclick=async()=>{
@@ -229,7 +249,7 @@ function parseX(wb){
     const d=dv(r[0]),i=num(r[5]),o=num(r[6]),desc=String(r[2]||"").trim();
     if(!d){errs.push(`সারি ${bd(ln)}: তারিখ ঠিক নেই`);return}if(!desc){errs.push(`সারি ${bd(ln)}: বিবরণ নেই`);return}
     if(isNaN(i)||isNaN(o)||(i>0&&o>0)||(i<=0&&o<=0)){errs.push(`সারি ${bd(ln)}: জমা বা খরচের যেকোনো একটিতে টাকা দিন`);return}
-    const type=i>0?"in":"out";let cat=String(r[3]||"").trim(),fund=String(r[4]||"").trim()||"সাধারণ ফান্ড";
+    const type=i>0?"in":"out";let cat=String(r[3]||"").trim(),fund=String(r[4]||"").trim()||"জেনারেল ফান্ড";
     if(!cat)cat=type==="in"?"অন্যান্য আয়":"অন্যান্য ব্যয়";
     if(!CATS[type].includes(cat)){errs.push(`সারি ${bd(ln)}: খাত "${cat}" তালিকায় নেই (খাত তালিকা থেকে হুবহু নিন)`);return}
     if(!FUNDS.includes(fund)){errs.push(`সারি ${bd(ln)}: ফান্ড "${fund}" তালিকায় নেই`);return}

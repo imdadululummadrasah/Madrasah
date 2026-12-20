@@ -126,7 +126,7 @@ $("f").addEventListener("submit",async ev=>{
   try{
     const k=await key($("c").value,$("r").value,$("n").value);
     const s=await getDoc(doc(db,"publicResults",k));
-    const d=s.exists()?s.data():null,L=d?Object.values(d.exams||{}).map(e=>({cls:d.cls,...e})):[];
+    const d=s.exists()?s.data():null,L=d?Object.values(d.exams||{}).filter(e=>e&&e.published!==false).map(e=>({cls:d.cls,...e})):[];
     if(!L.length){out.className="";out.innerHTML='<div class="err"><b>ফল পাওয়া যায়নি।</b><br>শ্রেণি, রোল ও নামের বানান মাদ্রাসার তালিকার সাথে মিলিয়ে আবার চেষ্টা করুন। ফল এখনো ঘোষণা না হয়ে থাকলেও এমন দেখাতে পারে।</div>'}
     else{L.sort((a,b)=>b.year-a.year||String(a.examName).localeCompare(String(b.examName),"bn"));
       out.className="";out.innerHTML=`<div class="stu"><div class="av">${esc(d.name.trim().charAt(0))}</div><div><h2>${esc(d.name)}</h2><span class="mut">${esc(d.cls)} · রোল ${bd(d.roll)}</span></div></div>`+L.map((e,i)=>card(e,i,d)).join("")+'<div class="res-actions noprint"><button type="button" class="alt" id="res_print" style="margin:0">🖨️ প্রিন্ট করুন (A4)</button><button type="button" id="res_pdf" style="margin:0">📄 PDF ডাউনলোড (A4)</button></div><div id="pdf_hint" class="noprint">প্রিন্ট মেনু থেকে "Save as PDF" (Paper size: A4) বেছে সেভ করুন ✓</div>';

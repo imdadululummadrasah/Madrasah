@@ -50,6 +50,14 @@ ul.l{margin:6px 0;padding-left:20px}
   .a4-tbl tr:nth-child(even) td{background:#f9fbf9}
   .a4-foot{margin-top:16px;font-size:11px;color:#555;text-align:right}
 }
+
+.iu-modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;display:flex;align-items:center;justify-content:center;padding:14px;backdrop-filter:blur(2px)}
+.iu-modal{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:20px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.iu-modal h3{margin:0 0 8px}
+.iu-modal-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:16px}
+.iu-sub-row{display:grid;grid-template-columns:1fr 100px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.iu-sub-row label{margin:0;color:var(--ink);font-size:15px}
+.iu-sub-row input{margin:0;text-align:center}
 </style>
 <link rel="stylesheet" href="premium-ui.css?v=18">
 </head>
@@ -88,7 +96,7 @@ ul.l{margin:6px 0;padding-left:20px}
 <div class="card"><h3>একজন ছাত্র যোগ করুন</h3>
 <div class="fg"><div><label>নাম</label><input id="s_n" maxlength="80"></div><div><label>পিতার নাম</label><input id="s_f" maxlength="80"></div><div><label>শ্রেণি</label><select id="s_c"></select></div><div><label>রোল</label><input id="s_r" type="number" min="1"></div><div><label>WhatsApp নম্বর</label><input id="s_p" type="tel" maxlength="20"></div><div><label>ঠিকানা</label><input id="s_ad" maxlength="160"></div><div><label>নির্ধারিত বেতন (টাকা)</label><input id="s_mf" type="number" min="0" placeholder="যেমন: 500"></div></div>
 <div class="row"><button id="s_add">যোগ করুন</button></div></div>
-<div class="card"><div class="row" style="margin:0 0 10px"><h3 style="margin:0">শ্রেণিভিত্তিক ছাত্র তালিকা</h3><span class="sp"></span><button type="button" class="alt sm" id="s_print">🖨️ প্রিন্ট (A4)</button><button type="button" class="sm" id="s_pdf">📄 PDF ডাউনলোড (A4)</button></div><select id="s_st" style="margin-bottom:8px"><option value="on">চালু ছাত্র</option><option value="off">বন্ধ ছাত্র (এখান থেকে আবার চালু করা যাবে)</option><option value="all">সব ছাত্র</option></select><input id="s_q" placeholder="নাম দিয়ে খুঁজুন"><div id="s_list"></div></div>
+<div class="card"><div class="row" style="margin:0 0 10px"><h3 style="margin:0">শ্রেণিভিত্তিক ছাত্র তালিকা</h3><span class="sp"></span><button type="button" class="alt sm" id="s_print">🖨️ প্রিন্ট (A4)</button><button type="button" class="sm" id="s_pdf">📄 PDF ডাউনলোড (A4)</button></div><select id="s_cls" style="margin-bottom:8px"></select><select id="s_st" style="margin-bottom:8px"><option value="on">চালু ছাত্র</option><option value="off">বন্ধ ছাত্র (এখান থেকে আবার চালু করা যাবে)</option><option value="all">সব ছাত্র</option></select><input id="s_q" placeholder="নাম দিয়ে খুঁজুন"><div id="s_list"></div></div>
 </div>
 
 <div id="t_fee" hidden>
@@ -124,6 +132,42 @@ ul.l{margin:6px 0;padding-left:20px}
 </section>
 </main>
 <div id="a4_print_sheet" aria-hidden="true"></div>
+<div id="ed_stu_modal" class="iu-modal-bg" hidden role="dialog" aria-modal="true" aria-labelledby="es_title">
+  <div class="iu-modal">
+    <h3 id="es_title">ছাত্রের তথ্য এডিট করুন</h3>
+    <div class="fg">
+      <div><label>ছাত্রের নাম *</label><input id="es_n" type="text"></div>
+      <div><label>পিতার নাম</label><input id="es_f" type="text"></div>
+      <div><label>শ্রেণি *</label><select id="es_c"></select></div>
+      <div><label>রোল *</label><input id="es_r" type="number" min="1"></div>
+      <div><label>মোবাইল / WhatsApp নম্বর</label><input id="es_p" type="text"></div>
+      <div><label>ঠিকানা</label><input id="es_ad" type="text"></div>
+      <div><label>নির্ধারিত মাসিক বেতন (৳)</label><input id="es_mf" type="number" min="0"></div>
+    </div>
+    <div class="iu-modal-foot">
+      <button type="button" class="alt" id="es_cancel">বাতিল</button>
+      <button type="button" id="es_save">সংরক্ষণ করুন</button>
+    </div>
+  </div>
+</div>
+
+<div id="ed_res_modal" class="iu-modal-bg" hidden role="dialog" aria-modal="true" aria-labelledby="er_title">
+  <div class="iu-modal">
+    <h3 id="er_title">ফলাফল এডিট করুন</h3>
+    <p class="mut" id="er_meta" style="margin:0 0 10px"></p>
+    <div class="fg">
+      <div><label>শ্রেণি</label><select id="er_c"></select></div>
+      <div><label>ছাত্র (রোল ও নাম)</label><select id="er_s"></select></div>
+    </div>
+    <div id="er_body" style="margin-top:12px"></div>
+    <p class="mut" style="font-size:12.5px;margin:10px 0 0">নম্বর সংরক্ষণ করলে ওই শ্রেণির সবার মোট ও মেধা স্থান স্বয়ংক্রিয়ভাবে হালনাগাদ হবে এবং পরীক্ষার চালু/বন্ধ অবস্থা আগের মতোই থাকবে।</p>
+    <div class="iu-modal-foot">
+      <button type="button" class="alt" id="er_cancel">বন্ধ করুন</button>
+      <button type="button" id="er_save">নম্বর সংরক্ষণ করুন</button>
+    </div>
+  </div>
+</div>
+
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script type="module">
@@ -152,7 +196,8 @@ async function hk(cls,roll,name){const t=["imdadul",cls,String(parseInt(toEn(rol
   const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 let isAdmin=false,mt,stu={},adm={},parsed=null;
 function msg(t,k){const m=$("msg");m.textContent=t;m.className="show "+(k||"bad");clearTimeout(mt);mt=setTimeout(()=>m.className="",7000)}
-$("s_c").innerHTML=CLS.map(c=>`<option>${esc(c)}</option>`).join("");$("u_y").value=new Date().getFullYear();
+$("s_c").innerHTML=CLS.map(c=>`<option>${esc(c)}</option>`).join("");
+if($("s_cls"))$("s_cls").innerHTML='<option value="all">সব শ্রেণি</option>'+CLS.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");$("u_y").value=new Date().getFullYear();
 const ci=c=>{const i=CLS.indexOf(c);return i<0?99:i};
 
 // ---- ফল আপলোড
@@ -203,7 +248,7 @@ $("u_pub").onclick=async()=>{
     let b=writeBatch(db),n=0,total=0;const sx={};Object.values(stu).forEach(x=>sx[x.cls+"|"+x.roll]=x);
     for(const c of parsed)for(const s of c.st){
       const k=await hk(c.cls,s.roll,s.name);if(!sx[c.cls+"|"+s.roll]){b.set(doc(collection(db,"students")),{name:s.name,father:"",cls:c.cls,roll:Number(s.roll),phone:"",active:true,source:"result",createdAt:serverTimestamp()});sx[c.cls+"|"+s.roll]=1;n++}
-      b.set(doc(db,"publicResults",k),{name:s.name,cls:c.cls,roll:Number(s.roll),updatedAt:serverTimestamp(),exams:{[eid]:{examName:ENM[key],year,subjects:c.subs.map((x,j)=>({n:x.n,f:x.f,m:s.ms[j]})),total:s.total,fullTotal:c.subs.reduce((a,x)=>a+x.f,0),rank:s.rank,count:c.st.length}}},{merge:true});
+      b.set(doc(db,"publicResults",k),{name:s.name,cls:c.cls,roll:Number(s.roll),updatedAt:serverTimestamp(),exams:{[eid]:{published:true,examName:ENM[key],year,subjects:c.subs.map((x,j)=>({n:x.n,f:x.f,m:s.ms[j]})),total:s.total,fullTotal:c.subs.reduce((a,x)=>a+x.f,0),rank:s.rank,count:c.st.length}}},{merge:true});
       total++;if(++n>=400){await b.commit();b=writeBatch(db);n=0}
     }
     b.set(doc(db,"examRuns",eid),{name:ENM[key],year,key:Number(key),students:total,classes:parsed.map(c=>({cls:c.cls,count:c.st.length})),published:true,publishedAt:serverTimestamp()});
@@ -215,17 +260,38 @@ $("u_pub").onclick=async()=>{
 async function loadRuns(){
   try{
     const q=await getDocs(collection(db,"examRuns")),L=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.year-a.year||b.key-a.key);
-    $("u_runs").innerHTML=L.length?L.map(r=>`<div class="item"><b>${esc(r.name)} ${bd(r.year)}</b> <span class="tag ${r.published?"ok":""}">${r.published?"ঘোষিত":"প্রত্যাহার করা"}</span><br><span class="mut">${bd(r.students)} জন ছাত্র · ${r.classes.map(c=>esc(c.cls)+" ("+bd(c.count)+")").join(", ")}</span>${r.published?`<div class="row" style="margin-top:6px"><button class="alt sm" data-w="${esc(r.id)}">ঘোষণা প্রত্যাহার</button></div>`:""}</div>`).join(""):'<p class="mut">এখনো কোনো ফল ঘোষণা হয়নি।</p>';
+    $("u_runs").innerHTML=L.length?L.map(r=>`<div class="item"><b>${esc(r.name)} ${bd(r.year)}</b> <span class="tag ${r.published?"ok":""}">${r.published?"● চালু (ঘোষিত)":"● বন্ধ (আর্কাইভে সংরক্ষিত)"}</span><br><span class="mut">${bd(r.students)} জন ছাত্র · ${(r.classes||[]).map(c=>esc(c.cls)+" ("+bd(c.count)+")").join(", ")}</span><div class="row" style="margin-top:8px;gap:6px"><button class="alt sm" data-red="${esc(r.id)}">এডিট</button>${r.published?`<button class="alt sm" data-off="${esc(r.id)}">অফ করুন</button>`:`<button class="sm" data-on="${esc(r.id)}">অন করুন</button>`}<button class="alt sm" data-rdel="${esc(r.id)}" style="color:var(--bad);border-color:var(--bad)">ডিলিট</button></div></div>`).join(""):'<p class="mut">এখনো কোনো ফল ঘোষণা হয়নি।</p>';
   }catch(e){}
 }
 $("u_runs").onclick=async e=>{
-  const w=e.target.closest("button[data-w]");if(!w)return;
-  if(w.dataset.arm!==w.dataset.w){w.dataset.arm=w.dataset.w;w.textContent="নিশ্চিত?";return}
-  try{
-    const q=await getDocs(collection(db,"publicResults"));let b=writeBatch(db),n=0;
-    for(const d of q.docs){if(d.data().exams&&d.data().exams[w.dataset.w]){b.update(d.ref||doc(db,"publicResults",d.id),{["exams."+w.dataset.w]:deleteField()});if(++n>=400){await b.commit();b=writeBatch(db);n=0}}}
-    b.update(doc(db,"examRuns",w.dataset.w),{published:false});await b.commit();msg("ঘোষণা প্রত্যাহার হয়েছে।","okm");loadRuns();
-  }catch(err){msg("প্রত্যাহার করা যায়নি।")}
+  const redBtn=e.target.closest("button[data-red]"),onBtn=e.target.closest("button[data-on]"),offBtn=e.target.closest("button[data-off]"),delBtn=e.target.closest("button[data-rdel]");
+  if(redBtn){openResEdit(redBtn.dataset.red,redBtn);return}
+  if(onBtn||offBtn){
+    const id=(onBtn||offBtn).dataset.on||(onBtn||offBtn).dataset.off;
+    const turnOn=!!onBtn;
+    const btn=onBtn||offBtn;
+    btn.disabled=true;btn.textContent="আপডেট হচ্ছে...";
+    try{
+      const q=await getDocs(collection(db,"publicResults"));let b=writeBatch(db),n=0;
+      for(const d of q.docs){if(d.data().exams&&d.data().exams[id]){b.update(doc(db,"publicResults",d.id),{["exams."+id+".published"]:turnOn});if(++n>=400){await b.commit();b=writeBatch(db);n=0}}}
+      b.update(doc(db,"examRuns",id),{published:turnOn});await b.commit();
+      msg(turnOn?"ফলাফল পুনরায় চালু (ঘোষিত) হয়েছে।":"ফলাফল বন্ধ করে আর্কাইভে সংরক্ষিত রাখা হয়েছে।","okm");
+      loadRuns();
+    }catch(err){btn.disabled=false;btn.textContent=turnOn?"অন করুন":"অফ করুন";msg("আপডেট করা যায়নি।")}
+    return;
+  }
+  if(delBtn){
+    const id=delBtn.dataset.rdel;
+    if(!confirm("এই পরীক্ষার ফলাফল স্থায়ীভাবে ডিলিট করতে চান? (এটি আর্কাইভ থেকেও মুছে যাবে)"))return;
+    delBtn.disabled=true;delBtn.textContent="মুছছে...";
+    try{
+      const q=await getDocs(collection(db,"publicResults"));let b=writeBatch(db),n=0;
+      for(const d of q.docs){if(d.data().exams&&d.data().exams[id]){b.update(doc(db,"publicResults",d.id),{["exams."+id]:deleteField()});if(++n>=400){await b.commit();b=writeBatch(db);n=0}}}
+      b.delete(doc(db,"examRuns",id));await b.commit();
+      msg("পরীক্ষার ফলাফল স্থায়ীভাবে ডিলিট হয়েছে।","okm");
+      loadRuns();
+    }catch(err){delBtn.disabled=false;delBtn.textContent="ডিলিট";msg("ডিলিট করা যায়নি (Firestore Rules দেখুন)।")}
+  }
 };
 
 // ---- ভর্তির আবেদন
@@ -243,7 +309,7 @@ function renderAdm(){
     const yes=a.status!=="approved"?`<div class="row" style="margin-top:6px">${has?"":`<select data-c="${esc(a.id)}" style="width:auto">${op}</select>`}<button class="sm" data-ok="${esc(a.id)}">${has?"আবার অনুমোদন (ছাত্র আবার চালু)":"ভর্তি নিশ্চিত করুন"}</button>`:"";
     const no=a.status!=="rejected"?(yes?"":'<div class="row" style="margin-top:6px">')+`<button class="alt sm" data-no="${esc(a.id)}">${a.status==="approved"?"বাতিল করুন (ছাত্র বন্ধ হবে)":"বাতিল"}</button>`:"";
     const del=(yes||no?"":'<div class="row" style="margin-top:6px">')+`<button class="bad sm" data-adel="${esc(a.id)}">ডিলিট</button></div>`;
-    return `<div class="item"><b>${esc(a.name)}</b> <span class="tag">${a.type==="old"?"পুরাতন":"নতুন"}</span><br><span class="mut">পিতা: ${esc(a.father)} · আবেদন: ${esc(a.cls)} · পূর্বে: ${esc(a.prevClass)} · ফোন: ${esc(a.phone)}${a.gmail?" · "+esc(a.gmail):""}${has?" · রোল: "+bd(has.roll):""}</span>${yes}${no}${del}</div>`}).join(""):'<p class="mut">এই তালিকায় কোনো আবেদন নেই।</p>';
+    return `<div class="item"><b>${esc(a.name)}</b> <span class="tag">${a.type==="old"?"পুরাতন":"নতুন"}</span><br><span class="mut">পিতা: ${esc(a.father)} · আবেদন: ${esc(a.cls)} · পূর্বে: ${esc(a.prevClass)} · ফোন: ${esc(a.phone)}${a.gmail?" · "+esc(a.gmail):""}${has?" · রোল: "+bd(has.roll):""}</span>${a.payMethod||a.trxId||a.admissionFee?`<div class="mut" style="margin-top:4px;font-size:13px"><b>পেমেন্ট:</b> ${a.payMethod==="nagad"?"নগদ":"বিকাশ"}${a.admissionFee?" · ফি: "+bd(a.admissionFee)+" ৳":""}${a.payNumber?" · প্রেরক: "+esc(a.payNumber):""}${a.trxId?" · TrxID: <b>"+esc(a.trxId)+"</b>":""}</div>`:""}${yes}${no}${del}</div>`}).join(""):'<p class="mut">এই তালিকায় কোনো আবেদন নেই।</p>';
 }
 $("a_tabs").onclick=e=>{const b=e.target.closest("button[data-s]");if(b){aTab=b.dataset.s;renderAdm()}};
 $("a_list").onclick=async e=>{
@@ -265,15 +331,15 @@ $("a_list").onclick=async e=>{
 // ---- ছাত্র তালিকা
 async function loadStudents(){const q=await getDocs(collection(db,"students"));stu={};q.docs.forEach(d=>stu[d.id]={id:d.id,...d.data()});renderStudents();syncStats()}
 function renderStudents(){
-  const f=$("s_q").value.trim(),sf=$("s_st").value,all=Object.values(stu),A=all.filter(s=>s.active!==false),on=A.filter(s=>s.admissionId).length;
+  const f=$("s_q").value.trim(),sf=$("s_st").value,cf=$("s_cls")?$("s_cls").value:"all",all=Object.values(stu),A=all.filter(s=>s.active!==false),on=A.filter(s=>s.admissionId).length;
   $("s_sum").innerHTML=`<p><b style="font-size:28px">${bd(A.length)}</b> জন ছাত্র <span class="mut">(অনলাইন ভর্তি: ${bd(on)} · অফলাইন/তালিকা থেকে: ${bd(A.length-on)}${all.length>A.length?" · বন্ধ: "+bd(all.length-A.length):""})</span></p><div class="chips">${CLS.map(c=>`<span class="chip">${esc(c)}: <b>${bd(A.filter(s=>s.cls===c).length)}</b></span>`).join("")}</div>`;
-  const cs=CLS.concat([...new Set(all.map(s=>s.cls))].filter(c=>!CLS.includes(c)));
+  const allCs=CLS.concat([...new Set(all.map(s=>s.cls))].filter(c=>!CLS.includes(c)));const cs=cf==="all"?allCs:allCs.filter(c=>c===cf);
   $("s_list").innerHTML=cs.map(c=>{
     const L=all.filter(s=>s.cls===c&&(sf==="all"||(sf==="off")===(s.active===false))&&(!f||String(s.name).includes(f))).sort((a,b)=>(a.roll||0)-(b.roll||0));
     if(!L.length&&(f||sf==="off"))return"";
-    return `<details${f||sf==="off"?" open":""}><summary><b>${esc(c)}</b> — ${bd(all.filter(s=>s.cls===c&&s.active!==false).length)} জন${all.some(s=>s.cls===c&&s.active===false)?" (বন্ধ: "+bd(all.filter(s=>s.cls===c&&s.active===false).length)+")":""}</summary>${L.length?L.map(s=>`<div class="item"><b>${esc(s.name)}</b> <span class="tag">${s.admissionId?"অনলাইন":"অফলাইন"}</span>${s.active===false?' <span class="tag">বন্ধ</span>':""}<br><span class="mut">রোল ${bd(s.roll||"")} · পিতা: ${esc(s.father||"—")} · ${esc(s.phone||"")}${s.address?" · ঠিকানা: "+esc(s.address):""}${s.monthlyFee?" · বেতন: "+bd(s.monthlyFee)+" ৳":""}</span><div class="row" style="margin-top:6px;gap:6px"><button class="sm${s.active!==false?"":" alt"}" data-on="${esc(s.id)}"${s.active!==false?" disabled":""}>${s.active!==false?"অন ✓":"অন করুন"}</button><button class="sm${s.active===false?"":" alt"}" data-off="${esc(s.id)}"${s.active===false?" disabled":""}>${s.active===false?"অফ ✓":"অফ করুন"}</button><button class="bad sm" data-del="${esc(s.id)}">ডিলিট</button></div></div>`).join(""):'<p class="mut">কোনো ছাত্র নেই।</p>'}</details>`}).join("");
+    return `<details${f||sf==="off"?" open":""}><summary><b>${esc(c)}</b> — ${bd(all.filter(s=>s.cls===c&&s.active!==false).length)} জন${all.some(s=>s.cls===c&&s.active===false)?" (বন্ধ: "+bd(all.filter(s=>s.cls===c&&s.active===false).length)+")":""}</summary>${L.length?L.map(s=>`<div class="item"><b>${esc(s.name)}</b> <span class="tag">${s.admissionId?"অনলাইন":"অফলাইন"}</span>${s.active===false?' <span class="tag">বন্ধ</span>':""}<br><span class="mut">রোল ${bd(s.roll||"")} · পিতা: ${esc(s.father||"—")} · ${esc(s.phone||"")}${s.address?" · ঠিকানা: "+esc(s.address):""}${s.monthlyFee?" · বেতন: "+bd(s.monthlyFee)+" ৳":""}</span><div class="row" style="margin-top:6px;gap:6px"><button class="alt sm" data-ed="${esc(s.id)}">এডিট</button><button class="sm${s.active!==false?"":" alt"}" data-on="${esc(s.id)}"${s.active!==false?" disabled":""}>${s.active!==false?"অন ✓":"অন করুন"}</button><button class="sm${s.active===false?"":" alt"}" data-off="${esc(s.id)}"${s.active===false?" disabled":""}>${s.active===false?"অফ ✓":"অফ করুন"}</button><button class="bad sm" data-del="${esc(s.id)}">ডিলিট</button></div></div>`).join(""):'<p class="mut">কোনো ছাত্র নেই।</p>'}</details>`}).join("");
 }
-$("s_q").oninput=renderStudents;$("s_st").onchange=renderStudents;
+$("s_q").oninput=renderStudents;$("s_st").onchange=renderStudents;if($("s_cls"))$("s_cls").onchange=renderStudents;
 let lastStat="";
 async function syncStats(){
   const A=Object.values(stu).filter(s=>s.active!==false),by={};A.forEach(s=>by[s.cls]=(by[s.cls]||0)+1);
@@ -330,7 +396,8 @@ $("s_add").onclick=async()=>{
   try{await addDoc(collection(db,"students"),{name:n,father:$("s_f").value.trim(),cls:$("s_c").value,roll:r,phone:$("s_p").value.trim(),address:$("s_ad").value.trim(),monthlyFee:Number($("s_mf").value)||0,active:true,source:"offline",createdAt:serverTimestamp()});["s_n","s_f","s_r","s_p","s_ad","s_mf"].forEach(i=>$(i).value="");msg("যোগ হয়েছে।","okm");loadStudents()}catch(e){msg("যোগ করা যায়নি।")}
 };
 $("s_list").onclick=async e=>{
-  const onB=e.target.closest("button[data-on]"),offB=e.target.closest("button[data-off]"),delB=e.target.closest("button[data-del]");
+  const edB=e.target.closest("button[data-ed]"),onB=e.target.closest("button[data-on]"),offB=e.target.closest("button[data-off]"),delB=e.target.closest("button[data-del]");
+  if(edB){openStuEdit(edB.dataset.ed);return}
   if(onB){const s=stu[onB.dataset.on];if(!s)return;try{await updateDoc(doc(db,"students",s.id),{active:true});msg("ছাত্র চালু করা হয়েছে।","okm");loadStudents()}catch(err){msg("আপডেট করা যায়নি।")}return}
   if(offB){const s=stu[offB.dataset.off];if(!s)return;try{await updateDoc(doc(db,"students",s.id),{active:false});msg("ছাত্র বন্ধ করা হয়েছে।","okm");loadStudents()}catch(err){msg("আপডেট করা যায়নি।")}return}
   if(delB){const s=stu[delB.dataset.del];if(!s)return;
@@ -411,18 +478,19 @@ function printA4(title,metaHtml,bodyHtml,isPdf){
   setTimeout(()=>window.print(),150);
 }
 function exportStudentA4(isPdf){
-  const f=$("s_q").value.trim(),sf=$("s_st").value,all=Object.values(stu);
-  const cs=CLS.concat([...new Set(all.map(s=>s.cls))].filter(c=>!CLS.includes(c)));
+  const f=$("s_q").value.trim(),sf=$("s_st").value,cf=$("s_cls")?$("s_cls").value:"all",all=Object.values(stu);
+  const allCs=CLS.concat([...new Set(all.map(s=>s.cls))].filter(c=>!CLS.includes(c)));
+  const cs=cf==="all"?allCs:allCs.filter(c=>c===cf);
   let total=0,html="";
   cs.forEach(c=>{
     const L=all.filter(s=>s.cls===c&&(sf==="all"||(sf==="off")===(s.active===false))&&(!f||String(s.name).includes(f))).sort((a,b)=>(a.roll||0)-(b.roll||0));
     if(!L.length)return;
     total+=L.length;
-    html+=`<div class="a4-cls">${esc(c)} (${bd(L.length)} জন)</div><table class="a4-tbl"><thead><tr><th>ক্রমিক</th><th>রোল</th><th>ছাত্রের নাম</th><th>পিতার নাম</th><th>মোবাইল/WhatsApp</th><th>ঠিকানা</th><th>বেতন</th><th>অবস্থা</th></tr></thead><tbody>${L.map((s,idx)=>`<tr><td>${bd(idx+1)}</td><td>${bd(s.roll||"—")}</td><td><b>${esc(s.name)}</b></td><td>${esc(s.father||"—")}</td><td>${esc(s.phone||"—")}</td><td>${esc(s.address||"—")}</td><td>${s.monthlyFee?bd(s.monthlyFee)+" ৳":"—"}</td><td>${s.active===false?"বন্ধ":"চালু"}</td></tr>`).join("")}</tbody></table>`;
+    html+=`<div class="a4-cls">${esc(c)} (${bd(L.length)} জন)</div><table class="a4-tbl"><thead><tr><th>ক্রমিক</th><th>রোল</th><th>ছাত্রের নাম</th><th>পিতার নাম</th><th>মোবাইল/WhatsApp</th><th>ঠিকানা</th><th>বেতন</th></tr></thead><tbody>${L.map((s,idx)=>`<tr><td>${bd(idx+1)}</td><td>${bd(s.roll||"—")}</td><td><b>${esc(s.name)}</b></td><td>${esc(s.father||"—")}</td><td>${esc(s.phone||"—")}</td><td>${esc(s.address||"—")}</td><td>${s.monthlyFee?bd(s.monthlyFee)+" ৳":"—"}</td></tr>`).join("")}</tbody></table>`;
   });
-  if(!html)return msg("প্রিন্ট করার মতো কোনো ছাত্র পাওয়া যায়নি।");
-  const stLabel=sf==="on"?"চালু ছাত্র":(sf==="off"?"বন্ধ ছাত্র":"সব ছাত্র");
-  printA4("শ্রেণিভিত্তিক ছাত্র তালিকা",`<span><b>অবস্থা:</b> ${esc(stLabel)}</span><span><b>মোট ছাত্র:</b> ${bd(total)} জন</span>`,html,isPdf);
+  if(!html)return msg("প্রিন্ট করার মতো কোনো ছাত্র পাওয়া যায়নি।");
+  const clsLabel=cf==="all"?"সকল শ্রেণি":cf;
+  printA4(cf==="all"?"শ্রেণিভিত্তিক ছাত্র তালিকা":`${cf} — ছাত্র তালিকা`,`<span><b>শ্রেণি:</b> ${esc(clsLabel)}</span><span><b>মোট ছাত্র:</b> ${bd(total)} জন</span>`,html,isPdf);
 }
 function exportFeeA4(isPdf){
   const m=$("fee_m").value||new Date().toISOString().slice(0,7),cf=$("fee_c").value;
@@ -437,6 +505,147 @@ $("s_print").onclick=()=>exportStudentA4(false);
 $("s_pdf").onclick=()=>exportStudentA4(true);
 $("fee_print").onclick=()=>exportFeeA4(false);
 $("fee_pdf").onclick=()=>exportFeeA4(true);
+
+// ---- ছাত্র এডিট মোডাল
+let editingStuId=null;
+function openStuEdit(id){
+  const s=stu[id];if(!s)return;
+  editingStuId=id;
+  const clsOpts=CLS.includes(s.cls)?CLS:CLS.concat([s.cls]);
+  $("es_c").innerHTML=clsOpts.map(c=>`<option value="${esc(c)}"${c===s.cls?" selected":""}>${esc(c)}</option>`).join("");
+  $("es_n").value=s.name||"";
+  $("es_f").value=s.father||"";
+  $("es_r").value=s.roll||"";
+  $("es_p").value=s.phone||"";
+  $("es_ad").value=s.address||"";
+  $("es_mf").value=s.monthlyFee||"";
+  $("ed_stu_modal").hidden=false;
+  $("es_n").focus();
+}
+function closeStuEdit(){editingStuId=null;$("ed_stu_modal").hidden=true}
+$("es_cancel").onclick=closeStuEdit;
+$("ed_stu_modal").onclick=e=>{if(e.target===$("ed_stu_modal"))closeStuEdit()};
+$("es_save").onclick=async()=>{
+  if(!editingStuId)return;
+  const name=$("es_n").value.trim(),father=$("es_f").value.trim(),cls=$("es_c").value;
+  const roll=parseInt(toEn($("es_r").value),10);
+  const phone=$("es_p").value.trim(),address=$("es_ad").value.trim();
+  const monthlyFee=Number(toEn($("es_mf").value))||0;
+  if(!name||!(roll>0))return msg("সঠিক নাম ও রোল দিন।");
+  if(Object.values(stu).some(x=>x.id!==editingStuId&&x.cls===cls&&Number(x.roll)===roll))return msg("এই শ্রেণিতে এই রোল আগে থেকেই আছে।");
+  $("es_save").disabled=true;$("es_save").textContent="সংরক্ষণ হচ্ছে...";
+  try{
+    await updateDoc(doc(db,"students",editingStuId),{name,father,cls,roll,phone,address,monthlyFee});
+    msg("ছাত্রের তথ্য আপডেট হয়েছে।","okm");
+    closeStuEdit();
+    await loadStudents();
+  }catch(err){msg("আপডেট করা যায়নি। আবার চেষ্টা করুন।")}
+  $("es_save").disabled=false;$("es_save").textContent="সংরক্ষণ করুন";
+};
+
+// ---- ঘোষিত ফলাফল এডিট মোডাল
+let erEid=null,erDocs=[],erExamMeta=null;
+async function openResEdit(eid,btn){
+  const origTxt=btn?btn.textContent:"এডিট";
+  if(btn){btn.disabled=true;btn.textContent="লোড হচ্ছে..."}
+  try{
+    const q=await getDocs(collection(db,"publicResults"));
+    erDocs=q.docs.map(d=>({id:d.id,...d.data()})).filter(d=>d.exams&&d.exams[eid]);
+    if(!erDocs.length){msg("এই পরীক্ষার কোনো নম্বর পাওয়া যায়নি।");return}
+    erEid=eid;
+    const firstEx=erDocs[0].exams[eid];
+    erExamMeta={name:firstEx.examName||eid,year:firstEx.year||""};
+    $("er_title").textContent=`ফলাফল এডিট: ${erExamMeta.name} ${erExamMeta.year?bd(erExamMeta.year):""}`;
+    $("er_meta").textContent=`মোট ${bd(erDocs.length)} জন ছাত্রের ফলাফল লোড হয়েছে।`;
+    const clsList=[...new Set(erDocs.map(d=>d.cls))].sort((a,b)=>ci(a)-ci(b));
+    $("er_c").innerHTML=clsList.map(c=>`<option value="${esc(c)}">${esc(c)} (${bd(erDocs.filter(d=>d.cls===c).length)})</option>`).join("");
+    populateErStudents();
+    $("ed_res_modal").hidden=false;
+  }catch(err){msg("ফলাফল লোড করা যায়নি।")}
+  finally{if(btn){btn.disabled=false;btn.textContent=origTxt}}
+}
+function populateErStudents(){
+  const cls=$("er_c").value;
+  const list=erDocs.filter(d=>d.cls===cls).sort((a,b)=>(Number(a.roll)||0)-(Number(b.roll)||0));
+  $("er_s").innerHTML=list.map(d=>`<option value="${esc(d.id)}">রোল ${bd(d.roll||"")} — ${esc(d.name)}</option>`).join("");
+  renderErSubjects();
+}
+function renderErSubjects(){
+  const id=$("er_s").value,d=erDocs.find(x=>x.id===id);
+  if(!d||!d.exams||!d.exams[erEid]){$("er_body").innerHTML='<p class="mut">ছাত্র পাওয়া যায়নি।</p>';return}
+  const ex=d.exams[erEid];
+  const subs=ex.subjects||[];
+  $("er_body").innerHTML=`<div style="margin-bottom:8px"><label>নাম (ফলাফলে প্রদর্শিত)</label><input id="er_name" type="text" value="${esc(d.name||"")}"></div>`+
+    subs.map((s,j)=>`<div class="iu-sub-row"><label>${esc(s.n)} <span class="mut">(পূর্ণমান: ${bd(s.f)})</span></label><input type="number" step="any" min="0" max="${s.f}" data-sj="${j}" value="${s.m===null||s.m===undefined?"":s.m}" placeholder="—"></div>`).join("")+
+    `<p style="margin:10px 0 0;font-size:14px"><b>মোট:</b> <span id="er_tot">${bd(ex.total||0)}</span> / ${bd(ex.fullTotal||subs.reduce((a,x)=>a+Number(x.f||0),0))} · <b>বর্তমান মেধা স্থান:</b> ${bd(ex.rank||"—")}</p>`;
+  $("er_body").querySelectorAll("input[data-sj]").forEach(inp=>{
+    inp.oninput=()=>{
+      let t=0;
+      $("er_body").querySelectorAll("input[data-sj]").forEach(x=>{const v=x.value.trim();if(v!=="")t+=Number(v)||0});
+      $("er_tot").textContent=bd(t);
+    };
+  });
+}
+function closeResEdit(){erEid=null;erDocs=[];$("ed_res_modal").hidden=true}
+$("er_c").onchange=populateErStudents;
+$("er_s").onchange=renderErSubjects;
+$("er_cancel").onclick=closeResEdit;
+$("ed_res_modal").onclick=e=>{if(e.target===$("ed_res_modal"))closeResEdit()};
+$("er_save").onclick=async()=>{
+  if(!erEid)return;
+  const id=$("er_s").value,d=erDocs.find(x=>x.id===id);
+  if(!d||!d.exams||!d.exams[erEid])return;
+  const ex=d.exams[erEid],subs=(ex.subjects||[]).map(s=>({...s}));
+  const newName=($("er_name")?$("er_name").value.trim():d.name)||d.name;
+  for(let j=0;j<subs.length;j++){
+    const inp=$("er_body").querySelector(`input[data-sj="${j}"]`);
+    const raw=inp?inp.value.trim():"";
+    if(raw===""){subs[j].m=null}
+    else{
+      const num=Number(toEn(raw));
+      if(isNaN(num)||num<0||num>Number(subs[j].f))return msg(`"${subs[j].n}"-এ সঠিক নম্বর দিন (০ থেকে ${bd(subs[j].f)})।`);
+      subs[j].m=num;
+    }
+  }
+  const fullTotal=subs.reduce((a,x)=>a+Number(x.f||0),0);
+  const newTotal=subs.reduce((a,x)=>a+(x.m===null||x.m===undefined?0:Number(x.m)),0);
+  ex.subjects=subs;ex.total=newTotal;ex.fullTotal=fullTotal;d.name=newName;
+  const classDocs=erDocs.filter(x=>x.cls===d.cls);
+  classDocs.forEach(x=>{
+    const xex=x.exams[erEid];
+    xex.rank=1+classDocs.filter(o=>Number(o.exams[erEid].total||0)>Number(xex.total||0)).length;
+    xex.count=classDocs.length;
+  });
+  $("er_save").disabled=true;$("er_save").textContent="সংরক্ষণ হচ্ছে...";
+  try{
+    let b=writeBatch(db),n=0;
+    for(const cd of classDocs){
+      const payload={["exams."+erEid+".rank"]:cd.exams[erEid].rank,["exams."+erEid+".count"]:cd.exams[erEid].count};
+      if(cd.id===id){
+        payload.name=newName;
+        payload["exams."+erEid+".subjects"]=subs;
+        payload["exams."+erEid+".total"]=newTotal;
+        payload["exams."+erEid+".fullTotal"]=fullTotal;
+        payload.updatedAt=serverTimestamp();
+      }
+      b.update(doc(db,"publicResults",cd.id),payload);
+      if(++n>=400){await b.commit();b=writeBatch(db);n=0}
+    }
+    await b.commit();
+    msg(`নম্বর ও মেধা স্থান আপডেট হয়েছে (মোট: ${bd(newTotal)}, স্থান: ${bd(ex.rank)})।`,"okm");
+    populateErStudents();
+    $("er_s").value=id;
+    renderErSubjects();
+  }catch(err){msg("আপডেট করা যায়নি। আবার চেষ্টা করুন।")}
+  $("er_save").disabled=false;$("er_save").textContent="নম্বর সংরক্ষণ করুন";
+};
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){
+    if(!$("ed_stu_modal").hidden)closeStuEdit();
+    if(!$("ed_res_modal").hidden)closeResEdit();
+  }
+});
+
 </script>
 <div class="iu-bottom-nav" role="navigation" aria-label="মোবাইল নেভিগেশন">
   <a href="index.html"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>হোম</span></a>

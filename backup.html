@@ -72,7 +72,7 @@ const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const $=i=>document.getElementById(i);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const bd=s=>String(s).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
-const COLS=[["students","ছাত্র"],["admissions","ভর্তির আবেদন"],["examRuns","পরীক্ষার ফল শিট"],["publicResults","অভিভাবকের ফল"],["teachers","শিক্ষক (সাইটে)"],["staff","শিক্ষকের তথ্য ও বেতন"],["salaryPayments","বেতন পরিশোধ"],["ledger","হিসাবের খাতা"],["ledgerMonths","মাস লক"],["ledgerLog","অডিট লগ"],["annual","বার্ষিক সারসংক্ষেপ"]];
+const COLS=[["students","ছাত্র"],["admissions","ভর্তির আবেদন"],["examRuns","পরীক্ষার ফল শিট"],["publicResults","অভিভাবকের ফল"],["teachers","শিক্ষক (সাইটে)"],["staff","শিক্ষকের তথ্য ও বেতন"],["salaryPayments","বেতন পরিশোধ"],["ledger","হিসাবের খাতা"],["ledgerMonths","মাস লক"],["ledgerLog","অডিট লগ"],["annual","বার্ষিক সারসংক্ষেপ"],["staffSignatures","স্বাক্ষর"],["archiveMedia","আর্কাইভ"],["loginLogs","লগইন ইতিহাস"]];
 const DOCS=[["settings","site","সাইটের তথ্য"],["settings","stats","ছাত্রসংখ্যা"]];
 let mt;
 function msg(t,k){const m=$("msg");m.textContent=t;m.className="show "+(k||"bad");clearTimeout(mt);mt=setTimeout(()=>m.className="",7000)}

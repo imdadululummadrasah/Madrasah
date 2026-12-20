@@ -107,6 +107,13 @@ input:focus,textarea:focus{border-color:var(--pri2);box-shadow:0 0 0 3px rgba(20
 footer{position:relative;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;padding:46px 0 30px;overflow:hidden}footer:before{content:"";position:absolute;inset:0;background:var(--pat)}footer .wrap{position:relative}
 footer h3{font-size:17px;color:var(--gold);margin-bottom:8px}footer p{margin:3px 0}footer .grid{margin-bottom:18px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.up{opacity:1;transform:none}}
+.adm-fee-box{margin:14px 0 4px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--gold);background:rgba(200,162,74,.10);font-size:16px}
+.adm-fee-box b{color:var(--pri);font-size:19px}
+@media(prefers-color-scheme:dark){.adm-fee-box b{color:#7ee0a2}}
+.pay-box{margin-top:16px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--alt)}
+.pay-num-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);margin:8px 0 12px;font-weight:700;font-size:17px}
+.pay-badge-bk{color:#d12053;font-weight:700}
+.pay-badge-ng{color:#e66b00;font-weight:700}
 </style>
 <link rel="stylesheet" href="premium-ui.css?v=18">
 </head>
@@ -168,6 +175,20 @@ footer h3{font-size:17px;color:var(--gold);margin-bottom:8px}footer p{margin:3px
 <div><label>অভিভাবকের WhatsApp নম্বর</label><input id="p" type="tel" required maxlength="20" pattern="^(\+?88)?01[3-9][0-9]{8}$" title="যেমন: 01XXXXXXXXX" placeholder="01XXXXXXXXX"></div>
 <div><label>ঠিকানা</label><input id="ad" required maxlength="200"></div>
 </div>
+<div id="adm_fee_banner" class="adm-fee-box" hidden></div>
+<div class="pay-box">
+  <h3 style="margin:0 0 8px;font-size:18px">ভর্তি ফি পেমেন্ট (বিকাশ / নগদ)</h3>
+  <p class="mut" style="margin:0 0 8px;font-size:14px">পেমেন্টের মাধ্যম বেছে নিয়ে নিচের নম্বরে নির্ধারিত ভর্তি ফি সেন্ড মানি করুন এবং TrxID বসান।</p>
+  <div class="seg" style="margin-bottom:8px">
+    <label><input type="radio" name="pm" value="bkash" checked><span class="pay-badge-bk">বিকাশ (bKash)</span></label>
+    <label><input type="radio" name="pm" value="nagad"><span class="pay-badge-ng">নগদ (Nagad)</span></label>
+  </div>
+  <div id="pay_num_box" class="pay-num-row" hidden><span id="pay_num_txt"></span><button type="button" class="sm alt" id="pay_copy">কপি</button></div>
+  <div class="fg">
+    <div><label>যে নম্বর থেকে টাকা পাঠিয়েছেন</label><input id="pay_ph" type="tel" maxlength="20" placeholder="01XXXXXXXXX"></div>
+    <div><label>ট্রানজেকশন আইডি (TrxID)</label><input id="pay_trx" maxlength="40" placeholder="যেমন: BL82K9Q1X4"></div>
+  </div>
+</div>
 <div class="row"><button type="submit">আবেদন জমা দিন</button></div>
 </form></div></section>
 
@@ -187,6 +208,14 @@ footer h3{font-size:17px;color:var(--gold);margin-bottom:8px}footer p{margin:3px
 <div><label>প্রতিষ্ঠার সাল</label><input id="s_fnd" type="number" min="1800" max="2100"></div></div>
 <label>নোটিশ (খালি রাখলে দেখাবে না)</label><textarea id="s_note" rows="2" maxlength="300"></textarea>
 <label>মাদ্রাসার পরিচিতি (খালি রাখলে দেখাবে না)</label><textarea id="s_about" rows="4" maxlength="1500"></textarea>
+<hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+<h3 style="margin:0 0 8px">অনলাইন ভর্তি পেমেন্ট ও শ্রেণিভিত্তিক ভর্তি ফি</h3>
+<div class="fg">
+  <div><label>বিকাশ নম্বর (bKash)</label><input id="s_bkash" type="tel" maxlength="20" placeholder="01XXXXXXXXX"></div>
+  <div><label>নগদ নম্বর (Nagad)</label><input id="s_nagad" type="tel" maxlength="20" placeholder="01XXXXXXXXX"></div>
+</div>
+<p class="mut" style="margin:10px 0 6px;font-size:14px">প্রতিটি শ্রেণির ভর্তি ফি (টাকা) নির্ধারণ করুন — ফর্মে শ্রেণি বাছলে অভিভাবকরা অটোমেটিক দেখতে পাবেন:</p>
+<div id="s_fees_grid" class="fg"></div>
 <div class="row"><button id="s_save">সংরক্ষণ করুন</button></div></div>
 <div class="card"><h3>শিক্ষক যোগ করুন</h3>
 <div class="fg"><div><label>নাম</label><input id="t_n" maxlength="80"></div><div><label>পদবি</label><input id="t_d" maxlength="80"></div><div><label>যোগ্যতা (ঐচ্ছিক)</label><input id="t_q" maxlength="100"></div></div>
@@ -234,9 +263,42 @@ function count(){document.querySelectorAll("[data-v]").forEach(e=>{const v=+e.da
   (function s(t){const p=Math.min(1,(t-t0)/1400),n=Math.round(v*(1-Math.pow(1-p,3)));e.textContent=bd(y?n:n.toLocaleString("en"));if(p<1)requestAnimationFrame(s)})(t0)})}
 const so=new IntersectionObserver(es=>{if(es[0].isIntersecting){vis=true;if(ready&&!counted){counted=true;count()}}},{threshold:.4});so.observe($("stats"));
 
+const ADM_CLS=["প্লে","নার্সারি","প্রথম শ্রেণি","দ্বিতীয় শ্রেণি","তৃতীয় শ্রেণি","চতুর্থ শ্রেণি (উর্দু জামাত)","পঞ্চম শ্রেণি (ফার্সি জামাত)","ষষ্ঠ শ্রেণি (সরফ জামাত)","নাজেরা","হিফজ"];
+let siteData={};
+function renderAdmFeeInputs(){
+  const g=$("s_fees_grid");if(!g)return;
+  const fees=siteData.admFees||{};
+  g.innerHTML=ADM_CLS.map((c,i)=>`<div><label>${esc(c)}</label><input type="number" min="0" data-fee-cls="${esc(c)}" id="sf_${i}" value="${fees[c]!=null&&fees[c]!==""?esc(fees[c]):""}" placeholder="টাকা"></div>`).join("");
+}
+function getSelectedFee(){
+  const c=($("c")?$("c").value:"").trim();
+  if(!c)return null;
+  const fees=siteData.admFees||{};
+  if(fees[c]!=null&&fees[c]!==""&&Number(fees[c])>0)return Number(fees[c]);
+  const hit=Object.keys(fees).find(k=>k.trim()===c||c.includes(k.trim())||k.trim().includes(c));
+  return hit&&Number(fees[hit])>0?Number(fees[hit]):null;
+}
+function updatePayUI(){
+  const c=($("c")?$("c").value:"").trim(),banner=$("adm_fee_banner");
+  if(banner){
+    if(!c){banner.hidden=true}
+    else{
+      const fee=getSelectedFee();
+      banner.hidden=false;
+      banner.innerHTML=fee?`<b>${esc(c)}</b> — নির্ধারিত ভর্তি ফি: <b>${bd(fee.toLocaleString("en-US"))} টাকা</b>`:`<b>${esc(c)}</b> — ভর্তি ফি জানতে মাদ্রাসা অফিসে বা WhatsApp-এ যোগাযোগ করুন।`;
+    }
+  }
+  const pm=(document.querySelector("input[name=pm]:checked")||{}).value||"bkash";
+  const num=pm==="nagad"?(siteData.nagad||""):(siteData.bkash||"");
+  const box=$("pay_num_box"),txt=$("pay_num_txt");
+  if(box&&txt){
+    if(num){box.hidden=false;txt.innerHTML=`${pm==="nagad"?'<span class="pay-badge-ng">নগদ:</span>':'<span class="pay-badge-bk">বিকাশ:</span>'} ${esc(num)}`}
+    else{box.hidden=true}
+  }
+}
 async function loadSite(){
   try{
-    const s=await getDoc(doc(db,"settings","site")),d=s.exists()?s.data():{};
+    const s=await getDoc(doc(db,"settings","site")),d=s.exists()?s.data():{};siteData=d;updatePayUI();
     let ss={},tcnt=0;try{const t=await getDoc(doc(db,"settings","stats"));if(t.exists())ss=t.data()}catch(e){}try{tcnt=(await getDocs(collection(db,"teachers"))).size}catch(e){}
     const bc=ss.byClass||{},CL=["প্লে","নার্সারি","প্রথম শ্রেণি","দ্বিতীয় শ্রেণি","তৃতীয় শ্রেণি","চতুর্থ শ্রেণি (উর্দু জামাত)","পঞ্চম শ্রেণি (ফার্সি জামাত)","ষষ্ঠ শ্রেণি (সরফ জামাত)","নাজেরা","হিফজ"].filter(c=>bc[c]>0);
     $("csec").hidden=!CL.length;$("cg").innerHTML=CL.map(c=>`<article class="tile rv"><div class="tb"><h3>${esc(c)}</h3><p><b>${bd(bc[c])} জন</b></p></div></article>`).join("");
@@ -254,7 +316,7 @@ async function loadSite(){
     ["yt1","yt2"].forEach(i=>{$(i).hidden=!yt;if(yt)$(i).href=yt});
     [["sS",ss.total||d.statStudents],["sT",tcnt||d.statTeachers],["sF",d.statFounded]].forEach(([i,v])=>{$(i).dataset.v=v||0;$(i).parentNode.hidden=!v});
     $("stats").hidden=!(ss.total||d.statStudents||d.statTeachers||d.statFounded);
-    if(isAdmin){$("s_date").value=d.admissionDate||"";$("s_cls").value=d.classes||"";$("s_ph").value=d.phone||"";$("s_fb").value=d.facebook||"";$("s_yt").value=d.youtube||"";$("s_note").value=d.notice||"";$("s_about").value=d.about||"";$("s_stu").value=d.statStudents||"";$("s_tea").value=d.statTeachers||"";$("s_fnd").value=d.statFounded||""}
+    if(isAdmin){$("s_date").value=d.admissionDate||"";$("s_cls").value=d.classes||"";$("s_ph").value=d.phone||"";$("s_fb").value=d.facebook||"";$("s_yt").value=d.youtube||"";$("s_note").value=d.notice||"";$("s_about").value=d.about||"";$("s_stu").value=d.statStudents||"";$("s_tea").value=d.statTeachers||"";$("s_fnd").value=d.statFounded||"";if($("s_bkash"))$("s_bkash").value=d.bkash||"";if($("s_nagad"))$("s_nagad").value=d.nagad||"";renderAdmFeeInputs()}
     ready=true;if(vis&&!counted){counted=true;count()}else if(counted)document.querySelectorAll("[data-v]").forEach(e=>{const v=+e.dataset.v;e.textContent=bd(e.dataset.y?v:v.toLocaleString("en"))});
     rv();
   }catch(e){}
@@ -337,15 +399,22 @@ onAuthStateChanged(auth,async u=>{
   loadSite();loadTeachers();loadAnnual();if(isAdmin)loadApps();
 });
 
+if($("c")){$("c").addEventListener("input",updatePayUI);$("c").addEventListener("change",updatePayUI)}
+document.querySelectorAll("input[name=pm]").forEach(r=>r.addEventListener("change",updatePayUI));
+if($("pay_copy"))$("pay_copy").onclick=()=>{const pm=(document.querySelector("input[name=pm]:checked")||{}).value||"bkash";const num=pm==="nagad"?(siteData.nagad||""):(siteData.bkash||"");if(!num)return;navigator.clipboard&&navigator.clipboard.writeText(num).then(()=>msg("নম্বর কপি হয়েছে: "+num,"ok")).catch(()=>msg(num,"ok"))};
 $("f").addEventListener("submit",async e=>{
   e.preventDefault();const v=i=>$(i).value.trim();
-  const data={name:v("n"),father:v("fa"),cls:v("c"),type:document.querySelector("input[name=t]:checked").value,prevClass:v("pc"),dob:v("b"),phone:v("p"),address:v("ad"),status:"pending",createdAt:serverTimestamp()};
-  try{await addDoc(collection(db,"admissions"),data);e.target.reset();msg("আবেদন জমা হয়েছে। মাদ্রাসা থেকে WhatsApp-এ যোগাযোগ করা হবে।","ok")}
+  const pm=(document.querySelector("input[name=pm]:checked")||{}).value||"bkash";
+  const fee=getSelectedFee()||0;
+  const data={name:v("n"),father:v("fa"),cls:v("c"),type:document.querySelector("input[name=t]:checked").value,prevClass:v("pc"),dob:v("b"),phone:v("p"),address:v("ad"),admissionFee:fee,payMethod:pm,payNumber:v("pay_ph"),trxId:v("pay_trx"),status:"pending",createdAt:serverTimestamp()};
+  try{await addDoc(collection(db,"admissions"),data);e.target.reset();updatePayUI();msg("আবেদন জমা হয়েছে। মাদ্রাসা থেকে WhatsApp-এ যোগাযোগ করা হবে।","ok")}
   catch(err){msg("জমা করা যায়নি। তথ্য ঠিক আছে কি না দেখে আবার চেষ্টা করুন।")}
 });
 $("s_save").onclick=async()=>{
   const n=i=>{const x=parseInt($(i).value);return isNaN(x)?0:x};
-  try{await setDoc(doc(db,"settings","site"),{admissionDate:$("s_date").value.trim(),classes:$("s_cls").value.trim(),phone:$("s_ph").value.trim(),facebook:$("s_fb").value.trim(),youtube:$("s_yt").value.trim(),notice:$("s_note").value.trim(),about:$("s_about").value.trim(),statStudents:n("s_stu"),statTeachers:n("s_tea"),statFounded:n("s_fnd")});msg("সংরক্ষণ হয়েছে।","ok");loadSite()}
+  const admFees={};
+  document.querySelectorAll("[data-fee-cls]").forEach(el=>{const val=parseInt(el.value);if(!isNaN(val)&&val>0)admFees[el.dataset.feeCls]=val});
+  try{await setDoc(doc(db,"settings","site"),{admissionDate:$("s_date").value.trim(),classes:$("s_cls").value.trim(),phone:$("s_ph").value.trim(),facebook:$("s_fb").value.trim(),youtube:$("s_yt").value.trim(),notice:$("s_note").value.trim(),about:$("s_about").value.trim(),statStudents:n("s_stu"),statTeachers:n("s_tea"),statFounded:n("s_fnd"),bkash:$("s_bkash")?$("s_bkash").value.trim():"",nagad:$("s_nagad")?$("s_nagad").value.trim():"",admFees},{merge:true});msg("সংরক্ষণ হয়েছে।","ok");loadSite()}
   catch(e){msg("সংরক্ষণ করা যায়নি।")}
 };
 $("t_add").onclick=async()=>{

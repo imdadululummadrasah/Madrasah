@@ -139,7 +139,7 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const bd=s=>String(s).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
 const fm=n=>Number(n||0).toLocaleString("bn-BD",{maximumFractionDigits:2});
 const today=()=>new Date().toISOString().slice(0,10);
-const CAT="শিক্ষকদের বেতন",FUNDS=["সাধারণ ফান্ড","যাকাত ফান্ড","ফিতরা ফান্ড","সদকা ফান্ড","চামড়া ফান্ড","নির্মাণ ফান্ড"];
+const CAT="শিক্ষকদের বেতন",FUNDS=["জেনারেল ফান্ড","গোরাবা ফান্ড"];
 let T={},S={},P=[],M={},me="",mt,payFor=null,detId=null;
 function msg(t,k){const m=$("msg");m.textContent=t;m.className="show "+(k||"bad");clearTimeout(mt);mt=setTimeout(()=>m.className="",7000)}
 const fo=FUNDS.map(f=>`<option>${esc(f)}</option>`).join("");$("p_f").innerHTML=fo;$("b_f").innerHTML=fo;
@@ -230,8 +230,8 @@ $("d_hist").onclick=async e=>{
   if(b.dataset.arm!==p.id){b.dataset.arm=p.id;b.textContent="নিশ্চিত? (উল্টো এন্ট্রি হবে)";return}
   const d=today();if(locked(d))return msg("এই মাস হিসাবের খাতায় লক করা।");
   const lr=doc(collection(db,"ledger")),wb=writeBatch(db);
-  wb.set(lr,{date:d,ym:d.slice(0,7),desc:`সংশোধন (বাতিল): বেতন ${p.name} (${p.ym})`,cat:CAT,fund:p.fund||"সাধারণ ফান্ড",type:"in",amount:p.amount,by:me,createdAt:serverTimestamp(),corrects:p.ledgerRef,src:"salary"});
-  wb.set(doc(collection(db,"salaryPayments")),{staffId:p.staffId,name:p.name,ym:p.ym,amount:p.amount,paidDate:d,note:"সংশোধন",fund:p.fund||"সাধারণ ফান্ড",ledgerRef:lr.id,corrects:p.id,by:me,createdAt:serverTimestamp()});
+  wb.set(lr,{date:d,ym:d.slice(0,7),desc:`সংশোধন (বাতিল): বেতন ${p.name} (${p.ym})`,cat:CAT,fund:p.fund||"জেনারেল ফান্ড",type:"in",amount:p.amount,by:me,createdAt:serverTimestamp(),corrects:p.ledgerRef,src:"salary"});
+  wb.set(doc(collection(db,"salaryPayments")),{staffId:p.staffId,name:p.name,ym:p.ym,amount:p.amount,paidDate:d,note:"সংশোধন",fund:p.fund||"জেনারেল ফান্ড",ledgerRef:lr.id,corrects:p.id,by:me,createdAt:serverTimestamp()});
   wb.set(doc(collection(db,"ledgerLog")),{action:"বেতন সংশোধন",detail:`${p.name} · ${p.ym} · ${p.amount}`,by:me,at:serverTimestamp()});
   try{await wb.commit();msg("পরিশোধ বাতিল হয়েছে (উল্টো এন্ট্রি খাতায় উঠেছে)।","okm");await load()}catch(err){msg("সংশোধন করা যায়নি।")}
 };
