@@ -76,7 +76,7 @@ ul.l{margin:6px 0;padding-left:20px}
 <div class="card"><h3>পরীক্ষার ফল আপলোড (Excel)</h3>
 <p class="mut">১) নিচের ফাইলটি নামান ও ভরুন (প্রতি শ্রেণির জন্য আলাদা শিট)। ২) এখানে আপলোড করুন। ৩) ভুল থাকলে দেখাবে, ঠিক থাকলে "ফল ঘোষণা করুন" চাপুন।</p>
 <a class="btn alt" href="result-template.xlsx" download>Excel ফাইলের ছক নামান</a>
-<div class="fg"><div><label>পরীক্ষা</label><select id="u_n"><option value="1">প্রথম পরীক্ষা</option><option value="2">দ্বিতীয় পরীক্ষা</option><option value="3">তৃতীয় পরীক্ষা</option></select></div>
+<div class="fg"><div><label>পরীক্ষা</label><select id="u_n"><option value="1">প্রথম পরীক্ষা</option><option value="2">দ্বিতীয় পরীক্ষা</option><option value="3">তৃতীয় পরীক্ষা</option><option value="4">বার্ষিক পরীক্ষা</option></select></div>
 <div><label>সাল</label><input id="u_y" type="number" min="2000" max="2100"></div></div>
 <label>আপনার ভরা Excel ফাইল (.xlsx)</label><input id="u_f" type="file" accept=".xlsx">
 <div id="u_pre"></div>
@@ -189,7 +189,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const bd=s=>String(s).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
 const CLS=["প্লে","নার্সারি","প্রথম শ্রেণি","দ্বিতীয় শ্রেণি","তৃতীয় শ্রেণি","চতুর্থ শ্রেণি (উর্দু জামাত)","পঞ্চম শ্রেণি (ফার্সি জামাত)","ষষ্ঠ শ্রেণি (সরফ জামাত)","নাজেরা","হিফজ"];
-const ENM={1:"প্রথম পরীক্ষা",2:"দ্বিতীয় পরীক্ষা",3:"তৃতীয় পরীক্ষা"};
+const ENM={1:"প্রথম পরীক্ষা",2:"দ্বিতীয় পরীক্ষা",3:"তৃতীয় পরীক্ষা",4:"বার্ষিক পরীক্ষা"};
 const toEn=s=>String(s).replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).trim();
 const norm=s=>String(s).normalize("NFC").replace(/[\s.\-\u200b-\u200d]/g,"").toLowerCase();
 async function hk(cls,roll,name){const t=["imdadul",cls,String(parseInt(toEn(roll),10)),norm(name)].join("|");
@@ -207,8 +207,8 @@ function parseWB(wb){
     if(sn.trim()==="নির্দেশিকা")return;
     const cls=sn.trim();if(!CLS.includes(cls)){errs.push(`শিটের নাম "${sn}" কোনো শ্রেণির নামের সাথে মেলেনি (শিটের নাম বদলাবেন না)`);return}
     const rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:"",blankrows:false}),hd=rows[0]||[],fm=rows[1]||[],subs=[];
-    for(let i=2;i<10;i++){const n=String(hd[i]||"").trim(),f=Number(fm[i]);if(n&&f>0)subs.push({i,n,f})}
-    if(!subs.length){if(rows.slice(2).some(r=>r.slice(2,10).some(x=>x!=="")))errs.push(`${cls}: বিষয়ের নাম ও পূর্ণমান (প্রথম দুই সারি) পূরণ করুন`);return}
+    for(let i=2;i<14;i++){const n=String(hd[i]||"").trim(),f=Number(fm[i]);if(n&&f>0)subs.push({i,n,f})}
+    if(!subs.length){if(rows.slice(2).some(r=>r.slice(2,14).some(x=>x!=="")))errs.push(`${cls}: বিষয়ের নাম ও পূর্ণমান (প্রথম দুই সারি) পূরণ করুন`);return}
     const st=[],seen=new Set();
     rows.slice(2).forEach((r,k)=>{
       const rl=toEn(r[0]),name=String(r[1]||"").trim();if(!rl&&!name)return;
@@ -232,10 +232,7 @@ $("u_f").onchange=async e=>{
     const wb=XLSX.read(await f.arrayBuffer(),{type:"array"}),r=parseWB(wb);
     let h=r.out.map(c=>`<li><b>${esc(c.cls)}</b>: ${bd(c.st.length)} জন · বিষয়: ${c.subs.map(s=>esc(s.n)+" ("+bd(s.f)+")").join(", ")}</li>`).join("");
     h=`<p><b class="ok">${bd(r.out.reduce((a,c)=>a+c.st.length,0))} জন ছাত্রের ফল পাওয়া গেছে</b></p><ul class="l">${h}</ul>`;
-    const sx={};Object.values(stu).forEach(x=>sx[x.cls+"|"+x.roll]=x);let nw=0;const mm=[];
-    r.out.forEach(c=>c.st.forEach(s=>{const e=sx[c.cls+"|"+s.roll];if(!e)nw++;else if(norm(e.name)!==norm(s.name))mm.push(`${c.cls}, রোল ${bd(s.roll)}: তালিকায় "${e.name}", ফলের শিটে "${s.name}"`)}));
-    if(nw)h+=`<p class="mut">${bd(nw)} জন ছাত্র তালিকায় নেই, ফল ঘোষণার সময় তালিকায় যোগ হয়ে যাবে।</p>`;
-    if(mm.length)h+=`<p class="er"><b>নামের অমিল (${bd(mm.length)}টি):</b> অভিভাবক ফলের শিটের নাম দিয়েই ফল খুঁজবেন।</p><ul class="l er">${mm.slice(0,20).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+    h+=`<p class="mut" style="font-size:13px">ফলাফল ও ছাত্র তালিকা সম্পূর্ণ আলাদা—আপলোড করলে ছাত্র তালিকার কোনো পরিবর্তন হবে না।</p>`;
     if(r.errs.length)h+=`<p class="er"><b>${bd(r.errs.length)}টি ভুল (ঠিক করে আবার আপলোড করুন):</b></p><ul class="l er">${r.errs.slice(0,40).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
     $("u_pre").innerHTML=h;
     if(!r.errs.length){parsed=r.out;$("u_btn").hidden=false}
@@ -245,15 +242,15 @@ $("u_pub").onclick=async()=>{
   if(!parsed)return;const key=$("u_n").value,year=parseInt($("u_y").value);if(!(year>=2000))return msg("সাল দিন।");
   const eid=year+"_"+key;$("u_pub").disabled=true;
   try{
-    let b=writeBatch(db),n=0,total=0;const sx={};Object.values(stu).forEach(x=>sx[x.cls+"|"+x.roll]=x);
+    let b=writeBatch(db),n=0,total=0;
     for(const c of parsed)for(const s of c.st){
-      const k=await hk(c.cls,s.roll,s.name);if(!sx[c.cls+"|"+s.roll]){b.set(doc(collection(db,"students")),{name:s.name,father:"",cls:c.cls,roll:Number(s.roll),phone:"",active:true,source:"result",createdAt:serverTimestamp()});sx[c.cls+"|"+s.roll]=1;n++}
+      const k=await hk(c.cls,s.roll,s.name);
       b.set(doc(db,"publicResults",k),{name:s.name,cls:c.cls,roll:Number(s.roll),updatedAt:serverTimestamp(),exams:{[eid]:{published:true,examName:ENM[key],year,subjects:c.subs.map((x,j)=>({n:x.n,f:x.f,m:s.ms[j]})),total:s.total,fullTotal:c.subs.reduce((a,x)=>a+x.f,0),rank:s.rank,count:c.st.length}}},{merge:true});
       total++;if(++n>=400){await b.commit();b=writeBatch(db);n=0}
     }
     b.set(doc(db,"examRuns",eid),{name:ENM[key],year,key:Number(key),students:total,classes:parsed.map(c=>({cls:c.cls,count:c.st.length})),published:true,publishedAt:serverTimestamp()});
     await b.commit();
-    msg(`ফল ঘোষণা হয়েছে (${bd(total)} জন)।`,"okm");$("u_f").value="";$("u_pre").innerHTML="";$("u_btn").hidden=true;parsed=null;loadRuns();loadStudents();
+    msg(`ফল ঘোষণা হয়েছে (${bd(total)} জন)।`,"okm");$("u_f").value="";$("u_pre").innerHTML="";$("u_btn").hidden=true;parsed=null;loadRuns();
   }catch(e){msg("ঘোষণা করা যায়নি। আবার চেষ্টা করুন।")}
   $("u_pub").disabled=false;
 };
