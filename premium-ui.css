@@ -785,3 +785,57 @@ body {
 }
 .iu-cats::-webkit-scrollbar { display: none; }
 .iu-cat { flex: 0 0 auto; white-space: nowrap; }
+
+
+/* v33: Style শিক্ষক তালিকা link identically to carousel tabs without triggering slide switch */
+.iu-cat-link {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 10px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--mut);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+}
+.iu-cat-link svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+}
+.iu-cat-link:hover, .iu-cat-link:active {
+  color: var(--pri);
+}
+.iu-footer-admin-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,.18);
+  font-size: 13.5px;
+}
+.iu-footer-admin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.45);
+  background: rgba(255,255,255,.12);
+  color: #fff !important;
+  text-decoration: none !important;
+  font-weight: 600;
+  font-size: 13px;
+}
+.iu-footer-admin-btn:hover {
+  background: rgba(255,255,255,.22);
+}

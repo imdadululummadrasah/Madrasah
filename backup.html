@@ -41,7 +41,7 @@ input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--
 .top a,.top button{flex:0 0 auto;white-space:nowrap;text-decoration:none}
 #who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:38vw;font-size:12px;opacity:.88;flex:0 1 auto}
 </style>
-<link rel="stylesheet" href="premium-ui.css?v=30">
+<link rel="stylesheet" href="premium-ui.css?v=33">
 </head>
 <body>
 <div class="top"><div class="wrap bar"><a href="./">← মূল সাইট</a><a href="portal.html">পোর্টাল</a><a href="hisab.html">হিসাবের খাতা</a><a href="staff.html">শিক্ষক ও বেতন</a><span class="sp"></span><button id="login" class="ghost">Google দিয়ে লগইন</button><span id="who" hidden></span><button id="logout" class="ghost" hidden>লগআউট</button></div></div>
@@ -164,6 +164,6 @@ onAuthStateChanged(auth,u=>{const ok=!!u&&u.email===ADMIN;
   $("login").hidden=!!u;$("logout").hidden=!u;$("who").hidden=!u;$("who").textContent=u?u.email:"";
   $("guest").hidden=!!u;$("denied").hidden=!(u&&!ok);$("app").hidden=!ok;if(ok)last()});
 </script>
-<script src="premium-ui.js?v=30"></script>
+<script src="premium-ui.js?v=33"></script>
 </body>
 </html>

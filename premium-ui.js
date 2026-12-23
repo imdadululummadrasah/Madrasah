@@ -235,7 +235,7 @@
         <button class="iu-cat" data-slide="1"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M8.5 13.5L7 22l5-3 5 3-1.5-8.5"/></svg><span>ফলাফল</span></button>
         <button class="iu-cat" data-slide="2"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 16 12 10 15 10 9"/></svg><span>আর্কাইভ</span></button>
         <button class="iu-cat" data-slide="3"><svg viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span>বার্ষিক হিসাব</span></button>
-        <a class="iu-cat" href="#tsec" style="text-decoration:none;color:inherit"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>শিক্ষক তালিকা</span></a>
+        <a class="iu-cat-link" href="#tsec"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>শিক্ষক তালিকা</span></a>
       </div>
 
       <div class="iu-carousel-wrap">
@@ -317,6 +317,7 @@
     const catEls = Array.from(document.querySelectorAll('.iu-cat'));
 
     function setSlide(idx) {
+      if (isNaN(idx)) return;
       curSlide = (idx + slides.length) % slides.length;
       slideEls.forEach((el, i) => {
         el.classList.remove('active', 'next', 'prev');
