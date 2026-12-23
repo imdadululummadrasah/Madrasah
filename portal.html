@@ -326,7 +326,9 @@ $("a_list").onclick=async e=>{
 };
 
 // ---- ছাত্র তালিকা
-async function loadStudents(){const q=await getDocs(collection(db,"students"));stu={};q.docs.forEach(d=>stu[d.id]={id:d.id,...d.data()});renderStudents();syncStats()}
+function nextRoll(cls){return Object.values(stu).filter(x=>x.cls===cls).reduce((m,x)=>Math.max(m,Number(x.roll)||0),0)+1}
+function fillAutoRoll(){if($("s_r")&&$("s_c"))$("s_r").value=nextRoll($("s_c").value)}
+async function loadStudents(){const q=await getDocs(collection(db,"students"));stu={};q.docs.forEach(d=>stu[d.id]={id:d.id,...d.data()});renderStudents();fillAutoRoll();syncStats()}
 function renderStudents(){
   const f=$("s_q").value.trim(),sf=$("s_st").value,cf=$("s_cls")?$("s_cls").value:"all",all=Object.values(stu),A=all.filter(s=>s.active!==false),on=A.filter(s=>s.admissionId).length;
   $("s_sum").innerHTML=`<p><b style="font-size:28px">${bd(A.length)}</b> জন ছাত্র <span class="mut">(অনলাইন ভর্তি: ${bd(on)} · অফলাইন/তালিকা থেকে: ${bd(A.length-on)}${all.length>A.length?" · বন্ধ: "+bd(all.length-A.length):""})</span></p><div class="chips">${CLS.map(c=>`<span class="chip">${esc(c)}: <b>${bd(A.filter(s=>s.cls===c).length)}</b></span>`).join("")}</div>`;
@@ -388,8 +390,9 @@ $("b_go").onclick=async()=>{
   $("b_go").disabled=false;
 };
 
+$("s_c").onchange=fillAutoRoll;
 $("s_add").onclick=async()=>{
-  const n=$("s_n").value.trim(),r=parseInt($("s_r").value);if(!n||!(r>0))return msg("নাম ও রোল দিন।");if(Object.values(stu).some(x=>x.cls===$("s_c").value&&x.roll===r))return msg("এই শ্রেণিতে এই রোল আগে থেকেই আছে।");
+  const n=$("s_n").value.trim(),rawR=$("s_r").value.trim(),r=rawR?parseInt(toEn(rawR),10):nextRoll($("s_c").value);if(!n||!(r>0))return msg("নাম ও সঠিক রোল দিন।");if(Object.values(stu).some(x=>x.cls===$("s_c").value&&x.roll===r))return msg("এই শ্রেণিতে এই রোল আগে থেকেই আছে।");
   try{await addDoc(collection(db,"students"),{name:n,father:$("s_f").value.trim(),cls:$("s_c").value,roll:r,phone:$("s_p").value.trim(),address:$("s_ad").value.trim(),monthlyFee:Number($("s_mf").value)||0,active:true,source:"offline",createdAt:serverTimestamp()});["s_n","s_f","s_r","s_p","s_ad","s_mf"].forEach(i=>$(i).value="");msg("যোগ হয়েছে।","okm");loadStudents()}catch(e){msg("যোগ করা যায়নি।")}
 };
 $("s_list").onclick=async e=>{
