@@ -738,3 +738,50 @@ main, #iu-app-shell {
   transition: none !important;
   filter: brightness(1.2);
 }
+
+
+/* Definitive print hide for mobile bottom nav & floating buttons */
+@media print {
+  .iu-bottom-nav,
+  .iu-bottom-nav *,
+  .fab,
+  .noprint {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    height: 0 !important;
+    max-height: 0 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+  }
+  body {
+    padding-bottom: 0 !important;
+  }
+}
+
+
+/* v30: Remove duplicate floating bottom nav bar permanently & keep WhatsApp button clean */
+.iu-bottom-nav,
+.iu-bottom-nav *,
+#iu-admin-login-nav {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+body {
+  padding-bottom: env(safe-area-inset-bottom) !important;
+}
+.fab {
+  bottom: calc(18px + env(safe-area-inset-bottom)) !important;
+}
+.iu-cats {
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-wrap: nowrap !important;
+}
+.iu-cats::-webkit-scrollbar { display: none; }
+.iu-cat { flex: 0 0 auto; white-space: nowrap; }

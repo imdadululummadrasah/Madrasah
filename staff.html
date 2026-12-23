@@ -54,8 +54,13 @@ input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--
   .a4-tbl tr:nth-child(even) td{background:#f9fbf9}
   .a4-foot{margin-top:14px;font-size:11px;color:#555;text-align:right}
 }
+
+.top .bar{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:10px!important}
+.top .bar::-webkit-scrollbar{display:none}
+.top a,.top button{flex:0 0 auto;white-space:nowrap;text-decoration:none}
+#who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:38vw;font-size:12px;opacity:.88;flex:0 1 auto}
 </style>
-<link rel="stylesheet" href="premium-ui.css?v=18">
+<link rel="stylesheet" href="premium-ui.css?v=30">
 </head>
 <body>
 <div class="top"><div class="wrap bar"><a href="./">← মূল সাইট</a><a href="portal.html">পোর্টাল</a><a href="hisab.html">হিসাবের খাতা</a><span class="sp"></span><button id="login" class="ghost">Google দিয়ে লগইন</button><span id="who" hidden></span><button id="logout" class="ghost" hidden>লগআউট</button></div></div>
@@ -301,6 +306,6 @@ function exportStaffA4(isPdf){
 $("st_print").onclick=()=>exportStaffA4(false);
 $("st_pdf").onclick=()=>exportStaffA4(true);
 </script>
-<script src="premium-ui.js?v=18"></script>
+<script src="premium-ui.js?v=30"></script>
 </body>
 </html>

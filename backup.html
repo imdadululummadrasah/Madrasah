@@ -35,8 +35,13 @@ input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--
 #msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:92vw;padding:12px 20px;border-radius:10px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);z-index:50;display:none}#msg.show{display:block}#msg.bad{color:var(--bad)}#msg.okm{color:var(--ok)}
 .seg{display:flex;gap:10px}.seg label{flex:1;margin:0;border:1px solid var(--line);border-radius:8px;padding:9px;text-align:center;color:var(--ink);cursor:pointer}.seg input{position:absolute;opacity:0;width:0}.seg label:has(input:checked){background:var(--pri);color:var(--prifg)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.top .bar{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:10px!important}
+.top .bar::-webkit-scrollbar{display:none}
+.top a,.top button{flex:0 0 auto;white-space:nowrap;text-decoration:none}
+#who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:38vw;font-size:12px;opacity:.88;flex:0 1 auto}
 </style>
-<link rel="stylesheet" href="premium-ui.css?v=18">
+<link rel="stylesheet" href="premium-ui.css?v=30">
 </head>
 <body>
 <div class="top"><div class="wrap bar"><a href="./">← মূল সাইট</a><a href="portal.html">পোর্টাল</a><a href="hisab.html">হিসাবের খাতা</a><a href="staff.html">শিক্ষক ও বেতন</a><span class="sp"></span><button id="login" class="ghost">Google দিয়ে লগইন</button><span id="who" hidden></span><button id="logout" class="ghost" hidden>লগআউট</button></div></div>
@@ -92,12 +97,61 @@ function stamp(){localStorage.setItem("lastBackup",new Date().toISOString());las
 function last(){const t=localStorage.getItem("lastBackup");if(!t){$("last").innerHTML='<b class="out">এই ফোনে এখনো কোনো ব্যাকআপ নামানো হয়নি।</b>';return}
   const d=Math.floor((Date.now()-new Date(t))/864e5);$("last").innerHTML=`শেষ ব্যাকআপ: ${bd(d)} দিন আগে`+(d>35?' — <b class="out">অনেক দিন হয়ে গেছে, আজই নামান।</b>':"")}
 $("b_c").onclick=async()=>{const{out,err}=await grab();showCnt(out,err)};
+function autoCols(aoa){
+  const w=[];aoa.forEach(r=>r.forEach((v,i)=>{const l=String(v==null?"":v).length;w[i]=Math.min(48,Math.max(w[i]||10,l+3))}));
+  return w.map(c=>({wch:c}));
+}
+function addSheet(wb,aoa,name){
+  const ws=XLSX.utils.aoa_to_sheet(aoa);ws["!cols"]=autoCols(aoa);
+  XLSX.utils.book_append_sheet(wb,ws,name.slice(0,31));
+}
+function fmtDate(s){return s?String(s).slice(0,10):""}
 $("b_x").onclick=async()=>{
   const{out,err}=await grab();showCnt(out,err);const wb=XLSX.utils.book_new();
-  for(const[c,n]of[...COLS,["settings","সেটিং"]]){const rows=out[c]||[],keys=[...new Set(rows.flatMap(r=>Object.keys(r)))];
-    const aoa=[keys,...rows.map(r=>keys.map(k=>{const v=r[k];return v==null?"":typeof v==="object"?JSON.stringify(v):v}))];
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(aoa),n.slice(0,31))}
-  XLSX.writeFile(wb,"madrasa-full-backup-"+today()+".xlsx");stamp();msg(err.length?"নামানো হয়েছে, তবে কিছু অংশ পড়া যায়নি।":"Excel ব্যাকআপ নামানো হয়েছে।",err.length?"bad":"okm");
+  const sYr=s=>Number(s.year)||(s.createdAt?String(s.createdAt).slice(0,4):"");
+  // ছাত্র (সাজানো, বাংলা হেডার, অভিভাবকের মোবাইলসহ, আইডি ছাড়া)
+  const stuRows=(out.students||[]).slice().sort((a,b)=>String(a.cls||"").localeCompare(String(b.cls||""),"bn")||(Number(a.roll)||0)-(Number(b.roll)||0));
+  addSheet(wb,[["রোল","ছাত্রের নাম","শ্রেণি","পিতার নাম","অভিভাবকের মোবাইল","ঠিকানা","ধরন","সাল","মাসিক বেতন","অবস্থা","উৎস"],
+    ...stuRows.map(r=>[r.roll||"",r.name||"",r.cls||"",r.father||"",r.phone||"",r.address||"",r.studentType==="new"?"নতুন":"পুরাতন",sYr(r),r.monthlyFee||0,r.active===false?"বন্ধ":"চালু",r.admissionId?"অনলাইন":"অফলাইন"])],"ছাত্র তালিকা");
+  // ভর্তির আবেদন
+  const admRows=(out.admissions||[]).slice().sort((a,b)=>String(b.createdAt||"").localeCompare(String(a.createdAt||"")));
+  addSheet(wb,[["তারিখ","নাম","পিতার নাম","শ্রেণি","ধরন","মোবাইল","ঠিকানা","ভর্তি ফি","পেমেন্ট মাধ্যম","প্রেরক নম্বর","TrxID","অবস্থা"],
+    ...admRows.map(r=>[fmtDate(r.createdAt),r.name||"",r.father||"",r.cls||"",r.type==="old"?"পুরাতন":"নতুন",r.phone||"",r.address||"",r.admissionFee||"",r.payMethod==="nagad"?"নগদ":(r.payMethod==="bkash"?"বিকাশ":""),r.payNumber||"",r.trxId||"",r.status==="approved"?"অনুমোদিত":(r.status==="rejected"?"বাতিল":"অপেক্ষমাণ")])],"ভর্তির আবেদন");
+  // পরীক্ষার ফলাফল (হ্যাশ আইডি ও JSON ছাড়াই পরিষ্কার টেবিল)
+  const resFlat=[];
+  (out.publicResults||[]).forEach(d=>{
+    Object.values(d.exams||{}).forEach(ex=>{
+      if(!ex)return;
+      const subTxt=(ex.subjects||[]).map(s=>`${s.n}: ${s.m==null?"—":s.m}/${s.f}`).join(" | ");
+      resFlat.push({y:ex.year||"",en:ex.examName||"",cls:d.cls||"",roll:Number(d.roll)||0,name:d.name||"",tot:ex.total||0,ft:ex.fullTotal||0,rk:ex.rank||"",cnt:ex.count||"",pub:ex.published===false?"বন্ধ":"চালু",sub:subTxt});
+    });
+  });
+  resFlat.sort((a,b)=>String(b.y).localeCompare(String(a.y))||String(a.cls).localeCompare(String(b.cls),"bn")||a.roll-b.roll);
+  addSheet(wb,[["সাল","পরীক্ষা","শ্রেণি","রোল","ছাত্রের নাম","মোট","পূর্ণমান","মেধা স্থান","মোট ছাত্র","অবস্থা","বিষয়ভিত্তিক নম্বর"],
+    ...resFlat.map(r=>[r.y,r.en,r.cls,r.roll,r.name,r.tot,r.ft,r.rk,r.cnt,r.pub,r.sub])],"পরীক্ষার ফলাফল");
+  // ঘোষিত পরীক্ষা রান
+  addSheet(wb,[["সাল","পরীক্ষা","মোট ছাত্র","অবস্থা","শ্রেণিসমূহ"],
+    ...(out.examRuns||[]).map(r=>[r.year||"",r.name||"",r.students||0,r.published===false?"বন্ধ":"চালু",(r.classes||[]).map(c=>`${c.cls} (${c.count})`).join(", ")])],"ঘোষিত পরীক্ষা");
+  // হিসাবের খাতা
+  const ledRows=(out.ledger||[]).slice().sort((a,b)=>String(a.date||"").localeCompare(String(b.date||"")));
+  addSheet(wb,[["তারিখ","মাস","ভাউচার নং","বিবরণ","খাত","ফান্ড","ধরন","টাকা"],
+    ...ledRows.map(r=>[r.date||"",r.ym||"",r.voucher||"",r.desc||"",r.cat||"",r.fund||"",r.type==="in"?"জমা":"খরচ",r.amount||0])],"হিসাবের খাতা");
+  // শিক্ষক তালিকা (সাইটে)
+  addSheet(wb,[["নাম","পদবি","যোগ্যতা"],
+    ...(out.teachers||[]).map(r=>[r.name||"",r.designation||"",r.qual||""])],"শিক্ষক তালিকা");
+  // শিক্ষকের তথ্য ও বেতন
+  addSheet(wb,[["নাম","পিতার নাম","মোবাইল","ঠিকানা","যোগদান","বেতন","অবস্থা"],
+    ...(out.staff||[]).map(r=>[r.publicName||"",r.father||"",r.phone||"",r.address||"",r.joined||"",r.salary||0,r.active===false?"বিদায়ী":"চলমান"])],"শিক্ষকের তথ্য");
+  // বেতন পরিশোধ
+  addSheet(wb,[["তারিখ","মাস","শিক্ষকের নাম","টাকা","ফান্ড","পে-কোড","মন্তব্য"],
+    ...(out.salaryPayments||[]).map(r=>[r.paidDate||"",r.ym||"",r.name||"",r.amount||0,r.fund||"",r.payCode||"",r.note||""])],"বেতন পরিশোধ");
+  // বার্ষিক সারসংক্ষেপ
+  addSheet(wb,[["সাল","মোট আয়","মোট ব্যয়","নিট","মন্তব্য"],
+    ...(out.annual||[]).map(r=>[r.year||"",r.income||0,r.expense||0,(r.income||0)-(r.expense||0),r.note||""])],"বার্ষিক হিসাব");
+  // মাস লক
+  addSheet(wb,[["মাস","অবস্থা","আপডেটকারী"],
+    ...(out.ledgerMonths||[]).map(r=>[r.id||"",r.locked?"লক করা":"খোলা",r.by||""])],"মাস লক");
+  XLSX.writeFile(wb,"madrasa-clean-report-"+today()+".xlsx");stamp();msg(err.length?"নামানো হয়েছে, তবে কিছু অংশ পড়া যায়নি।":"ক্লিন Excel ব্যাকআপ নামানো হয়েছে।",err.length?"bad":"okm");
 };
 $("b_j").onclick=async()=>{
   const{out,err}=await grab();showCnt(out,err);
@@ -110,6 +164,6 @@ onAuthStateChanged(auth,u=>{const ok=!!u&&u.email===ADMIN;
   $("login").hidden=!!u;$("logout").hidden=!u;$("who").hidden=!u;$("who").textContent=u?u.email:"";
   $("guest").hidden=!!u;$("denied").hidden=!(u&&!ok);$("app").hidden=!ok;if(ok)last()});
 </script>
-<script src="premium-ui.js?v=18"></script>
+<script src="premium-ui.js?v=30"></script>
 </body>
 </html>

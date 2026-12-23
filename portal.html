@@ -58,19 +58,38 @@ ul.l{margin:6px 0;padding-left:20px}
 .iu-sub-row{display:grid;grid-template-columns:1fr 100px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 .iu-sub-row label{margin:0;color:var(--ink);font-size:15px}
 .iu-sub-row input{margin:0;text-align:center}
+
+.top .bar{flex-wrap:nowrap!important;gap:8px!important}
+#who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:44vw;font-size:12px;opacity:.88}
+.top a{white-space:nowrap;text-decoration:none;font-weight:600}
+.tabs.admin-nav{display:flex;flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:8px;margin:14px 0 6px;padding:4px 2px 8px;border-bottom:1px solid var(--line)}
+.tabs.admin-nav::-webkit-scrollbar{display:none}
+.tabs.admin-nav button,.tabs.admin-nav a{flex:0 0 auto;white-space:nowrap;font-size:14px;padding:8px 14px;border-radius:999px;line-height:1.2;text-decoration:none;display:inline-flex;align-items:center}
+.tabs.admin-nav a.alt{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
+.tabs.admin-nav button.on{background:var(--gold);color:#1c1608;border:1px solid var(--gold)}
 </style>
-<link rel="stylesheet" href="premium-ui.css?v=18">
+<link rel="stylesheet" href="premium-ui.css?v=30">
 </head>
 <body>
-<div class="top"><div class="wrap bar"><a href="./">← মূল সাইট</a><a href="hisab.html">হিসাবের খাতা</a><a href="staff.html">শিক্ষক ও বেতন</a><a href="backup.html">ব্যাকআপ</a><a href="archive.html">আর্কাইভ</a><span class="sp"></span>
-<button id="login" class="ghost">Google দিয়ে লগইন</button><span id="who" hidden></span><button id="logout" class="ghost" hidden>লগআউট</button></div></div>
+<div class="top"><div class="wrap bar"><a href="./">← মূল সাইট</a><span class="sp"></span>
+<button id="login" class="ghost">লগইন</button><span id="who" hidden></span><button id="logout" class="ghost" hidden>লগআউট</button></div></div>
 <main class="wrap">
 <h1 style="margin-top:20px">অ্যাডমিন পোর্টাল</h1>
 <div id="msg" role="status"></div>
 <section id="guest" class="card"><p>এই পাতা শুধু মাদ্রাসার অ্যাডমিনের জন্য। অভিভাবকরা ফল দেখবেন <a href="result.html"><b>ফলাফল পাতায়</b></a>।</p><button id="login2">অ্যাডমিন লগইন (Google)</button></section>
 
 <section id="admin" hidden>
-<div class="tabs"><button data-t="up" class="on">ফল আপলোড</button><button data-t="ad" class="alt">ভর্তির আবেদন</button><button data-t="st" class="alt">ছাত্র তালিকা</button><button data-t="fee" class="alt">বেতন ও WhatsApp নোটিশ</button><button data-t="lg" class="alt">লগইন ইতিহাস</button></div>
+<nav class="tabs admin-nav" aria-label="অ্যাডমিন নেভিগেশন">
+  <button data-t="up" class="on">ফল আপলোড</button>
+  <button data-t="ad" class="alt">ভর্তির আবেদন</button>
+  <button data-t="st" class="alt">ছাত্র তালিকা</button>
+  <button data-t="fee" class="alt">বেতন ও নোটিশ</button>
+  <a href="hisab.html" class="alt">হিসাবের খাতা</a>
+  <a href="staff.html" class="alt">শিক্ষক ও বেতন</a>
+  <a href="archive.html" class="alt">আর্কাইভ</a>
+  <a href="backup.html" class="alt">ব্যাকআপ</a>
+  <button data-t="lg" class="alt">লগইন ইতিহাস</button>
+</nav>
 
 <div id="t_up">
 <div class="card"><h3>পরীক্ষার ফল আপলোড (Excel)</h3>
@@ -94,9 +113,9 @@ ul.l{margin:6px 0;padding-left:20px}
 <label>আপনার ভরা Excel ফাইল (.xlsx)</label><input id="b_f" type="file" accept=".xlsx">
 <div id="b_pre"></div><div class="row" id="b_btn" hidden><button id="b_go">তালিকায় যোগ করুন</button></div></div>
 <div class="card"><h3>একজন ছাত্র যোগ করুন</h3>
-<div class="fg"><div><label>নাম</label><input id="s_n" maxlength="80"></div><div><label>পিতার নাম</label><input id="s_f" maxlength="80"></div><div><label>শ্রেণি</label><select id="s_c"></select></div><div><label>রোল</label><input id="s_r" type="number" min="1"></div><div><label>WhatsApp নম্বর</label><input id="s_p" type="tel" maxlength="20"></div><div><label>ঠিকানা</label><input id="s_ad" maxlength="160"></div><div><label>নির্ধারিত বেতন (টাকা)</label><input id="s_mf" type="number" min="0" placeholder="যেমন: 500"></div></div>
+<div class="fg"><div><label>নাম</label><input id="s_n" maxlength="80"></div><div><label>পিতার নাম</label><input id="s_f" maxlength="80"></div><div><label>শ্রেণি</label><select id="s_c"></select></div><div><label>রোল</label><input id="s_r" type="number" min="1"></div><div><label>WhatsApp নম্বর</label><input id="s_p" type="tel" maxlength="20"></div><div><label>ঠিকানা</label><input id="s_ad" maxlength="160"></div><div><label>নির্ধারিত বেতন (টাকা)</label><input id="s_mf" type="number" min="0" placeholder="যেমন: 500"></div><div><label>ছাত্রের ধরন</label><select id="s_type"><option value="new">নতুন</option><option value="old">পুরাতন</option></select></div><div><label>সাল / সেশন</label><input id="s_yr_add" type="number" min="2020" max="2040"></div></div>
 <div class="row"><button id="s_add">যোগ করুন</button></div></div>
-<div class="card"><div class="row" style="margin:0 0 10px"><h3 style="margin:0">শ্রেণিভিত্তিক ছাত্র তালিকা</h3><span class="sp"></span><button type="button" class="alt sm" id="s_print">🖨️ প্রিন্ট (A4)</button><button type="button" class="sm" id="s_pdf">📄 PDF ডাউনলোড (A4)</button></div><select id="s_cls" style="margin-bottom:8px"></select><select id="s_st" style="margin-bottom:8px"><option value="on">চালু ছাত্র</option><option value="off">বন্ধ ছাত্র (এখান থেকে আবার চালু করা যাবে)</option><option value="all">সব ছাত্র</option></select><input id="s_q" placeholder="নাম দিয়ে খুঁজুন"><div id="s_list"></div></div>
+<div class="card"><div class="row" style="margin:0 0 10px"><h3 style="margin:0">শ্রেণিভিত্তিক ছাত্র তালিকা</h3><span class="sp"></span><button type="button" class="alt sm" id="s_print">🖨️ প্রিন্ট (A4)</button><button type="button" class="sm" id="s_pdf">📄 PDF ডাউনলোড (A4)</button></div><select id="s_cls" style="margin-bottom:8px"></select><select id="s_yr" style="margin-bottom:8px"><option value="all">সব সাল</option></select><select id="s_tf" style="margin-bottom:8px"><option value="all">সব ধরন (নতুন + পুরাতন)</option><option value="new">নতুন ছাত্র</option><option value="old">পুরাতন ছাত্র</option></select><select id="s_st" style="margin-bottom:8px"><option value="on">চালু ছাত্র</option><option value="off">বন্ধ ছাত্র (এখান থেকে আবার চালু করা যাবে)</option><option value="all">সব ছাত্র</option></select><input id="s_q" placeholder="নাম দিয়ে খুঁজুন"><div id="s_list"></div></div>
 </div>
 
 <div id="t_fee" hidden>
@@ -143,6 +162,8 @@ ul.l{margin:6px 0;padding-left:20px}
       <div><label>মোবাইল / WhatsApp নম্বর</label><input id="es_p" type="text"></div>
       <div><label>ঠিকানা</label><input id="es_ad" type="text"></div>
       <div><label>নির্ধারিত মাসিক বেতন (৳)</label><input id="es_mf" type="number" min="0"></div>
+      <div><label>ছাত্রের ধরন</label><select id="es_type"><option value="new">নতুন</option><option value="old">পুরাতন</option></select></div>
+      <div><label>সাল / সেশন</label><input id="es_yr" type="number" min="2020" max="2040"></div>
     </div>
     <div class="iu-modal-foot">
       <button type="button" class="alt" id="es_cancel">বাতিল</button>
@@ -197,7 +218,7 @@ async function hk(cls,roll,name){const t=["imdadul",cls,String(parseInt(toEn(rol
 let isAdmin=false,mt,stu={},adm={},parsed=null;
 function msg(t,k){const m=$("msg");m.textContent=t;m.className="show "+(k||"bad");clearTimeout(mt);mt=setTimeout(()=>m.className="",7000)}
 $("s_c").innerHTML=CLS.map(c=>`<option>${esc(c)}</option>`).join("");
-if($("s_cls"))$("s_cls").innerHTML='<option value="all">সব শ্রেণি</option>'+CLS.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");$("u_y").value=new Date().getFullYear();
+if($("s_cls"))$("s_cls").innerHTML='<option value="all">সব শ্রেণি</option>'+CLS.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");$("u_y").value=new Date().getFullYear();if($("s_yr_add"))$("s_yr_add").value=new Date().getFullYear();
 const ci=c=>{const i=CLS.indexOf(c);return i<0?99:i};
 
 // ---- ফল আপলোড
@@ -330,15 +351,18 @@ function nextRoll(cls){return Object.values(stu).filter(x=>x.cls===cls).reduce((
 function fillAutoRoll(){if($("s_r")&&$("s_c"))$("s_r").value=nextRoll($("s_c").value)}
 async function loadStudents(){const q=await getDocs(collection(db,"students"));stu={};q.docs.forEach(d=>stu[d.id]={id:d.id,...d.data()});renderStudents();fillAutoRoll();syncStats()}
 function renderStudents(){
-  const f=$("s_q").value.trim(),sf=$("s_st").value,cf=$("s_cls")?$("s_cls").value:"all",all=Object.values(stu),A=all.filter(s=>s.active!==false),on=A.filter(s=>s.admissionId).length;
-  $("s_sum").innerHTML=`<p><b style="font-size:28px">${bd(A.length)}</b> জন ছাত্র <span class="mut">(অনলাইন ভর্তি: ${bd(on)} · অফলাইন/তালিকা থেকে: ${bd(A.length-on)}${all.length>A.length?" · বন্ধ: "+bd(all.length-A.length):""})</span></p><div class="chips">${CLS.map(c=>`<span class="chip">${esc(c)}: <b>${bd(A.filter(s=>s.cls===c).length)}</b></span>`).join("")}</div>`;
+  const sType=s=>s.studentType==="new"?"new":"old";
+  const sYr=s=>Number(s.year)||(s.createdAt&&s.createdAt.toDate?s.createdAt.toDate().getFullYear():new Date().getFullYear());
+  if($("s_yr")){const curY=$("s_yr").value||"all",base=[new Date().getFullYear()-1,new Date().getFullYear(),new Date().getFullYear()+1,new Date().getFullYear()+2],ys=[...new Set(base.concat(Object.values(stu).map(sYr)))].sort((a,b)=>b-a);$("s_yr").innerHTML='<option value="all">সব সাল</option>'+ys.map(y=>`<option value="${y}"${String(y)===String(curY)?" selected":""}>${bd(y)} সাল</option>`).join("")}
+  const f=$("s_q").value.trim(),sf=$("s_st").value,cf=$("s_cls")?$("s_cls").value:"all",tf=$("s_tf")?$("s_tf").value:"all",yf=$("s_yr")?$("s_yr").value:"all",all=Object.values(stu),A=all.filter(s=>s.active!==false),on=A.filter(s=>s.admissionId).length,nwCnt=A.filter(s=>sType(s)==="new").length,olCnt=A.length-nwCnt;
+  $("s_sum").innerHTML=`<p><b style="font-size:28px">${bd(A.length)}</b> জন ছাত্র <span class="mut">(নতুন: <b>${bd(nwCnt)}</b> · পুরাতন: <b>${bd(olCnt)}</b> · অনলাইন: ${bd(on)}${all.length>A.length?" · বন্ধ: "+bd(all.length-A.length):""})</span></p><div class="chips">${CLS.map(c=>`<span class="chip">${esc(c)}: <b>${bd(A.filter(s=>s.cls===c).length)}</b></span>`).join("")}</div>`;
   const allCs=CLS.concat([...new Set(all.map(s=>s.cls))].filter(c=>!CLS.includes(c)));const cs=cf==="all"?allCs:allCs.filter(c=>c===cf);
   $("s_list").innerHTML=cs.map(c=>{
-    const L=all.filter(s=>s.cls===c&&(sf==="all"||(sf==="off")===(s.active===false))&&(!f||String(s.name).includes(f))).sort((a,b)=>(a.roll||0)-(b.roll||0));
-    if(!L.length&&(f||sf==="off"))return"";
-    return `<details${f||sf==="off"?" open":""}><summary><b>${esc(c)}</b> — ${bd(all.filter(s=>s.cls===c&&s.active!==false).length)} জন${all.some(s=>s.cls===c&&s.active===false)?" (বন্ধ: "+bd(all.filter(s=>s.cls===c&&s.active===false).length)+")":""}</summary>${L.length?L.map(s=>`<div class="item"><b>${esc(s.name)}</b> <span class="tag">${s.admissionId?"অনলাইন":"অফলাইন"}</span>${s.active===false?' <span class="tag">বন্ধ</span>':""}<br><span class="mut">রোল ${bd(s.roll||"")} · পিতা: ${esc(s.father||"—")} · ${esc(s.phone||"")}${s.address?" · ঠিকানা: "+esc(s.address):""}${s.monthlyFee?" · বেতন: "+bd(s.monthlyFee)+" ৳":""}</span><div class="row" style="margin-top:6px;gap:6px"><button class="alt sm" data-ed="${esc(s.id)}">এডিট</button><button class="sm${s.active!==false?"":" alt"}" data-on="${esc(s.id)}"${s.active!==false?" disabled":""}>${s.active!==false?"অন ✓":"অন করুন"}</button><button class="sm${s.active===false?"":" alt"}" data-off="${esc(s.id)}"${s.active===false?" disabled":""}>${s.active===false?"অফ ✓":"অফ করুন"}</button><button class="bad sm" data-del="${esc(s.id)}">ডিলিট</button></div></div>`).join(""):'<p class="mut">কোনো ছাত্র নেই।</p>'}</details>`}).join("");
+    const L=all.filter(s=>s.cls===c&&(yf==="all"||String(sYr(s))===String(yf))&&(tf==="all"||sType(s)===tf)&&(sf==="all"||(sf==="off")===(s.active===false))&&(!f||String(s.name).includes(f))).sort((a,b)=>(a.roll||0)-(b.roll||0));
+    if(!L.length&&(f||sf==="off"||tf!=="all"||yf!=="all"))return"";
+    return `<details${f||sf==="off"?" open":""}><summary><b>${esc(c)}</b> — ${bd(all.filter(s=>s.cls===c&&s.active!==false).length)} জন${all.some(s=>s.cls===c&&s.active===false)?" (বন্ধ: "+bd(all.filter(s=>s.cls===c&&s.active===false).length)+")":""}</summary>${L.length?L.map(s=>`<div class="item"><b>${esc(s.name)}</b> <span class="tag" style="${sType(s)==="new"?"border-color:var(--gold);color:var(--ink);font-weight:700":""}">${sType(s)==="new"?"নতুন":"পুরাতন"}</span> <span class="tag">${s.admissionId?"অনলাইন":"অফলাইন"}</span>${s.active===false?' <span class="tag">বন্ধ</span>':""}<br><span class="mut">রোল ${bd(s.roll||"")} · সাল: ${bd(sYr(s))} · পিতা: ${esc(s.father||"—")} · ${esc(s.phone||"")}${s.address?" · ঠিকানা: "+esc(s.address):""}${s.monthlyFee?" · বেতন: "+bd(s.monthlyFee)+" ৳":""}</span><div class="row" style="margin-top:6px;gap:6px"><button class="alt sm" data-ed="${esc(s.id)}">এডিট</button><button class="sm${s.active!==false?"":" alt"}" data-on="${esc(s.id)}"${s.active!==false?" disabled":""}>${s.active!==false?"অন ✓":"অন করুন"}</button><button class="sm${s.active===false?"":" alt"}" data-off="${esc(s.id)}"${s.active===false?" disabled":""}>${s.active===false?"অফ ✓":"অফ করুন"}</button><button class="bad sm" data-del="${esc(s.id)}">ডিলিট</button></div></div>`).join(""):'<p class="mut">কোনো ছাত্র নেই।</p>'}</details>`}).join("");
 }
-$("s_q").oninput=renderStudents;$("s_st").onchange=renderStudents;if($("s_cls"))$("s_cls").onchange=renderStudents;
+$("s_q").oninput=renderStudents;$("s_st").onchange=renderStudents;if($("s_cls"))$("s_cls").onchange=renderStudents;if($("s_tf"))$("s_tf").onchange=renderStudents;if($("s_yr"))$("s_yr").onchange=renderStudents;
 let lastStat="";
 async function syncStats(){
   const A=Object.values(stu).filter(s=>s.active!==false),by={};A.forEach(s=>by[s.cls]=(by[s.cls]||0)+1);
@@ -393,7 +417,7 @@ $("b_go").onclick=async()=>{
 $("s_c").onchange=fillAutoRoll;
 $("s_add").onclick=async()=>{
   const n=$("s_n").value.trim(),rawR=$("s_r").value.trim(),r=rawR?parseInt(toEn(rawR),10):nextRoll($("s_c").value);if(!n||!(r>0))return msg("নাম ও সঠিক রোল দিন।");if(Object.values(stu).some(x=>x.cls===$("s_c").value&&x.roll===r))return msg("এই শ্রেণিতে এই রোল আগে থেকেই আছে।");
-  try{await addDoc(collection(db,"students"),{name:n,father:$("s_f").value.trim(),cls:$("s_c").value,roll:r,phone:$("s_p").value.trim(),address:$("s_ad").value.trim(),monthlyFee:Number($("s_mf").value)||0,active:true,source:"offline",createdAt:serverTimestamp()});["s_n","s_f","s_r","s_p","s_ad","s_mf"].forEach(i=>$(i).value="");msg("যোগ হয়েছে।","okm");loadStudents()}catch(e){msg("যোগ করা যায়নি।")}
+  try{await addDoc(collection(db,"students"),{name:n,father:$("s_f").value.trim(),cls:$("s_c").value,roll:r,phone:$("s_p").value.trim(),address:$("s_ad").value.trim(),monthlyFee:Number($("s_mf").value)||0,studentType:$("s_type")?$("s_type").value:"new",year:parseInt($("s_yr_add")&&$("s_yr_add").value,10)||new Date().getFullYear(),active:true,source:"offline",createdAt:serverTimestamp()});["s_n","s_f","s_r","s_p","s_ad","s_mf"].forEach(i=>$(i).value="");msg("যোগ হয়েছে।","okm");loadStudents()}catch(e){msg("যোগ করা যায়নি।")}
 };
 $("s_list").onclick=async e=>{
   const edB=e.target.closest("button[data-ed]"),onB=e.target.closest("button[data-on]"),offB=e.target.closest("button[data-off]"),delB=e.target.closest("button[data-del]");
@@ -406,7 +430,7 @@ $("s_list").onclick=async e=>{
   }
 };
 
-function tab(t){["up","ad","st","fee","lg"].forEach(k=>{$("t_"+k).hidden=k!==t});document.querySelectorAll(".tabs button").forEach(b=>b.className=b.dataset.t===t?"on":"alt");if(t==="fee")renderFees();if(t==="lg")loadLoginLogs();}
+function tab(t){["up","ad","st","fee","lg"].forEach(k=>{$("t_"+k).hidden=k!==t});document.querySelectorAll(".tabs button[data-t]").forEach(b=>b.className=b.dataset.t===t?"on":"alt");if(t==="fee")renderFees();if(t==="lg")loadLoginLogs();}
 document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("button[data-t]");if(b)tab(b.dataset.t)};
 const li=()=>(()=>{const g=new GoogleAuthProvider();g.setCustomParameters({prompt:"select_account"});return signInWithPopup(auth,g)})().catch(e=>msg("লগইন করা যায়নি ("+e.code+")"));
 $("login").onclick=li;$("login2").onclick=li;$("logout").onclick=()=>signOut(auth);
@@ -417,7 +441,7 @@ onAuthStateChanged(auth,async u=>{
   $("login").hidden=!!u;$("logout").hidden=!u;$("who").hidden=!u;$("who").textContent=u?u.email:"";
   $("guest").hidden=isAdmin;$("admin").hidden=!isAdmin;
   if(u&&!isAdmin)msg("আপনি "+u.email+" দিয়ে লগইন আছেন। লগআউট করে "+ADMIN+" বেছে নিন।");
-  if(isAdmin){await loadStudents();loadAdm();loadRuns()}
+  if(isAdmin){await loadStudents();loadAdm();loadRuns();const ht=location.hash.replace("#","");if(["up","ad","st","fee","lg"].includes(ht))tab(ht)}
 });
 
 // ---- মাসিক বেতন ও বকেয়া WhatsApp নোটিশ
@@ -478,19 +502,21 @@ function printA4(title,metaHtml,bodyHtml,isPdf){
   setTimeout(()=>window.print(),150);
 }
 function exportStudentA4(isPdf){
-  const f=$("s_q").value.trim(),sf=$("s_st").value,cf=$("s_cls")?$("s_cls").value:"all",all=Object.values(stu);
+  const sType=s=>s.studentType==="new"?"new":"old";
+  const sYr=s=>Number(s.year)||(s.createdAt&&s.createdAt.toDate?s.createdAt.toDate().getFullYear():new Date().getFullYear());
+  const f=$("s_q").value.trim(),sf=$("s_st").value,cf=$("s_cls")?$("s_cls").value:"all",tf=$("s_tf")?$("s_tf").value:"all",yf=$("s_yr")?$("s_yr").value:"all",all=Object.values(stu);
   const allCs=CLS.concat([...new Set(all.map(s=>s.cls))].filter(c=>!CLS.includes(c)));
   const cs=cf==="all"?allCs:allCs.filter(c=>c===cf);
   let total=0,html="";
   cs.forEach(c=>{
-    const L=all.filter(s=>s.cls===c&&(sf==="all"||(sf==="off")===(s.active===false))&&(!f||String(s.name).includes(f))).sort((a,b)=>(a.roll||0)-(b.roll||0));
+    const L=all.filter(s=>s.cls===c&&(yf==="all"||String(sYr(s))===String(yf))&&(tf==="all"||sType(s)===tf)&&(sf==="all"||(sf==="off")===(s.active===false))&&(!f||String(s.name).includes(f))).sort((a,b)=>(a.roll||0)-(b.roll||0));
     if(!L.length)return;
     total+=L.length;
-    html+=`<div class="a4-cls">${esc(c)} (${bd(L.length)} জন)</div><table class="a4-tbl"><thead><tr><th>ক্রমিক</th><th>রোল</th><th>ছাত্রের নাম</th><th>পিতার নাম</th><th>মোবাইল/WhatsApp</th><th>ঠিকানা</th><th>বেতন</th></tr></thead><tbody>${L.map((s,idx)=>`<tr><td>${bd(idx+1)}</td><td>${bd(s.roll||"—")}</td><td><b>${esc(s.name)}</b></td><td>${esc(s.father||"—")}</td><td>${esc(s.phone||"—")}</td><td>${esc(s.address||"—")}</td><td>${s.monthlyFee?bd(s.monthlyFee)+" ৳":"—"}</td></tr>`).join("")}</tbody></table>`;
+    html+=`<div class="a4-cls">${esc(c)} (${bd(L.length)} জন)</div><table class="a4-tbl"><thead><tr><th>ক্রমিক</th><th>রোল</th><th>ছাত্রের নাম</th><th>পিতার নাম</th><th>মোবাইল/WhatsApp</th><th>ঠিকানা</th><th>ধরন</th><th>বেতন</th></tr></thead><tbody>${L.map((s,idx)=>`<tr><td>${bd(idx+1)}</td><td>${bd(s.roll||"—")}</td><td><b>${esc(s.name)}</b></td><td>${esc(s.father||"—")}</td><td>${esc(s.phone||"—")}</td><td>${esc(s.address||"—")}</td><td>${sType(s)==="new"?"নতুন":"পুরাতন"}</td><td>${s.monthlyFee?bd(s.monthlyFee)+" ৳":"—"}</td></tr>`).join("")}</tbody></table>`;
   });
   if(!html)return msg("প্রিন্ট করার মতো কোনো ছাত্র পাওয়া যায়নি।");
-  const clsLabel=cf==="all"?"সকল শ্রেণি":cf;
-  printA4(cf==="all"?"শ্রেণিভিত্তিক ছাত্র তালিকা":`${cf} — ছাত্র তালিকা`,`<span><b>শ্রেণি:</b> ${esc(clsLabel)}</span><span><b>মোট ছাত্র:</b> ${bd(total)} জন</span>`,html,isPdf);
+  const clsLabel=cf==="all"?"সকল শ্রেণি":cf,tfLabel=tf==="new"?"নতুন ছাত্র":(tf==="old"?"পুরাতন ছাত্র":"নতুন ও পুরাতন");
+  printA4(cf==="all"?`শ্রেণিভিত্তিক ছাত্র তালিকা (${tfLabel})`:`${cf} — ${tfLabel}`,`<span><b>শ্রেণি:</b> ${esc(clsLabel)}</span><span><b>সাল:</b> ${yf==="all"?"সকল সাল":bd(yf)}</span><span><b>ধরন:</b> ${esc(tfLabel)}</span><span><b>মোট ছাত্র:</b> ${bd(total)} জন</span>`,html,isPdf);
 }
 function exportFeeA4(isPdf){
   const m=$("fee_m").value||new Date().toISOString().slice(0,7),cf=$("fee_c").value;
@@ -519,6 +545,8 @@ function openStuEdit(id){
   $("es_p").value=s.phone||"";
   $("es_ad").value=s.address||"";
   $("es_mf").value=s.monthlyFee||"";
+  if($("es_type"))$("es_type").value=s.studentType==="new"?"new":"old";
+  if($("es_yr"))$("es_yr").value=Number(s.year)||(s.createdAt&&s.createdAt.toDate?s.createdAt.toDate().getFullYear():new Date().getFullYear());
   $("ed_stu_modal").hidden=false;
   $("es_n").focus();
 }
@@ -530,12 +558,12 @@ $("es_save").onclick=async()=>{
   const name=$("es_n").value.trim(),father=$("es_f").value.trim(),cls=$("es_c").value;
   const roll=parseInt(toEn($("es_r").value),10);
   const phone=$("es_p").value.trim(),address=$("es_ad").value.trim();
-  const monthlyFee=Number(toEn($("es_mf").value))||0;
+  const monthlyFee=Number(toEn($("es_mf").value))||0,studentType=$("es_type")?$("es_type").value:"old",year=parseInt(toEn($("es_yr")?$("es_yr").value:""),10)||new Date().getFullYear();
   if(!name||!(roll>0))return msg("সঠিক নাম ও রোল দিন।");
   if(Object.values(stu).some(x=>x.id!==editingStuId&&x.cls===cls&&Number(x.roll)===roll))return msg("এই শ্রেণিতে এই রোল আগে থেকেই আছে।");
   $("es_save").disabled=true;$("es_save").textContent="সংরক্ষণ হচ্ছে...";
   try{
-    await updateDoc(doc(db,"students",editingStuId),{name,father,cls,roll,phone,address,monthlyFee});
+    await updateDoc(doc(db,"students",editingStuId),{name,father,cls,roll,phone,address,monthlyFee,studentType,year});
     msg("ছাত্রের তথ্য আপডেট হয়েছে।","okm");
     closeStuEdit();
     await loadStudents();
@@ -647,13 +675,7 @@ document.addEventListener("keydown",e=>{
 });
 
 </script>
-<div class="iu-bottom-nav" role="navigation" aria-label="মোবাইল নেভিগেশন">
-  <a href="index.html"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>হোম</span></a>
-  <a href="index.html#apply"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/></svg><span>ভর্তি</span></a>
-  <a href="result.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M8.5 13.5L7 22l5-3 5 3-1.5-8.5"/></svg><span>ফলাফল</span></a>
-  <a href="archive.html"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 16 12 10 15 10 9"/></svg><span>আর্কাইভ</span></a>
-  <a href="portal.html"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>পোর্টাল</span></a>
-</div>
-<script src="premium-ui.js?v=18"></script>
+
+<script src="premium-ui.js?v=30"></script>
 </body>
 </html>
