@@ -838,3 +838,301 @@ body {
 .iu-footer-admin-btn:hover {
   background: rgba(255,255,255,.22);
 }
+
+
+/* =====================================================================
+   IDEAKids-Inspired Madrasah Design System (Emerald & Gold, v35)
+   Rounded cards, numbered stepper sections, sticky live fee summary,
+   dignified Bengali typography with clean native bold weight.
+   ===================================================================== */
+:root {
+  --ik-green: #0f3d2a;
+  --ik-green-mid: #16593e;
+  --ik-green-soft: #eef6f1;
+  --ik-gold: #d4a017;
+  --ik-gold-soft: #fdf6e3;
+  --ik-bg: #f6f9f7;
+  --ik-card: #ffffff;
+  --ik-line: #dbe6df;
+  --ik-text: #16241d;
+  --ik-muted: #52645a;
+  --ik-radius: 16px;
+  --ik-shadow: 0 10px 28px rgba(15, 61, 42, 0.06);
+  --ik-shadow-hover: 0 16px 36px rgba(15, 61, 42, 0.11);
+}
+
+body {
+  background: var(--ik-bg);
+  color: var(--ik-text);
+  line-height: 1.65;
+}
+
+/* Crisp Rounded Cards & Tiles */
+.card, .tile, .st {
+  border-radius: var(--ik-radius) !important;
+  border: 1px solid var(--ik-line) !important;
+  box-shadow: var(--ik-shadow) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.tile:hover, .ik-prog-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ik-shadow-hover) !important;
+}
+
+/* Cleaner Bengali Headings */
+h1, h2.sh, h3 {
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+}
+.eb {
+  display: inline-block;
+  background: var(--ik-gold-soft);
+  color: #8a6400 !important;
+  border: 1px solid rgba(212, 160, 23, 0.35);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  margin-bottom: 10px !important;
+}
+
+/* Modern Inputs & Selects */
+input:not([type="radio"]):not([type="checkbox"]),
+select,
+textarea {
+  border-radius: 12px !important;
+  border: 1.5px solid var(--ik-line) !important;
+  background: #fbfdfb !important;
+  padding: 11px 14px !important;
+  font-size: 15.5px !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+input:not([type="radio"]):not([type="checkbox"]):focus,
+select:focus,
+textarea:focus {
+  outline: none !important;
+  border-color: var(--ik-green-mid) !important;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 4px rgba(22, 89, 62, 0.12) !important;
+}
+
+/* Pill-Style Radio Segments (like IDEAKids selection chips) */
+.seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+.seg label {
+  flex: 1 1 140px;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px !important;
+  border-radius: 12px !important;
+  border: 1.5px solid var(--ik-line) !important;
+  background: #ffffff !important;
+  cursor: pointer;
+  font-weight: 600 !important;
+  transition: all 0.18s ease;
+}
+.seg label:has(input:checked) {
+  border-color: var(--ik-green) !important;
+  background: var(--ik-green-soft) !important;
+  color: var(--ik-green) !important;
+  box-shadow: 0 4px 12px rgba(15, 61, 42, 0.08);
+}
+
+/* Rounded Pill Buttons */
+button, .btn {
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  transition: transform 0.15s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+.btn.gold, button[type="submit"] {
+  box-shadow: 0 8px 20px rgba(15, 61, 42, 0.14);
+}
+.btn:hover, button[type="submit"]:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+
+/* Department / Program Cards (IDEAKids "Packages" adapted) */
+.ik-prog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.ik-prog-card {
+  background: var(--ik-card);
+  border: 1px solid var(--ik-line);
+  border-top: 4px solid var(--ik-green);
+  border-radius: var(--ik-radius);
+  padding: 20px;
+  box-shadow: var(--ik-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.ik-prog-card.gold-top {
+  border-top-color: var(--ik-gold);
+}
+.ik-prog-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--ik-green-soft);
+  color: var(--ik-green);
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.ik-prog-card.gold-top .ik-prog-badge {
+  background: var(--ik-gold-soft);
+  color: #8a6400;
+}
+.ik-prog-card h3 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  color: var(--ik-green);
+}
+.ik-prog-card p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ik-muted);
+  line-height: 1.55;
+}
+
+/* Two-Column Admission Form + Sticky Live Fee Summary */
+.ik-apply-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.85fr);
+  gap: 22px;
+  align-items: start;
+}
+@media (max-width: 880px) {
+  .ik-apply-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.ik-step-box {
+  background: #ffffff;
+  border: 1px solid var(--ik-line);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+.ik-step-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ik-line);
+}
+.ik-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--ik-gold);
+  color: #16241d;
+  font-weight: 700;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.ik-step-head h3 {
+  margin: 0;
+  font-size: 17px;
+  color: var(--ik-green);
+}
+
+/* Sticky Summary Card (IDEAKids Checkout Summary Style) */
+.ik-summary-card {
+  position: sticky;
+  top: 86px;
+  background: var(--ik-green);
+  color: #ffffff;
+  border-radius: var(--ik-radius);
+  padding: 22px;
+  box-shadow: 0 16px 34px rgba(15, 61, 42, 0.22);
+}
+.ik-summary-card h3 {
+  margin: 0 0 14px;
+  font-size: 18px;
+  color: #f9d976;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  padding-bottom: 10px;
+}
+.ik-sum-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  font-size: 14.5px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.14);
+}
+.ik-sum-row span {
+  opacity: 0.82;
+}
+.ik-sum-row b {
+  text-align: right;
+  color: #ffffff;
+}
+.ik-sum-total {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.11);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+}
+.ik-sum-total b {
+  color: #f9d976;
+  font-size: 19px;
+}
+.ik-sum-note {
+  margin: 14px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.84;
+}
+
+/* Quick Stepper Progress Pills */
+.ik-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.ik-stepper span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid var(--ik-line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ik-green);
+}
+.ik-stepper span b {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--ik-green);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}

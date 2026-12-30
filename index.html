@@ -115,7 +115,7 @@ footer h3{font-size:17px;color:var(--gold);margin-bottom:8px}footer p{margin:3px
 .pay-badge-bk{color:#d12053;font-weight:700}
 .pay-badge-ng{color:#e66b00;font-weight:700}
 </style>
-<link rel="stylesheet" href="premium-ui.css?v=34">
+<link rel="stylesheet" href="premium-ui.css?v=35">
 </head>
 <body>
 <div id="iu-splash" aria-hidden="true">
@@ -153,6 +153,14 @@ footer h3{font-size:17px;color:var(--gold);margin-bottom:8px}footer p{margin:3px
 
 <section id="aboutsec" class="sec alt" hidden><div class="wrap rv"><p class="eb">আমাদের সম্পর্কে</p><h2 class="sh">মাদ্রাসার পরিচিতি</h2><p id="about" class="pre" style="font-size:18px;max-width:780px"></p></div></section>
 
+<section id="programs" class="sec"><div class="wrap"><p class="eb rv">শিক্ষা কার্যক্রম</p><h2 class="sh rv">আমাদের বিভাগসমূহ</h2>
+<div class="ik-prog-grid">
+  <article class="ik-prog-card rv"><div class="ik-prog-badge">১</div><h3>নূরানী বিভাগ</h3><p>শুদ্ধ কুরআন তেলাওয়াত, তাজবিদ, জরুরি দোয়া ও প্রাথমিক বাংলা-গণিতের সুদৃঢ় ভিত্তি।</p></article>
+  <article class="ik-prog-card gold-top rv"><div class="ik-prog-badge">২</div><h3>নাজেরা বিভাগ</h3><p>অভিজ্ঞ ওস্তাদদের সরাসরি তত্ত্বাবধানে সহিহ-শুদ্ধভাবে পূর্ণ কুরআনুল কারিম তেলাওয়াত।</p></article>
+  <article class="ik-prog-card rv"><div class="ik-prog-badge">৩</div><h3>হিফজুল কুরআন</h3><p>নিয়মিত সবক, সবকি ও আমুখতার মাধ্যমে মনোযোগী ও মজবুত হাফেজ গড়ার পাঠ্যক্রম।</p></article>
+  <article class="ik-prog-card gold-top rv"><div class="ik-prog-badge">৪</div><h3>কিতাব বিভাগ</h3><p>ধাপে ধাপে আরবি ব্যাকরণ, ফিকহ, হাদিস ও দ্বীনি শিক্ষার সুবিন্যস্ত সিলেবাস।</p></article>
+</div></div></section>
+
 <section id="admission" class="sec"><div class="wrap"><p class="eb rv">ভর্তি</p><h2 class="sh rv">ভর্তি তথ্য</h2>
 <div class="grid">
 <article class="tile rv"><div class="art"></div><div class="tb"><h3>ভর্তির তারিখ</h3><p id="date">শীঘ্রই জানানো হবে</p></div></article>
@@ -162,35 +170,62 @@ footer h3{font-size:17px;color:var(--gold);margin-bottom:8px}footer p{margin:3px
 
 <section id="csec" class="sec" hidden><div class="wrap"><p class="eb rv">শ্রেণিভিত্তিক</p><h2 class="sh rv">শ্রেণি অনুযায়ী ছাত্রসংখ্যা</h2><div class="grid" id="cg"></div></div></section>
 
-<section id="apply" class="sec alt"><div class="wrap"><p class="eb rv">অনলাইন আবেদন</p><h2 class="sh rv">ভর্তির আবেদন ফরম</h2>
-<form id="f" class="card rv">
-<label>ছাত্রের ধরন</label>
-<div class="seg"><label><input type="radio" name="t" value="new" checked>নতুন ছাত্র</label><label><input type="radio" name="t" value="old">পুরাতন ছাত্র</label></div>
-<div class="fg">
-<div><label>ছাত্রের নাম</label><input id="n" required maxlength="80"></div>
-<div><label>পিতার নাম</label><input id="fa" required maxlength="80"></div>
-<div><label>যে শ্রেণি/জামাতে ভর্তি হতে চান</label><input id="c" required maxlength="40" list="cl"><datalist id="cl"></datalist></div>
-<div><label>পূর্বে কোন শ্রেণি/জামাতে ছিল (না থাকলে "নেই" লিখুন)</label><input id="pc" required maxlength="80"></div>
-<div><label>জন্ম তারিখ</label><input id="b" type="date" required></div>
-<div><label>অভিভাবকের WhatsApp নম্বর</label><input id="p" type="tel" required maxlength="20" pattern="^(\+?88)?01[3-9][0-9]{8}$" title="যেমন: 01XXXXXXXXX" placeholder="01XXXXXXXXX"></div>
-<div><label>ঠিকানা</label><input id="ad" required maxlength="200"></div>
+<section id="apply" class="sec alt"><div class="wrap">
+<p class="eb rv">অনলাইন আবেদন</p><h2 class="sh rv">ভর্তির আবেদন ফরম</h2>
+<div class="ik-stepper rv">
+  <span><b>১</b> শিক্ষার্থীর তথ্য</span>
+  <span><b>২</b> অভিভাবক ও ঠিকানা</span>
+  <span><b>৩</b> ভর্তি ফি ও পেমেন্ট</span>
 </div>
-<div id="adm_fee_banner" class="adm-fee-box" hidden></div>
-<div class="pay-box">
-  <h3 style="margin:0 0 8px;font-size:18px">ভর্তি ফি পেমেন্ট (বিকাশ / নগদ)</h3>
-  <p class="mut" style="margin:0 0 8px;font-size:14px">পেমেন্টের মাধ্যম বেছে নিয়ে নিচের নম্বরে নির্ধারিত ভর্তি ফি সেন্ড মানি করুন এবং TrxID বসান।</p>
-  <div class="seg" style="margin-bottom:8px">
-    <label><input type="radio" name="pm" value="bkash" checked><span class="pay-badge-bk">বিকাশ (bKash)</span></label>
-    <label><input type="radio" name="pm" value="nagad"><span class="pay-badge-ng">নগদ (Nagad)</span></label>
+<div class="ik-apply-grid">
+<form id="f" class="card rv" style="margin:0;padding:20px">
+  <div class="ik-step-box">
+    <div class="ik-step-head"><span class="ik-num">১</span><h3>ছাত্রের তথ্য</h3></div>
+    <label>ছাত্রের ধরন</label>
+    <div class="seg" style="margin-bottom:12px"><label><input type="radio" name="t" value="new" checked>নতুন ছাত্র</label><label><input type="radio" name="t" value="old">পুরাতন ছাত্র</label></div>
+    <div class="fg">
+      <div><label>ছাত্রের নাম</label><input id="n" required maxlength="80" placeholder="সম্পূর্ণ নাম লিখুন"></div>
+      <div><label>পিতার নাম</label><input id="fa" required maxlength="80" placeholder="পিতার পূর্ণ নাম"></div>
+      <div><label>যে শ্রেণি/জামাতে ভর্তি হতে চান</label><input id="c" required maxlength="40" list="cl" placeholder="শ্রেণি নির্বাচন করুন"><datalist id="cl"></datalist></div>
+      <div><label>পূর্বে কোন শ্রেণি/জামাতে ছিল (না থাকলে "নেই" লিখুন)</label><input id="pc" required maxlength="80" placeholder="যেমন: নেই / নূরানী"></div>
+      <div><label>জন্ম তারিখ</label><input id="b" type="date" required></div>
+    </div>
   </div>
-  <div id="pay_num_box" class="pay-num-row" hidden><span id="pay_num_txt"></span><button type="button" class="sm alt" id="pay_copy">কপি</button></div>
-  <div class="fg">
-    <div><label>যে নম্বর থেকে টাকা পাঠিয়েছেন</label><input id="pay_ph" type="tel" maxlength="20" placeholder="01XXXXXXXXX"></div>
-    <div><label>ট্রানজেকশন আইডি (TrxID)</label><input id="pay_trx" maxlength="40" placeholder="যেমন: BL82K9Q1X4"></div>
+  <div class="ik-step-box">
+    <div class="ik-step-head"><span class="ik-num">২</span><h3>অভিভাবক ও যোগাযোগের ঠিকানা</h3></div>
+    <div class="fg">
+      <div><label>অভিভাবকের WhatsApp নম্বর</label><input id="p" type="tel" required maxlength="20" pattern="^(\+?88)?01[3-9][0-9]{8}$" title="যেমন: 01XXXXXXXXX" placeholder="01XXXXXXXXX"></div>
+      <div><label>ঠিকানা</label><input id="ad" required maxlength="200" placeholder="গ্রাম, ডাকঘর, উপজেলা"></div>
+    </div>
   </div>
+  <div id="adm_fee_banner" class="adm-fee-box" hidden></div>
+  <div class="ik-step-box" style="margin-bottom:14px">
+    <div class="ik-step-head"><span class="ik-num">৩</span><h3>ভর্তি ফি পেমেন্ট (বিকাশ / নগদ)</h3></div>
+    <p class="mut" style="margin:0 0 10px;font-size:14px">পেমেন্টের মাধ্যম বেছে নিয়ে নিচের নম্বরে নির্ধারিত ভর্তি ফি সেন্ড মানি করুন এবং TrxID বসান।</p>
+    <div class="seg" style="margin-bottom:10px">
+      <label><input type="radio" name="pm" value="bkash" checked><span class="pay-badge-bk">বিকাশ (bKash)</span></label>
+      <label><input type="radio" name="pm" value="nagad"><span class="pay-badge-ng">নগদ (Nagad)</span></label>
+    </div>
+    <div id="pay_num_box" class="pay-num-row" hidden><span id="pay_num_txt"></span><button type="button" class="sm alt" id="pay_copy">কপি</button></div>
+    <div class="fg">
+      <div><label>যে নম্বর থেকে টাকা পাঠিয়েছেন</label><input id="pay_ph" type="tel" maxlength="20" placeholder="01XXXXXXXXX"></div>
+      <div><label>ট্রানজেকশন আইডি (TrxID)</label><input id="pay_trx" maxlength="40" placeholder="যেমন: BL82K9Q1X4"></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:6px"><button type="submit" style="width:100%;padding:13px 20px;font-size:16px">আবেদন জমা দিন</button></div>
+</form>
+
+<aside class="ik-summary-card rv" aria-label="আবেদনের সারসংক্ষেপ">
+  <h3>আবেদনের সারসংক্ষেপ</h3>
+  <div class="ik-sum-row"><span>ছাত্রের ধরন</span><b id="sum_type">নতুন ছাত্র</b></div>
+  <div class="ik-sum-row"><span>ছাত্রের নাম</span><b id="sum_name">—</b></div>
+  <div class="ik-sum-row"><span>নির্বাচিত শ্রেণি</span><b id="sum_cls">—</b></div>
+  <div class="ik-sum-row"><span>পেমেন্ট মাধ্যম</span><b id="sum_pm">বিকাশ (bKash)</b></div>
+  <div class="ik-sum-total"><span>নির্ধারিত ভর্তি ফি</span><b id="sum_fee">শ্রেণি বাছুন</b></div>
+  <p class="ik-sum-note">আবেদন জমা দেওয়ার পর মাদ্রাসা কর্তৃপক্ষ আপনার দেওয়া WhatsApp নম্বরে যোগাযোগ করে ভর্তি নিশ্চিত করবে।</p>
+</aside>
 </div>
-<div class="row"><button type="submit">আবেদন জমা দিন</button></div>
-</form></div></section>
+</div></section>
 
 <section id="tsec" class="sec" hidden><div class="wrap"><p class="eb rv">আমাদের শিক্ষক</p><h2 class="sh rv">শিক্ষকবৃন্দ</h2><div class="grid" id="tl"></div></div></section>
 
@@ -444,6 +479,31 @@ loadSite();loadTeachers();loadAnnual();rv();
 </script>
 
 
-<script src="premium-ui.js?v=34"></script>
+<script src="premium-ui.js?v=35"></script>
+<script>
+(function(){
+  const g=id=>document.getElementById(id);
+  function syncSum(){
+    const t=document.querySelector('input[name="t"]:checked');
+    const pm=document.querySelector('input[name="pm"]:checked');
+    if(g('sum_type'))g('sum_type').textContent=(t&&t.value==='old')?'পুরাতন ছাত্র':'নতুন ছাত্র';
+    if(g('sum_name'))g('sum_name').textContent=(g('n')&&g('n').value.trim())||'—';
+    if(g('sum_cls'))g('sum_cls').textContent=(g('c')&&g('c').value.trim())||'—';
+    if(g('sum_pm'))g('sum_pm').textContent=(pm&&pm.value==='nagad')?'নগদ (Nagad)':'বিকাশ (bKash)';
+    const b=g('adm_fee_banner');
+    if(g('sum_fee')&&b){
+      if(!b.hidden&&b.textContent.trim()){
+        const m=b.textContent.match(/([০-৯0-9,]+\s*টাকা)/);
+        g('sum_fee').textContent=m?m[1]:'মাদ্রাসায় জিজ্ঞেস করুন';
+      }else{
+        g('sum_fee').textContent=(g('c')&&g('c').value.trim())?'মাদ্রাসায় জিজ্ঞেস করুন':'শ্রেণি বাছুন';
+      }
+    }
+  }
+  document.addEventListener('input',syncSum);
+  document.addEventListener('change',syncSum);
+  setTimeout(syncSum,400);
+})();
+</script>
 </body>
 </html>

@@ -1,5 +1,19 @@
-const CACHE_NAME = 'madrasa-app-v33';
-const ASSETS = ['./', './index.html', './portal.html', './result.html', './archive.html', './hisab.html', './staff.html', './backup.html', './premium-ui.css', './premium-ui.js', './manifest.json'];
+const CACHE_NAME = 'madrasa-app-v35';
+const ASSETS = [
+  './',
+  './index.html',
+  './portal.html',
+  './result.html',
+  './archive.html',
+  './hisab.html',
+  './staff.html',
+  './backup.html',
+  './premium-ui.css?v=35',
+  './premium-ui.js?v=35',
+  './assets/slide-1.jpg',
+  './assets/slide-2.jpg',
+  './manifest.json'
+];
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
@@ -18,8 +32,10 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(
     fetch(e.request)
       .then((res) => {
-        const clone = res.clone();
-        caches.open(CACHE_NAME).then((c) => c.put(e.request, clone)).catch(() => {});
+        if (res && res.status === 200) {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(e.request, clone)).catch(() => {});
+        }
         return res;
       })
       .catch(() => caches.match(e.request))
