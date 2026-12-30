@@ -1,6 +1,5 @@
 
 /* Professional Crisp Bengali & Numeral Typography (Clear ১, ২, ৩) */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
 body, input, select, textarea, button, .btn, .iu-waqt-box b {
   font-family: "Noto Sans Bengali", system-ui, -apple-system, sans-serif !important;
   font-variant-numeric: tabular-nums;
