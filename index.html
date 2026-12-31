@@ -41,7 +41,7 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f3d2a">
 <link rel="icon" href="icon-192.png?v=8">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff;--alt:#f4f6f3;--card:#fff;--ink:#17261d;--mut:#5d6b62;--line:#dfe5e0;--pri:#0f3d2a;--pri2:#165a3d;--prifg:#fff;--gold:#c8a24a;--bad:#b3261e;--ok:#17663a;--sh:0 8px 24px rgba(15,61,42,.10);color-scheme:light;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='none' stroke='%23c8a24a' stroke-opacity='.35'%3E%3Crect x='10' y='10' width='28' height='28'/%3E%3Crect x='10' y='10' width='28' height='28' transform='rotate(45 24 24)'/%3E%3C/g%3E%3C/svg%3E")}
 @media(prefers-color-scheme:dark){:root{--bg:#0e1511;--alt:#131c16;--card:#18211b;--ink:#e8efe9;--mut:#9fb0a4;--line:#2b3a30;--pri:#0a2a1d;--pri2:#0f3d2a;--ok:#5fd08b;--bad:#ff8a80;--sh:0 8px 24px rgba(0,0,0,.4);color-scheme:dark}}
@@ -115,7 +115,7 @@ footer h3{font-size:17px;color:var(--gold);margin-bottom:8px}footer p{margin:3px
 .pay-badge-bk{color:#d12053;font-weight:700}
 .pay-badge-ng{color:#e66b00;font-weight:700}
 </style>
-<link rel="stylesheet" href="premium-ui.css?v=36">
+<link rel="stylesheet" href="premium-ui.css?v=38">
 <link rel="apple-touch-icon" href="icon-192.png?v=8">
 </head>
 <body>
@@ -135,13 +135,38 @@ footer h3{font-size:17px;color:var(--gold);margin-bottom:8px}footer p{margin:3px
 <ul id="mn"><li><a href="#aboutsec">পরিচিতি</a></li><li><a href="#admission">ভর্তি</a></li><li><a href="#tsec">শিক্ষকবৃন্দ</a></li><li><a href="#asec">হিসাব</a></li><li><a href="result.html">ফলাফল</a></li><li><a href="archive.html">আর্কাইভ</a></li><li><a href="#contact">যোগাযোগ</a></li></ul></div></nav>
 <div id="msg" role="status"></div>
 
-<header class="hero" id="top"><div class="wrap">
-<p class="eyebrow up d1">ভর্তি কার্যক্রম চলছে</p>
-<h1 class="up d2">ইমদাদুল উলুম মাদ্রাসা</h1>
-<p class="lead up d3">খিল্লা-পাড়া, চৌদ্দগ্রাম, কুমিল্লা</p>
-<p class="up d3">ভর্তির তারিখ: <b id="hdate">শীঘ্রই জানানো হবে</b></p>
-<div class="btns up d4"><a class="btn gold" href="#apply">অনলাইনে আবেদন করুন</a><a class="btn wa" id="wa1" href="#contact" target="_blank" rel="noopener">WhatsApp-এ জানুন</a><a class="btn" href="result.html" style="background:transparent;border:2px solid #fff">ফলাফল দেখুন</a></div>
-</div></header>
+<header class="hero edh-hero" id="top">
+  <div class="wrap edh-wrap">
+    <div class="edh-left">
+      <p class="edh-eyebrow" id="edh_eb">EST. 2020 • CUMILLA</p>
+      <h1 class="edh-title" id="edh_title">IMDADUL ULUM</h1>
+      <p class="edh-sub" id="edh_sub">Noorani, Hifz, Nazera &amp; Kitab education with discipline, warmth, and excellence.</p>
+      <div class="edh-actions">
+        <a class="edh-cta" id="edh_cta" href="#programs">
+          <span class="edh-arrow" aria-hidden="true">→</span>
+          <span id="edh_cta_txt">Explore More</span>
+        </a>
+        <a class="edh-pill" id="wa1" href="#contact" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="edh-pill" href="result.html">Results</a>
+      </div>
+      <p class="edh-meta">Admission: <b id="hdate">To be announced</b></p>
+    </div>
+    <div class="edh-right" aria-hidden="true">
+      <div class="edh-sun"></div>
+      <img class="edh-img" src="hero-quran.webp" alt="Open Holy Quran on wooden Rehal">
+    </div>
+    <div class="edh-bottom">
+      <button type="button" class="edh-prog-btn" id="edh_prev" aria-label="Previous slide">
+        <span id="edh_num">01</span>
+      </button>
+      <div class="edh-track"><i id="edh_bar"></i></div>
+      <button type="button" class="edh-prog-btn" id="edh_next" aria-label="Next slide">
+        <span>03</span>
+      </button>
+    </div>
+  </div>
+  <div class="edh-half" aria-hidden="true"></div>
+</header>
 
 <section class="stats" id="stats" hidden><div class="wrap">
 <div class="st rv" hidden><b id="sS" data-v="0">০</b><span>ছাত্র</span></div>
@@ -480,7 +505,7 @@ loadSite();loadTeachers();loadAnnual();rv();
 </script>
 
 
-<script src="premium-ui.js?v=36"></script>
+<script src="premium-ui.js?v=38"></script>
 <script>
 (function(){
   const g=id=>document.getElementById(id);
@@ -504,6 +529,31 @@ loadSite();loadTeachers();loadAnnual();rv();
   document.addEventListener('input',syncSum);
   document.addEventListener('change',syncSum);
   setTimeout(syncSum,400);
+})();
+</script>
+<script>
+(function(){
+  const slides=[
+    {eb:"EST. 2020 • CUMILLA",t:"IMDADUL ULUM",s:"Noorani, Hifz, Nazera & Kitab education with discipline, warmth, and excellence.",cta:"Explore More",href:"#programs",n:"01",p:"33.3%"},
+    {eb:"ONLINE ADMISSION",t:"JOIN OUR MADRASAH",s:"Simple guided admission form with live fee summary and instant WhatsApp confirmation.",cta:"Apply Now",href:"#apply",n:"02",p:"66.6%"},
+    {eb:"ACADEMIC PORTAL",t:"EXAM RESULTS",s:"Parents and students can check term examination results online anytime from anywhere.",cta:"Check Results",href:"result.html",n:"03",p:"100%"}
+  ];
+  let i=0;
+  const g=id=>document.getElementById(id);
+  function show(k){
+    i=(k+slides.length)%slides.length;
+    const d=slides[i];
+    if(g('edh_eb'))g('edh_eb').textContent=d.eb;
+    if(g('edh_title'))g('edh_title').textContent=d.t;
+    if(g('edh_sub'))g('edh_sub').textContent=d.s;
+    if(g('edh_cta'))g('edh_cta').setAttribute('href',d.href);
+    if(g('edh_cta_txt'))g('edh_cta_txt').textContent=d.cta;
+    if(g('edh_num'))g('edh_num').textContent=d.n;
+    if(g('edh_bar'))g('edh_bar').style.width=d.p;
+  }
+  if(g('edh_next'))g('edh_next').onclick=()=>show(i+1);
+  if(g('edh_prev'))g('edh_prev').onclick=()=>show(i-1);
+  setInterval(()=>show(i+1),6500);
 })();
 </script>
 </body>

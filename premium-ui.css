@@ -1156,3 +1156,639 @@ button, .btn, input:not([type="radio"]):not([type="checkbox"]), select {
   .ik-stepper span { font-size: 12.5px; padding: 5px 10px; }
   .fab { bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important; }
 }
+
+
+/* =====================================================================
+   Dark Editorial English Hero (Emerald-Obsidian & Antique Gold, v37)
+   ===================================================================== */
+.edh-hero {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 76% 48%, rgba(212, 160, 23, 0.14) 0%, rgba(16, 40, 30, 0.96) 38%, #091310 100%) !important;
+  color: #f4f7f5 !important;
+  padding: 58px 0 42px !important;
+  text-align: left !important;
+  border-bottom: 1px solid rgba(212, 160, 23, 0.18);
+}
+.edh-wrap {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 28px;
+  align-items: center;
+  min-height: 410px;
+}
+.edh-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.edh-eyebrow {
+  font-family: "Outfit", "Noto Sans Bengali", sans-serif !important;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: #c7d4cd;
+  margin: 0 0 14px;
+  text-transform: uppercase;
+}
+.edh-title {
+  font-family: "Outfit", "Noto Sans Bengali", sans-serif !important;
+  font-size: clamp(36px, 5.4vw, 66px) !important;
+  font-weight: 800 !important;
+  line-height: 1.04 !important;
+  letter-spacing: 0.01em !important;
+  color: #ffffff !important;
+  margin: 0 0 18px !important;
+}
+.edh-sub {
+  font-family: "Outfit", "Noto Sans Bengali", sans-serif !important;
+  font-size: clamp(15px, 1.5vw, 17.5px);
+  line-height: 1.65;
+  color: #b7c6be;
+  max-width: 440px;
+  margin: 0 0 28px;
+}
+.edh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.edh-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  font-family: "Outfit", "Noto Sans Bengali", sans-serif !important;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.edh-cta:hover { transform: translateX(4px); }
+.edh-arrow {
+  width: 50px;
+  height: 50px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #f9d976;
+  background: rgba(255, 255, 255, 0.03);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.edh-cta:hover .edh-arrow {
+  border-color: #d4a017;
+  background: rgba(212, 160, 23, 0.16);
+}
+.edh-pill {
+  font-family: "Outfit", "Noto Sans Bengali", sans-serif !important;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #dbe6df !important;
+  text-decoration: none !important;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+}
+.edh-pill:hover {
+  border-color: #d4a017;
+  color: #f9d976 !important;
+}
+.edh-meta {
+  font-family: "Outfit", "Noto Sans Bengali", sans-serif !important;
+  font-size: 13.5px;
+  color: #93a79c;
+  margin: 4px 0 0;
+}
+.edh-meta b { color: #f9d976; }
+
+/* Right focal artwork + solid golden sun disc */
+.edh-right {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 340px;
+}
+.edh-sun {
+  position: absolute;
+  width: clamp(230px, 28vw, 370px);
+  height: clamp(230px, 28vw, 370px);
+  border-radius: 999px;
+  background: radial-gradient(circle at 38% 35%, #e5b833 0%, #c89412 100%);
+  box-shadow: 0 24px 70px rgba(212, 160, 23, 0.28);
+  z-index: 1;
+}
+.edh-img {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 440px);
+  height: auto;
+  filter: drop-shadow(0 26px 36px rgba(0, 0, 0, 0.55));
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Bottom 01 — 03 progress indicator */
+.edh-bottom {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+  max-width: 280px;
+}
+.edh-prog-btn {
+  background: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  min-height: auto !important;
+  color: #dbe6df !important;
+  font-family: "Outfit", sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+.edh-track {
+  flex: 1;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.edh-track i {
+  display: block;
+  width: 33.3%;
+  height: 100%;
+  background: #f9d976;
+  transition: width 0.35s ease;
+}
+
+/* Subtle bottom cropped golden semicircle accent */
+.edh-half {
+  position: absolute;
+  left: 44%;
+  bottom: -58px;
+  width: 116px;
+  height: 116px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #d4a017 0%, #8a6400 100%);
+  opacity: 0.85;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@media (max-width: 820px) {
+  .edh-hero { padding: 36px 0 32px !important; }
+  .edh-wrap {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    min-height: auto;
+  }
+  .edh-right {
+    order: -1;
+    min-height: 240px;
+  }
+  .edh-sun {
+    width: 215px;
+    height: 215px;
+  }
+  .edh-img { width: min(88%, 310px); }
+  .edh-bottom { max-width: 100%; justify-content: center; margin-top: 6px; }
+  .edh-half { display: none; }
+}
+
+
+/* =====================================================================
+   Donezo-Inspired Dashboard Design System (v38)
+   Applied to hisab.html, portal.html, and result.html
+   Clean light canvas (#f4f6f5), left emerald sidebar, 4 KPI cards
+   (1st deep emerald gradient + 3 white), rounded pills & print-safe.
+   ===================================================================== */
+body.dz-page {
+  background: #eff2f0 !important;
+  color: #111c16 !important;
+  padding-bottom: 0 !important;
+}
+body.dz-page > .top,
+body.dz-page > nav:not(.dz-nav) {
+  display: none !important;
+}
+
+.dz-shell {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 16px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 16px;
+  min-height: 100vh;
+  align-items: start;
+}
+
+/* Left Sidebar */
+.dz-side {
+  position: sticky;
+  top: 16px;
+  background: #ffffff;
+  border: 1px solid #e3e9e5;
+  border-radius: 22px;
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 10px 30px rgba(15, 61, 42, 0.05);
+}
+.dz-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px 12px;
+  text-decoration: none;
+  color: #0f3d2a;
+  font-weight: 700;
+  font-size: 16.5px;
+  border-bottom: 1px solid #eef2ef;
+}
+.dz-brand img {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.dz-group-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #829489;
+  padding: 0 12px;
+  margin: 2px 0 6px;
+  text-transform: uppercase;
+}
+.dz-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dz-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: #506158;
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 600;
+  transition: background 0.18s ease, color 0.18s ease;
+  white-space: nowrap;
+}
+.dz-link:hover {
+  background: #f2f7f4;
+  color: #0f3d2a;
+}
+.dz-link.active {
+  background: #eaf4ee;
+  color: #0f3d2a;
+  font-weight: 700;
+}
+.dz-link.active::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 8px;
+  bottom: 8px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: #14623f;
+}
+.dz-ico {
+  width: 22px;
+  text-align: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+/* Bottom Dark Emerald Card (Donezo "Download Mobile App" card style) */
+.dz-promo {
+  background: radial-gradient(circle at 80% 20%, #1d754d 0%, #0b3321 65%, #071e14 100%);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 16px;
+  margin-top: auto;
+}
+.dz-promo h4 {
+  margin: 0 0 4px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #ffffff;
+}
+.dz-promo p {
+  margin: 0 0 12px;
+  font-size: 12px;
+  opacity: 0.8;
+  line-height: 1.4;
+}
+.dz-promo a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 36px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+.dz-promo a:hover {
+  background: #d4a017;
+  color: #0b2419;
+  border-color: #d4a017;
+}
+
+/* Right Main Panel */
+.dz-main {
+  background: #f7f9f8;
+  border: 1px solid #e3e9e5;
+  border-radius: 22px;
+  padding: 18px 22px 28px;
+  box-shadow: 0 10px 30px rgba(15, 61, 42, 0.04);
+  min-width: 0;
+}
+.dz-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #ffffff;
+  border: 1px solid #e6ece8;
+  border-radius: 16px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+}
+.dz-title-group h1 {
+  margin: 0 !important;
+  font-size: clamp(22px, 2.6vw, 28px) !important;
+  color: #0f2419 !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+}
+.dz-title-group p {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  color: #63756b;
+}
+.dz-auth {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.dz-auth button, .dz-auth a {
+  border-radius: 999px !important;
+  padding: 8px 16px !important;
+  min-height: 38px !important;
+  font-size: 13.5px !important;
+}
+.dz-auth #who {
+  font-size: 13px;
+  color: #31473b;
+  font-weight: 600;
+  padding: 6px 12px;
+  background: #edf5f0;
+  border-radius: 999px;
+}
+
+/* Override inner .wrap constraints inside .dz-main */
+body.dz-page .dz-main main.wrap,
+body.dz-page .dz-main .wrap {
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Donezo Signature KPI Cards (applied to hisab .kp) */
+body.dz-page .kp {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)) !important;
+  gap: 14px !important;
+  margin-bottom: 16px !important;
+}
+body.dz-page .kp > div {
+  position: relative !important;
+  background: #ffffff !important;
+  border: 1px solid #e3e9e5 !important;
+  border-bottom: 1px solid #e3e9e5 !important;
+  border-radius: 18px !important;
+  padding: 18px !important;
+  text-align: left !important;
+  box-shadow: 0 6px 18px rgba(15, 61, 42, 0.04) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+body.dz-page .kp > div:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(15, 61, 42, 0.08) !important;
+}
+body.dz-page .kp > div::after {
+  content: "↗";
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid #dce5df;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #163b2a;
+  background: #ffffff;
+}
+body.dz-page .kp > div b {
+  display: block;
+  font-size: clamp(24px, 2.8vw, 32px) !important;
+  font-weight: 700 !important;
+  margin: 18px 0 4px !important;
+  line-height: 1.15 !important;
+}
+body.dz-page .kp > div span {
+  font-size: 13px !important;
+  color: #62756a !important;
+  font-weight: 600;
+}
+/* First KPI Card: Signature Deep Emerald Gradient */
+body.dz-page .kp > div:first-child {
+  background: linear-gradient(145deg, #1b6e49 0%, #0d3a26 100%) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+}
+body.dz-page .kp > div:first-child::after {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+}
+body.dz-page .kp > div:first-child b {
+  color: #ffffff !important;
+}
+body.dz-page .kp > div:first-child span {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Donezo Tabs & Admin Nav Pills */
+body.dz-page .tabs {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  background: #ffffff !important;
+  border: 1px solid #e3e9e5 !important;
+  border-radius: 14px !important;
+  padding: 6px !important;
+  margin-bottom: 16px !important;
+}
+body.dz-page .tabs button,
+body.dz-page .tabs a {
+  border-radius: 999px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: #46584e !important;
+  padding: 8px 16px !important;
+  min-height: 38px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+body.dz-page .tabs button.on,
+body.dz-page .tabs button.active,
+body.dz-page .tabs a.on {
+  background: #14623f !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(20, 98, 63, 0.22);
+}
+
+/* Result page hero compact inside Donezo shell */
+body.dz-page .dz-result-banner {
+  background: linear-gradient(135deg, #176643 0%, #0d3a26 100%);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 20px 22px;
+  margin-bottom: 16px;
+}
+body.dz-page .dz-result-banner h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  color: #f9d976;
+}
+body.dz-page .dz-result-banner p {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* Clean rounded white cards inside Donezo */
+body.dz-page .card {
+  background: #ffffff !important;
+  border: 1px solid #e3e9e5 !important;
+  border-radius: 18px !important;
+  padding: 18px 20px !important;
+  box-shadow: 0 4px 16px rgba(15, 61, 42, 0.03) !important;
+}
+
+/* Modern Data Tables */
+body.dz-page table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  width: 100%;
+}
+body.dz-page th {
+  background: #f2f6f3 !important;
+  color: #2f4539 !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  padding: 10px 12px !important;
+}
+body.dz-page th:first-child { border-radius: 10px 0 0 10px; }
+body.dz-page th:last-child { border-radius: 0 10px 10px 0; }
+body.dz-page td {
+  padding: 10px 12px !important;
+  border-bottom: 1px solid #eef2ef !important;
+  font-size: 14px !important;
+}
+
+/* Mobile Responsive: Sidebar becomes sleek scrollable pill bar */
+@media (max-width: 900px) {
+  .dz-shell {
+    grid-template-columns: 1fr;
+    padding: 10px;
+    gap: 10px;
+  }
+  .dz-side {
+    position: static;
+    border-radius: 16px;
+    padding: 12px;
+    gap: 10px;
+  }
+  .dz-brand {
+    padding: 0 4px 8px;
+  }
+  .dz-group-lbl,
+  .dz-promo {
+    display: none;
+  }
+  .dz-menu {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .dz-menu::-webkit-scrollbar { display: none; }
+  .dz-link {
+    padding: 8px 12px;
+    font-size: 13.5px;
+    background: #f3f6f4;
+    border-radius: 999px;
+  }
+  .dz-link.active {
+    background: #14623f;
+    color: #ffffff;
+  }
+  .dz-link.active::before { display: none; }
+  .dz-main {
+    border-radius: 16px;
+    padding: 12px 12px 24px;
+  }
+  .dz-topbar {
+    padding: 12px;
+  }
+}
+
+@media print {
+  .dz-side, .dz-topbar, .dz-result-banner, .noprint {
+    display: none !important;
+  }
+  .dz-shell, .dz-main {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+}
