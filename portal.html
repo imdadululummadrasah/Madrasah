@@ -68,39 +68,40 @@ ul.l{margin:6px 0;padding-left:20px}
 .tabs.admin-nav a.alt{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
 .tabs.admin-nav button.on{background:var(--gold);color:#1c1608;border:1px solid var(--gold)}
 </style>
-<link rel="stylesheet" href="premium-ui.css?v=38">
+<link rel="stylesheet" href="premium-ui.css?v=39">
 <link rel="apple-touch-icon" href="icon-192.png?v=8">
+<script>
+(function(){
+  const isApp=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
+  if(isApp)document.documentElement.classList.add('is-pwa-app');
+})();
+</script>
 </head>
 <body class="dz-page">
 <div class="dz-shell">
-<aside class="dz-side noprint" aria-label="ড্যাশবোর্ড মেনু">
+<aside class="dz-side noprint" aria-label="মেনু">
   <a class="dz-brand" href="./"><img src="icon-192.png?v=8" alt=""><span>ইমদাদুল উলুম</span></a>
   <div>
-    <p class="dz-group-lbl">MENU</p>
+    <p class="dz-group-lbl">মেনু</p>
     <nav class="dz-menu">
-      <a class="dz-link" href="./"><span class="dz-ico">🏠</span>হোমপেজ</a>
-      <a class="dz-link active" href="portal.html"><span class="dz-ico">🗂️</span>ভর্তি পোর্টাল</a>
-      <a class="dz-link" href="hisab.html"><span class="dz-ico">📊</span>হিসাবের খাতা</a>
-      <a class="dz-link" href="result.html"><span class="dz-ico">🎓</span>ফলাফল দেখুন</a>
-      <a class="dz-link" href="staff.html"><span class="dz-ico">👥</span>শিক্ষক ও বেতন</a>
-      <a class="dz-link" href="archive.html"><span class="dz-ico">🖼️</span>আর্কাইভ</a>
+      <a class="dz-link" href="./"><span class="dz-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg></span>হোম</a>
+      <a class="dz-link active" href="portal.html"><span class="dz-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>পোর্টাল</a>
+      <a class="dz-link" href="hisab.html"><span class="dz-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><rect x="6" y="10" width="3" height="6" rx="1"/><rect x="11" y="6" width="3" height="10" rx="1"/><rect x="16" y="12" width="3" height="4" rx="1"/></svg></span>হিসাব</a>
+      <a class="dz-link" href="result.html"><span class="dz-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>ফলাফল</a>
+      <a class="dz-link" href="staff.html"><span class="dz-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 19c.6-3.2 3.2-5 6.5-5s5.9 1.8 6.5 5"/><path d="M16 11a3 3 0 1 0 0-6"/><path d="M18.5 14c1.6.5 2.7 1.8 3 5"/></svg></span>শিক্ষক</a>
+      <a class="dz-link" href="archive.html"><span class="dz-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5L5 20"/></svg></span>আর্কাইভ</a>
     </nav>
   </div>
   <div>
-    <p class="dz-group-lbl">GENERAL</p>
+    <p class="dz-group-lbl">ব্যবস্থাপনা</p>
     <nav class="dz-menu">
-      <a class="dz-link" href="backup.html"><span class="dz-ico">💾</span>ব্যাকআপ কেন্দ্র</a>
+      <a class="dz-link" href="backup.html"><span class="dz-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg></span>ব্যাকআপ</a>
     </nav>
-  </div>
-  <div class="dz-promo">
-    <h4>মাদ্রাসা মোবাইল অ্যাপ</h4>
-    <p>সব তথ্য ও পোর্টাল এক ক্লিকেই হাতের মুঠোয়।</p>
-    <a href="./">হোমে যান</a>
   </div>
 </aside>
 <div class="dz-main">
 <header class="dz-topbar noprint">
-  <div class="dz-title-group"><h1>ভর্তি ও অ্যাডমিন পোর্টাল</h1><p>ভর্তির আবেদন, ছাত্র তালিকা, ফলাফল আপলোড ও নোটিশ</p></div>
+  <div class="dz-title-group"><h1>পোর্টাল</h1><p>ছাত্র, ভর্তি ও ফলাফল</p></div>
   <div class="dz-auth"><button id="login" class="ghost">লগইন</button><span id="who" hidden></span><button id="logout" class="ghost" hidden>লগআউট</button></div>
 </header>
 <main class="wrap">
@@ -446,9 +447,56 @@ $("b_go").onclick=async()=>{
 };
 
 $("s_c").onchange=fillAutoRoll;
+let isAddingStu=false;
+const normTxt=s=>String(s||"").trim().replace(/\s+/g," ").toLowerCase();
 $("s_add").onclick=async()=>{
-  const n=$("s_n").value.trim(),rawR=$("s_r").value.trim(),r=rawR?parseInt(toEn(rawR),10):nextRoll($("s_c").value);if(!n||!(r>0))return msg("নাম ও সঠিক রোল দিন।");if(Object.values(stu).some(x=>x.cls===$("s_c").value&&x.roll===r))return msg("এই শ্রেণিতে এই রোল আগে থেকেই আছে।");
-  try{await addDoc(collection(db,"students"),{name:n,father:$("s_f").value.trim(),cls:$("s_c").value,roll:r,phone:$("s_p").value.trim(),address:$("s_ad").value.trim(),monthlyFee:Number($("s_mf").value)||0,studentType:$("s_type")?$("s_type").value:"new",year:parseInt($("s_yr_add")&&$("s_yr_add").value,10)||new Date().getFullYear(),active:true,source:"offline",createdAt:serverTimestamp()});["s_n","s_f","s_r","s_p","s_ad","s_mf"].forEach(i=>$(i).value="");msg("যোগ হয়েছে।","okm");loadStudents()}catch(e){msg("যোগ করা যায়নি।")}
+  if(isAddingStu)return;
+  const btn=$("s_add");
+  const n=$("s_n").value.trim(),fath=$("s_f").value.trim(),cls=$("s_c").value;
+  const rawR=$("s_r").value.trim(),r=rawR?parseInt(toEn(rawR),10):nextRoll(cls);
+  const yr=parseInt($("s_yr_add")&&$("s_yr_add").value,10)||new Date().getFullYear();
+  if(!n||!(r>0))return msg("নাম ও সঠিক রোল দিন।");
+  const dupRoll=Object.values(stu).some(x=>x.cls===cls&&Number(x.roll)===r&&((Number(x.year)||yr)===yr));
+  if(dupRoll)return msg("এই শ্রেণি, রোল ও সালে এই ছাত্র আগেই যুক্ত আছে। ডাবল এন্ট্রি বন্ধ করা হয়েছে।");
+  const dupPerson=Object.values(stu).some(x=>x.cls===cls&&normTxt(x.name)===normTxt(n)&&normTxt(x.father)===normTxt(fath)&&((Number(x.year)||yr)===yr));
+  if(dupPerson)return msg("একই নাম ও পিতার নামের ছাত্র এই শ্রেণিতে আগেই আছে।");
+  isAddingStu=true;btn.disabled=true;btn.textContent="সংরক্ষণ হচ্ছে...";
+  try{
+    await addDoc(collection(db,"students"),{name:n,father:fath,cls,roll:r,phone:$("s_p").value.trim(),address:$("s_ad").value.trim(),monthlyFee:Number($("s_mf").value)||0,studentType:$("s_type")?$("s_type").value:"new",year:yr,active:true,source:"offline",createdAt:serverTimestamp()});
+    ["s_n","s_f","s_r","s_p","s_ad","s_mf"].forEach(i=>$(i).value="");
+    msg("✓ ছাত্র যুক্ত হয়েছে।","okm");
+    btn.textContent="✓ যুক্ত হয়েছে";
+    await loadStudents();
+    setTimeout(()=>{btn.textContent="যোগ করুন"},1200);
+  }catch(e){
+    msg("যোগ করা যায়নি।");
+    btn.textContent="যোগ করুন";
+  }finally{
+    isAddingStu=false;btn.disabled=false;
+  }
+};
+if($("s_dedup"))$("s_dedup").onclick=async()=>{
+  const list=Object.values(stu).sort((a,b)=>(a.createdAt?.seconds||0)-(b.createdAt?.seconds||0));
+  const seen=new Set(),dups=[];
+  for(const s of list){
+    const yr=Number(s.year)||0;
+    const kRoll=`r|${s.cls}|${Number(s.roll)}|${yr}`;
+    const kName=`n|${s.cls}|${normTxt(s.name)}|${normTxt(s.father)}|${yr}`;
+    if(seen.has(kRoll)||seen.has(kName))dups.push(s);
+    else{seen.add(kRoll);seen.add(kName);}
+  }
+  if(!dups.length)return msg("কোনো ডুপ্লিকেট ছাত্র পাওয়া যায়নি।","okm");
+  if(!confirm(`${dups.length}টি ডুপ্লিকেট এন্ট্রি পাওয়া গেছে। প্রতিটি ছাত্রের ১টি কপি রেখে বাকিগুলো মুছে ফেলব?`))return;
+  const dbBtn=$("s_dedup");dbBtn.disabled=true;dbBtn.textContent="মুছে ফেলা হচ্ছে...";
+  try{
+    for(const d of dups){await deleteDoc(doc(db,"students",d.id));}
+    msg(`✓ ${dups.length}টি ডুপ্লিকেট ছাত্র মুছে ফেলা হয়েছে।`,"okm");
+    await loadStudents();
+  }catch(e){
+    msg("ডুপ্লিকেট মোছা যায়নি।");
+  }finally{
+    dbBtn.disabled=false;dbBtn.textContent="ডুপ্লিকেট মুছুন";
+  }
 };
 $("s_list").onclick=async e=>{
   const edB=e.target.closest("button[data-ed]"),onB=e.target.closest("button[data-on]"),offB=e.target.closest("button[data-off]"),delB=e.target.closest("button[data-del]");
@@ -707,7 +755,14 @@ document.addEventListener("keydown",e=>{
 
 </script>
 
-<script src="premium-ui.js?v=38"></script>
+<script src="premium-ui.js?v=39"></script>
 <script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");</script>
+<nav class="pwa-tabbar noprint" aria-label="অ্যাপ মেনু">
+  <a class="pwa-tab" href="./"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>হোম</span></a>
+  <a class="pwa-tab" href="result.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg><span>ফলাফল</span></a>
+  <a class="pwa-tab" href="archive.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5L5 20"/></svg><span>আর্কাইভ</span></a>
+  <a class="pwa-tab" href="hisab.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><rect x="6" y="10" width="3" height="6" rx="1"/><rect x="11" y="6" width="3" height="10" rx="1"/><rect x="16" y="12" width="3" height="4" rx="1"/></svg><span>হিসাব</span></a>
+  <a class="pwa-tab active" href="portal.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>পোর্টাল</span></a>
+</nav>
 </body>
 </html>

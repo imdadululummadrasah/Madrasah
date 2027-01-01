@@ -1792,3 +1792,201 @@ body.dz-page td {
     background: #ffffff !important;
   }
 }
+
+
+/* =====================================================================
+   v39 Design System: 10 UX Video Rules + Browser vs Installed App Mode
+   ===================================================================== */
+:root {
+  --u-primary: #0f4d32;
+  --u-primary-hover: #0b3c27;
+  --u-tint: #eef5f1;
+  --u-bg: #f5f7f6;
+  --u-surface: #ffffff;
+  --u-ink: #14201a;
+  --u-muted: #5a6b62;
+  --u-line: #e2e8e4;
+  --u-gap: 16px;
+  --u-radius: 14px;
+}
+
+/* Rule 1: Consistent left reading edge (not centered everywhere) */
+body.dz-page .card,
+body.dz-page .dz-title-group,
+body.dz-page #s_list > div,
+body.dz-page #s_list details,
+body.dz-page form {
+  text-align: left !important;
+}
+
+/* Rule 2: Calm consistent color palette — remove gradient noise */
+body.dz-page {
+  background: var(--u-bg) !important;
+  color: var(--u-ink) !important;
+}
+body.dz-page .dz-result-banner {
+  background: var(--u-primary) !important;
+  color: #ffffff !important;
+}
+body.dz-page .kp > div:first-child {
+  background: var(--u-primary) !important;
+}
+
+/* Rule 4: Consistent spacing across cards & sections */
+body.dz-page .card {
+  padding: 16px !important;
+  margin-bottom: 16px !important;
+  border-radius: var(--u-radius) !important;
+  border: 1px solid var(--u-line) !important;
+  box-shadow: none !important;
+}
+body.dz-page .dz-main {
+  background: var(--u-bg) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 16px !important;
+}
+body.dz-page .dz-side {
+  box-shadow: none !important;
+  border: 1px solid var(--u-line) !important;
+  border-radius: var(--u-radius) !important;
+}
+
+/* Rule 5: Flatten card-inside-card (clean hairline dividers instead of nested boxes) */
+#s_list > details,
+#s_list .stu,
+#s_list .row-item {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--u-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 12px 2px !important;
+  margin: 0 !important;
+}
+#s_list .stu:last-child { border-bottom: 0 !important; }
+body.dz-page .tabs {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--u-line) !important;
+  border-radius: 0 !important;
+  padding: 0 0 10px !important;
+  gap: 8px !important;
+}
+body.dz-page .tabs button,
+body.dz-page .tabs a {
+  background: #ffffff !important;
+  border: 1px solid var(--u-line) !important;
+}
+body.dz-page .tabs button.on,
+body.dz-page .tabs button.active,
+body.dz-page .tabs a.on {
+  background: var(--u-primary) !important;
+  border-color: var(--u-primary) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+/* Rule 6: Single outline SVG icon family alignment */
+.dz-ico {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: currentColor;
+}
+.dz-ico svg, .pwa-tab svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Rule 8: Consistent image aspect ratio & corner radius */
+.arc-grid img, .tile img, .gallery img, .edh-img {
+  border-radius: 12px;
+}
+
+/* Rule 9: Keep primary buttons reachable above mobile keyboard */
+html {
+  scroll-padding-bottom: 120px;
+}
+input:focus, select:focus, textarea:focus {
+  scroll-margin-bottom: 120px;
+}
+
+/* Rule 10: Crisp press feedback, disabled/loading & saved states */
+button, .btn, .dz-link, .pwa-tab {
+  transition: transform 0.12s ease, background 0.16s ease, opacity 0.16s ease;
+}
+button:active:not(:disabled), .btn:active, .pwa-tab:active {
+  transform: scale(0.97);
+}
+button:disabled {
+  opacity: 0.65 !important;
+  cursor: wait !important;
+}
+
+/* Browser vs Installed App (PWA standalone) separation */
+.pwa-tabbar {
+  display: none;
+}
+
+/* ONLY when installed as a standalone PWA App */
+html.is-pwa-app body {
+  padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+}
+html.is-pwa-app .pwa-tabbar {
+  display: flex;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 990;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--u-line);
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+  justify-content: space-around;
+  align-items: center;
+}
+.pwa-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 48px;
+  color: var(--u-muted);
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: 10px;
+}
+.pwa-tab.active {
+  color: var(--u-primary);
+  background: var(--u-tint);
+}
+/* Inside installed app, hide duplicate mobile sidebar menu */
+html.is-pwa-app .dz-side {
+  display: none !important;
+}
+html.is-pwa-app .dz-shell {
+  grid-template-columns: 1fr !important;
+  padding: 10px !important;
+}
+html.is-pwa-app .fab {
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* In normal Browser on mobile/desktop: show clean website layout, never show app tab bar */
+@media (display-mode: standalone) {
+  .pwa-tabbar { display: flex !important; }
+  .dz-side { display: none !important; }
+  .dz-shell { grid-template-columns: 1fr !important; }
+  body { padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important; }
+}
+@media print {
+  .pwa-tabbar { display: none !important; }
+}
