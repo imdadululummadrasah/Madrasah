@@ -60,7 +60,7 @@ input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--
 .top a,.top button{flex:0 0 auto;white-space:nowrap;text-decoration:none}
 #who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:38vw;font-size:12px;opacity:.88;flex:0 1 auto}
 </style>
-<link rel="stylesheet" href="premium-ui.css?v=44">
+<link rel="stylesheet" href="premium-ui.css?v=46">
 <link rel="apple-touch-icon" href="icon-192.png?v=8">
 <script>
 (function(){
@@ -348,19 +348,12 @@ function exportHisabA4(isPdf){
 $("h_print").onclick=()=>exportHisabA4(false);
 $("h_pdf").onclick=()=>exportHisabA4(true);
 </script>
-<script src="premium-ui.js?v=44"></script>
+<script src="premium-ui.js?v=46"></script>
 <script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");</script>
-<nav class="pwa-tabbar app-nav-bar noprint" aria-label="অ্যাপ নেভিগেশন">
-  <a class="app-nav-item" href="./"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>হোম</span></a>
-  <a class="app-nav-item" href="result.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg><span>ফলাফল</span></a>
-  <a class="app-nav-center" href="./#apply" aria-label="ভর্তি আবেদন"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></a>
-  <a class="app-nav-item active" href="hisab.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><rect x="6" y="10" width="3" height="6" rx="1"/><rect x="11" y="6" width="3" height="10" rx="1"/><rect x="16" y="12" width="3" height="4" rx="1"/></svg><span>হিসাব</span></a>
-  <a class="app-nav-item" href="portal.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>পোর্টাল</span></a>
-</nav>
 <div id="iu_dr_backdrop" class="iu-dr-backdrop noprint" hidden></div>
-<aside id="iu_dr" class="iu-dr noprint" aria-label="সব পোর্টাল মেনু" aria-hidden="true">
+<aside id="iu_dr" class="iu-dr noprint" aria-label="মেনু" aria-hidden="true">
   <div class="iu-dr-head">
-    <button type="button" id="iu_dr_close" class="iu-dr-icon-btn" aria-label="মেনু বন্ধ করুন"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    <button type="button" id="iu_dr_close" class="iu-dr-icon-btn" aria-label="মেনু বন্ধ করুন"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
     <span class="iu-dr-brand"><img src="icon-192.png?v=8" alt=""><span>ইমদাদুল উলুম</span></span>
   </div>
   <nav class="iu-dr-nav">
@@ -385,7 +378,7 @@ $("h_pdf").onclick=()=>exportHisabA4(true);
   const open=()=>{if(!dr||!bd)return;dr.classList.add('open');dr.setAttribute('aria-hidden','false');bd.hidden=false;requestAnimationFrame(()=>bd.classList.add('show'));document.body.style.overflow='hidden';};
   const close=()=>{if(!dr||!bd)return;dr.classList.remove('open');dr.setAttribute('aria-hidden','true');bd.classList.remove('show');document.body.style.overflow='';setTimeout(()=>{bd.hidden=true;},220);};
   document.addEventListener('click',e=>{
-    if(e.target.closest('#iu_dr_open'))open();
+    if(e.target.closest('#iu_dr_open')||e.target.closest('[data-dr-open]'))open();
     else if(e.target.closest('#iu_dr_close')||e.target===bd)close();
   });
   document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'madrasa-app-v44';
+const CACHE_NAME = 'madrasa-app-v46';
 const ASSETS = [
   './',
   './index.html',
@@ -8,8 +8,8 @@ const ASSETS = [
   './hisab.html',
   './staff.html',
   './backup.html',
-  './premium-ui.css?v=44',
-  './premium-ui.js?v=44',
+  './premium-ui.css?v=46',
+  './premium-ui.js?v=46',
   './hero-quran.webp',
   './slide-1.jpg',
   './slide-2.jpg',

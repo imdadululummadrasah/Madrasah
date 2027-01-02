@@ -1981,9 +1981,7 @@ html.is-pwa-app .fab {
 }
 
 /* In normal Browser on mobile/desktop: show clean website layout, never show app tab bar */
-@media (display-mode: standalone) {
-  .pwa-tabbar { display: flex !important; }
-  .dz-side { display: none !important; }
+
   .dz-shell { grid-template-columns: 1fr !important; }
   body { padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important; }
 }
@@ -2724,4 +2722,183 @@ html.is-pwa-app body.dz-page {
 }
 html.is-pwa-app .iu-dr-open-btn {
   display: inline-flex !important;
+}
+
+
+/* =====================================================================
+   v45 HOTFIX: Force App Bottom Nav Bar strictly to BOTTOM of viewport
+   (Never at top of page! Fixed positioning guaranteed in App mode.)
+   ===================================================================== */
+.pwa-tabbar,
+.app-nav-bar {
+  display: none !important;
+  position: fixed !important;
+  top: auto !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 9999 !important;
+}
+
+html.is-pwa-app .pwa-tabbar,
+html.is-pwa-app .app-nav-bar {
+  display: flex !important;
+  position: fixed !important;
+  top: auto !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 68px !important;
+  margin: 0 !important;
+  background: #ffffff !important;
+  border-top: 1px solid #e5ebe7 !important;
+  padding: 4px 8px env(safe-area-inset-bottom, 0px) !important;
+  align-items: center !important;
+  justify-content: space-around !important;
+  z-index: 9999 !important;
+  box-shadow: 0 -6px 24px rgba(15, 42, 28, 0.08) !important;
+  transform: translate3d(0, 0, 0) !important;
+}
+
+@media (display-mode: standalone) {
+  .pwa-tabbar,
+  .app-nav-bar {
+    display: flex !important;
+    position: fixed !important;
+    top: auto !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 68px !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    border-top: 1px solid #e5ebe7 !important;
+    padding: 4px 8px env(safe-area-inset-bottom, 0px) !important;
+    align-items: center !important;
+    justify-content: space-around !important;
+    z-index: 9999 !important;
+    box-shadow: 0 -6px 24px rgba(15, 42, 28, 0.08) !important;
+    transform: translate3d(0, 0, 0) !important;
+  }
+  body {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+@media print {
+  .pwa-tabbar,
+  .app-nav-bar {
+    display: none !important;
+  }
+}
+
+
+/* =====================================================================
+   v46 FINAL CLEANUP:
+   1. Remove bottom bar completely (hamburger ☰ drawer handles all nav)
+   2. Crisp flat white ☰ icon button (never green bulky pill)
+   3. Top header + ☰ visible on EVERY page (incl. index, staff, backup, archive)
+   4. Public Session 2027 card + quick-action grid visible for ALL mobile users
+      (admin login stays ONLY in the bottom footer!)
+   ===================================================================== */
+.pwa-tabbar,
+.app-nav-bar {
+  display: none !important;
+}
+body,
+html.is-pwa-app body {
+  padding-bottom: 16px !important;
+}
+@media (display-mode: standalone) {
+  .pwa-tabbar, .app-nav-bar { display: none !important; }
+  body { padding-bottom: 16px !important; }
+}
+
+/* Keep navbar with logo + ☰ ALWAYS visible on index.html (both Browser & App!) */
+html.is-pwa-app body > nav#nav,
+html.is-pwa-app body > .top {
+  display: block !important;
+}
+html.is-pwa-app body > nav#nav {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: #ffffff !important;
+  border-bottom: 1px solid #e6ece8 !important;
+}
+
+/* Hide desktop hamburger on wide website views (>900px) inside dashboard pages,
+   keep it crisp & visible on mobile AND on installed app mode! */
+.iu-dr-open-btn,
+button.iu-dr-open-btn,
+html.is-pwa-app .iu-dr-open-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #14201a !important;
+  border: 1px solid #dce5df !important;
+  box-shadow: none !important;
+  flex-shrink: 0 !important;
+}
+.iu-dr-open-btn svg {
+  stroke: #14201a !important;
+  color: #14201a !important;
+}
+.iu-dr-open-btn:active {
+  background: #eef5f1 !important;
+  transform: scale(0.95) !important;
+}
+@media (min-width: 901px) {
+  body.dz-page .iu-dr-open-btn {
+    display: none !important;
+  }
+}
+
+/* Fix spacing between ☰ and page title in topbar so text never touches button */
+body.dz-page .dz-topbar {
+  gap: 12px !important;
+}
+.iu-dr-top-left {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+.top .bar {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+/* Show Session 2027 card + public quick-action grid on ALL mobile screens & App mode */
+@media (max-width: 860px) {
+  .app-only-home {
+    display: block !important;
+    padding: 16px 14px 8px !important;
+    background: #f6f8f7 !important;
+  }
+  .sun-hero {
+    display: none !important;
+  }
+}
+html.is-pwa-app .app-only-home {
+  display: block !important;
+  padding: 16px 14px 8px !important;
+}
+html.is-pwa-app .sun-hero {
+  display: none !important;
+}
+
+/* Crisp flat FAB position now that bottom bar is removed */
+.fab,
+html.is-pwa-app .fab {
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important;
 }
