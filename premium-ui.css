@@ -2937,3 +2937,281 @@ body.home-page > nav#nav .nv {
   justify-content: space-between !important;
   gap: 10px !important;
 }
+
+
+/* =====================================================================
+   v48 CLEAN HEADER & BOTTOM AUTH BAR (ALL 7 PAGES — ZERO CLUTTER!)
+   - NO email (#who), NO login/logout, NO overflowing links in top headers!
+   - Single crisp white header: ☰ + logo/title only
+   - Clean footer auth bar moved to bottom of page once
+   ===================================================================== */
+#who,
+.dz-auth,
+.top .bar a:not(.brand),
+.top .bar button:not(.iu-dr-open-btn),
+.top .bar span:not(.iu-dr-top-left),
+body > nav .nv #who,
+body > nav .nv #login,
+body > nav .nv #logout {
+  display: none !important;
+}
+
+/* Clean white top bar on staff.html, backup.html, archive.html */
+.top {
+  background: #ffffff !important;
+  color: #14201a !important;
+  border-bottom: 1px solid #e6ece8 !important;
+  box-shadow: 0 2px 8px rgba(15, 61, 42, 0.04) !important;
+}
+.top .bar {
+  min-height: 58px !important;
+  padding: 6px 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  overflow: hidden !important;
+}
+
+/* Clean white single-line header on archive.html */
+body > nav .nv {
+  min-height: 58px !important;
+  padding: 6px 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  flex-wrap: nowrap !important;
+}
+body > nav .brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  color: #0f3d2a !important;
+}
+body > nav .brand span {
+  white-space: nowrap !important;
+}
+
+/* Keep crisp flat white ☰ button on EVERY page (never bulky green!) */
+.iu-dr-open-btn,
+button.iu-dr-open-btn,
+.top .bar button.iu-dr-open-btn,
+html.is-pwa-app .iu-dr-open-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #14201a !important;
+  border: 1px solid #dce5df !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+.iu-dr-open-btn svg {
+  stroke: #14201a !important;
+}
+@media (min-width: 901px) {
+  body.dz-page .iu-dr-open-btn {
+    display: none !important;
+  }
+}
+
+/* Page title label next to ☰ in staff/backup .top bar */
+.iu-top-title {
+  display: inline-block !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  color: #0f3d2a !important;
+  white-space: nowrap !important;
+}
+
+/* Sleek Bottom Auth/Account Bar (Shown ONCE at the very bottom!) */
+.iu-bottom-auth {
+  max-width: 1100px;
+  margin: 28px auto 18px;
+  padding: 14px 18px;
+  background: #ffffff;
+  border: 1px solid #e2e8e4;
+  border-radius: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13.5px;
+  color: #52645a;
+}
+.iu-bottom-auth .iu-ba-email {
+  font-weight: 600;
+  color: #14201a;
+  word-break: break-all;
+}
+.iu-bottom-auth .iu-ba-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  min-height: 36px;
+  border-radius: 10px;
+  border: 1px solid #d5e1da;
+  background: #f4f8f5;
+  color: #0f3d2a;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+.iu-bottom-auth .iu-ba-btn:hover {
+  background: #0f3d2a;
+  color: #ffffff;
+  border-color: #0f3d2a;
+}
+@media print {
+  .iu-bottom-auth { display: none !important; }
+}
+
+
+/* =====================================================================
+   v49: Circular Grade Distribution Dashboard (Donut Chart) in portal.html
+   Pure CSS conic-gradient — zero external library, 100% offline-safe!
+   ===================================================================== */
+.grd-card {
+  background: #ffffff;
+  border: 1px solid #e2e8e4;
+  border-radius: 16px;
+  padding: 18px;
+  margin-top: 16px;
+}
+.grd-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.grd-head h3 {
+  margin: 0;
+  font-size: 17px;
+  color: #0f3d2a;
+}
+.grd-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.grd-controls select {
+  width: auto !important;
+  min-width: 150px;
+  padding: 8px 12px !important;
+  min-height: 38px !important;
+  font-size: 13.5px !important;
+}
+.grd-controls button {
+  padding: 8px 14px !important;
+  min-height: 38px !important;
+  font-size: 13.5px !important;
+}
+.grd-body {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+}
+@media (max-width: 640px) {
+  .grd-body {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+}
+.grd-donut {
+  position: relative;
+  width: 188px;
+  height: 188px;
+  border-radius: 999px;
+  background: #edf2ee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.grd-hole {
+  width: 122px;
+  height: 122px;
+  border-radius: 999px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: inset 0 1px 6px rgba(0, 0, 0, 0.05);
+}
+.grd-hole b {
+  font-size: 26px;
+  font-weight: 700;
+  color: #0f3d2a;
+  line-height: 1.1;
+}
+.grd-hole small {
+  font-size: 12px;
+  color: #5b6d63;
+  margin-top: 2px;
+}
+.grd-legend {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 10px;
+}
+.grd-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid #e7ede9;
+  border-radius: 12px;
+  background: #fafcfa;
+}
+.grd-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  color: #14201a;
+}
+.grd-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.grd-right {
+  text-align: right;
+  line-height: 1.25;
+}
+.grd-right b {
+  display: block;
+  font-size: 14px;
+  color: #0f3d2a;
+}
+.grd-right small {
+  display: block;
+  font-size: 11.5px;
+  color: #607268;
+}

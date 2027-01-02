@@ -68,7 +68,7 @@ ul.l{margin:6px 0;padding-left:20px}
 .tabs.admin-nav a.alt{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
 .tabs.admin-nav button.on{background:var(--gold);color:#1c1608;border:1px solid var(--gold)}
 </style>
-<link rel="stylesheet" href="premium-ui.css?v=47">
+<link rel="stylesheet" href="premium-ui.css?v=49">
 <link rel="apple-touch-icon" href="icon-192.png?v=8">
 <script>
 (function(){
@@ -136,6 +136,23 @@ ul.l{margin:6px 0;padding-left:20px}
 <div id="u_pre"></div>
 <div class="row" id="u_btn" hidden><button id="u_pub">ফল ঘোষণা করুন</button></div></div>
 <div class="card"><h3>ঘোষিত পরীক্ষা</h3><div id="u_runs"></div></div>
+<div class="grd-card" id="grd_dash">
+  <div class="grd-head">
+    <h3>ফলাফল গ্রেড ড্যাশবোর্ড</h3>
+    <div class="grd-controls">
+      <select id="grd_exam"><option value="all">সব ঘোষিত পরীক্ষা</option></select>
+      <button type="button" id="grd_refresh">রিফ্রেশ</button>
+    </div>
+  </div>
+  <div class="grd-body">
+    <div class="grd-donut" id="grd_donut">
+      <div class="grd-hole"><b id="grd_total">০</b><small>মোট ফলাফল</small></div>
+    </div>
+    <div class="grd-legend" id="grd_legend">
+      <p class="mut" style="margin:0;grid-column:1/-1">গ্রেড বিশ্লেষণ দেখতে "রিফ্রেশ" চাপুন অথবা পরীক্ষা বেছে নিন।</p>
+    </div>
+  </div>
+</div>
 </div>
 
 <div id="t_ad" hidden><div class="card"><h3>ভর্তির আবেদন</h3><p class="mut">অনুমোদন দিলে ছাত্র তালিকায় যোগ হয় (রোল = ওই শ্রেণির পরের নম্বর)। ভুল হলে যেকোনো সময় উল্টো তালিকায় সরানো যায়: অনুমোদিত থেকে বাতিল করলে ছাত্র "বন্ধ" হয়, বাতিল থেকে আবার অনুমোদন দিলে ছাত্র আবার চালু হয়।</p><div id="a_tabs" class="sub"></div><div id="a_list"></div></div></div>
@@ -308,7 +325,7 @@ $("u_pub").onclick=async()=>{
     }
     b.set(doc(db,"examRuns",eid),{name:ENM[key],year,key:Number(key),students:total,classes:parsed.map(c=>({cls:c.cls,count:c.st.length})),published:true,publishedAt:serverTimestamp()});
     await b.commit();
-    msg(`ফল ঘোষণা হয়েছে (${bd(total)} জন)।`,"okm");$("u_f").value="";$("u_pre").innerHTML="";$("u_btn").hidden=true;parsed=null;loadRuns();
+    msg(`ফল ঘোষণা হয়েছে (${bd(total)} জন)।`,"okm");$("u_f").value="";$("u_pre").innerHTML="";$("u_btn").hidden=true;parsed=null;loadRuns();setTimeout(()=>{if(typeof renderGradeDash==="function")renderGradeDash(false)},500);
   }catch(e){msg("ঘোষণা করা যায়নি। আবার চেষ্টা করুন।")}
   $("u_pub").disabled=false;
 };
@@ -758,9 +775,96 @@ document.addEventListener("keydown",e=>{
   }
 });
 
+
+const GRD_META=[
+  {k:"A+",c:"#0f4d32"},
+  {k:"A",c:"#1f7a4f"},
+  {k:"A-",c:"#4da174"},
+  {k:"B",c:"#d4a017"},
+  {k:"C",c:"#e07a3d"},
+  {k:"D",c:"#8c6b52"},
+  {k:"F",c:"#c0392b"}
+];
+function calcGrade(ex){
+  if(ex.grade&&GRD_META.some(g=>g.k===String(ex.grade).trim()))return String(ex.grade).trim();
+  const tot=Number(ex.total),full=Number(ex.fullTotal)||0;
+  if(!(full>0)||isNaN(tot))return null;
+  const pct=(tot/full)*100;
+  if(pct>=80)return"A+";
+  if(pct>=70)return"A";
+  if(pct>=60)return"A-";
+  if(pct>=50)return"B";
+  if(pct>=40)return"C";
+  if(pct>=33)return"D";
+  return"F";
+}
+let cachedPR=null;
+async function renderGradeDash(forceReload=false){
+  const don=$("grd_donut"),leg=$("grd_legend"),totEl=$("grd_total"),sel=$("grd_exam");
+  if(!don||!leg||!totEl)return;
+  if($("grd_refresh"))$("grd_refresh").disabled=true;
+  try{
+    if(!cachedPR||forceReload){
+      const q=await getDocs(collection(db,"publicResults"));
+      cachedPR=q.docs.map(d=>d.data());
+      const exMap=new Map();
+      cachedPR.forEach(docData=>{
+        const exs=docData.exams||{};
+        Object.entries(exs).forEach(([eid,ev])=>{
+          if(ev&&ev.published!==false&&!exMap.has(eid)){
+            exMap.set(eid,`${ev.examName||eid} ${ev.year?bd(ev.year):""}`.trim());
+          }
+        });
+      });
+      if(sel){
+        const cur=sel.value||"all";
+        sel.innerHTML='<option value="all">সব ঘোষিত পরীক্ষা</option>'+[...exMap.entries()].sort().reverse().map(([id,lbl])=>`<option value="${esc(id)}">${esc(lbl)}</option>`).join("");
+        if([...sel.options].some(o=>o.value===cur))sel.value=cur;
+      }
+    }
+    const chosen=sel?sel.value:"all";
+    const cnt={};GRD_META.forEach(g=>cnt[g.k]=0);
+    let total=0;
+    cachedPR.forEach(docData=>{
+      const exs=docData.exams||{};
+      Object.entries(exs).forEach(([eid,ev])=>{
+        if(!ev||ev.published===false)return;
+        if(chosen!=="all"&&eid!==chosen)return;
+        const gr=calcGrade(ev);
+        if(gr&&cnt[gr]!=null){cnt[gr]++;total++;}
+      });
+    });
+    totEl.textContent=bd(total);
+    if(!total){
+      don.style.background="#edf2ee";
+      leg.innerHTML='<p class="mut" style="margin:0;grid-column:1/-1">কোনো প্রকাশিত ফলাফল পাওয়া যায়নি।</p>';
+      return;
+    }
+    let acc=0,stops=[];
+    GRD_META.forEach(g=>{
+      const pct=(cnt[g.k]/total)*100;
+      if(pct>0){
+        stops.push(`${g.c} ${acc.toFixed(2)}% ${(acc+pct).toFixed(2)}%`);
+        acc+=pct;
+      }
+    });
+    don.style.background=`conic-gradient(${stops.join(",")})`;
+    leg.innerHTML=GRD_META.map(g=>{
+      const n=cnt[g.k],p=((n/total)*100).toFixed(1);
+      return `<div class="grd-item"><span class="grd-left"><i class="grd-swatch" style="background:${g.c}"></i>${g.k}</span><span class="grd-right"><b>${bd(p)}%</b><small>${bd(n)} জন</small></span></div>`;
+    }).join("");
+  }catch(e){
+    leg.innerHTML='<p class="mut" style="margin:0;grid-column:1/-1">গ্রেড ডেটা লোড করা যায়নি।</p>';
+  }finally{
+    if($("grd_refresh"))$("grd_refresh").disabled=false;
+  }
+}
+if($("grd_refresh"))$("grd_refresh").onclick=()=>renderGradeDash(true);
+if($("grd_exam"))$("grd_exam").onchange=()=>renderGradeDash(false);
+
 </script>
 
-<script src="premium-ui.js?v=47"></script>
+<script src="premium-ui.js?v=49"></script>
 <script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");</script>
 <div id="iu_dr_backdrop" class="iu-dr-backdrop noprint" hidden></div>
 <aside id="iu_dr" class="iu-dr noprint" aria-label="মেনু" aria-hidden="true">
@@ -797,5 +901,33 @@ document.addEventListener("keydown",e=>{
 })();
 </script>
 
+<div class="iu-bottom-auth noprint">
+  <span>অ্যাকাউন্ট: <span class="iu-ba-email" id="iu_ba_who">লগইন করা নেই</span></span>
+  <span style="display:flex;gap:8px;align-items:center">
+    <button type="button" class="iu-ba-btn" id="iu_ba_login">লগইন</button>
+    <button type="button" class="iu-ba-btn" id="iu_ba_logout" hidden>লগআউট</button>
+  </span>
+</div>
+<script>
+(function(){
+  const sync=()=>{
+    const w=document.getElementById('who');
+    const bw=document.getElementById('iu_ba_who');
+    const lg=document.getElementById('login');
+    const lo=document.getElementById('logout');
+    const blg=document.getElementById('iu_ba_login');
+    const blo=document.getElementById('iu_ba_logout');
+    const email=(w&&!w.hidden&&w.textContent.trim())?w.textContent.trim():'';
+    if(bw)bw.textContent=email||'লগইন করা নেই';
+    if(blg)blg.hidden=!!email||!(lg);
+    if(blo)blo.hidden=!email;
+  };
+  document.addEventListener('click',e=>{
+    if(e.target.closest('#iu_ba_login')){const b=document.getElementById('login');if(b)b.click();}
+    if(e.target.closest('#iu_ba_logout')){const b=document.getElementById('logout');if(b)b.click();}
+  });
+  setInterval(sync,600);sync();
+})();
+</script>
 </body>
 </html>

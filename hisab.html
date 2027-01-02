@@ -60,7 +60,7 @@ input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--
 .top a,.top button{flex:0 0 auto;white-space:nowrap;text-decoration:none}
 #who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:38vw;font-size:12px;opacity:.88;flex:0 1 auto}
 </style>
-<link rel="stylesheet" href="premium-ui.css?v=47">
+<link rel="stylesheet" href="premium-ui.css?v=49">
 <link rel="apple-touch-icon" href="icon-192.png?v=8">
 <script>
 (function(){
@@ -348,7 +348,7 @@ function exportHisabA4(isPdf){
 $("h_print").onclick=()=>exportHisabA4(false);
 $("h_pdf").onclick=()=>exportHisabA4(true);
 </script>
-<script src="premium-ui.js?v=47"></script>
+<script src="premium-ui.js?v=49"></script>
 <script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");</script>
 <div id="iu_dr_backdrop" class="iu-dr-backdrop noprint" hidden></div>
 <aside id="iu_dr" class="iu-dr noprint" aria-label="মেনু" aria-hidden="true">
@@ -385,5 +385,33 @@ $("h_pdf").onclick=()=>exportHisabA4(true);
 })();
 </script>
 
+<div class="iu-bottom-auth noprint">
+  <span>অ্যাকাউন্ট: <span class="iu-ba-email" id="iu_ba_who">লগইন করা নেই</span></span>
+  <span style="display:flex;gap:8px;align-items:center">
+    <button type="button" class="iu-ba-btn" id="iu_ba_login">লগইন</button>
+    <button type="button" class="iu-ba-btn" id="iu_ba_logout" hidden>লগআউট</button>
+  </span>
+</div>
+<script>
+(function(){
+  const sync=()=>{
+    const w=document.getElementById('who');
+    const bw=document.getElementById('iu_ba_who');
+    const lg=document.getElementById('login');
+    const lo=document.getElementById('logout');
+    const blg=document.getElementById('iu_ba_login');
+    const blo=document.getElementById('iu_ba_logout');
+    const email=(w&&!w.hidden&&w.textContent.trim())?w.textContent.trim():'';
+    if(bw)bw.textContent=email||'লগইন করা নেই';
+    if(blg)blg.hidden=!!email||!(lg);
+    if(blo)blo.hidden=!email;
+  };
+  document.addEventListener('click',e=>{
+    if(e.target.closest('#iu_ba_login')){const b=document.getElementById('login');if(b)b.click();}
+    if(e.target.closest('#iu_ba_logout')){const b=document.getElementById('logout');if(b)b.click();}
+  });
+  setInterval(sync,600);sync();
+})();
+</script>
 </body>
 </html>

@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#0f3d2a">
 <link rel="icon" href="icon-192.png?v=8">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="premium-ui.css?v=47">
+<link rel="stylesheet" href="premium-ui.css?v=49">
 <style>
 :root{--bg:#f4f6f3;--card:#fff;--ink:#17261d;--mut:#5d6b62;--line:#dfe5e0;--pri:#0f3d2a;--pri2:#165a3d;--prifg:#fff;--gold:#c8a24a;--bad:#b3261e;--ok:#17663a;--sh:0 10px 30px rgba(15,61,42,.12);color-scheme:light;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='none' stroke='%23c8a24a' stroke-opacity='.35'%3E%3Crect x='10' y='10' width='28' height='28'/%3E%3Crect x='10' y='10' width='28' height='28' transform='rotate(45 24 24)'/%3E%3C/g%3E%3C/svg%3E")}
 @media(prefers-color-scheme:dark){:root{--bg:#0e1511;--card:#18211b;--ink:#e8efe9;--mut:#9fb0a4;--line:#2b3a30;--pri:#0a2a1d;--pri2:#0f3d2a;--ok:#5fd08b;--bad:#ff8a80;--sh:0 10px 30px rgba(0,0,0,.45);color-scheme:dark}}
@@ -136,7 +136,7 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:10px 0 32px}
 
 
 
-<script src="premium-ui.js?v=47"></script>
+<script src="premium-ui.js?v=49"></script>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import{getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -338,5 +338,33 @@ loadArchive();
 })();
 </script>
 
+<div class="iu-bottom-auth noprint">
+  <span>অ্যাকাউন্ট: <span class="iu-ba-email" id="iu_ba_who">লগইন করা নেই</span></span>
+  <span style="display:flex;gap:8px;align-items:center">
+    <button type="button" class="iu-ba-btn" id="iu_ba_login">লগইন</button>
+    <button type="button" class="iu-ba-btn" id="iu_ba_logout" hidden>লগআউট</button>
+  </span>
+</div>
+<script>
+(function(){
+  const sync=()=>{
+    const w=document.getElementById('who');
+    const bw=document.getElementById('iu_ba_who');
+    const lg=document.getElementById('login');
+    const lo=document.getElementById('logout');
+    const blg=document.getElementById('iu_ba_login');
+    const blo=document.getElementById('iu_ba_logout');
+    const email=(w&&!w.hidden&&w.textContent.trim())?w.textContent.trim():'';
+    if(bw)bw.textContent=email||'লগইন করা নেই';
+    if(blg)blg.hidden=!!email||!(lg);
+    if(blo)blo.hidden=!email;
+  };
+  document.addEventListener('click',e=>{
+    if(e.target.closest('#iu_ba_login')){const b=document.getElementById('login');if(b)b.click();}
+    if(e.target.closest('#iu_ba_logout')){const b=document.getElementById('logout');if(b)b.click();}
+  });
+  setInterval(sync,600);sync();
+})();
+</script>
 </body>
 </html>
