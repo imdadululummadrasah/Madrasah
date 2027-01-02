@@ -115,12 +115,16 @@ footer h3{font-size:17px;color:var(--gold);margin-bottom:8px}footer p{margin:3px
 .pay-badge-bk{color:#d12053;font-weight:700}
 .pay-badge-ng{color:#e66b00;font-weight:700}
 </style>
-<link rel="stylesheet" href="premium-ui.css?v=39">
+<link rel="stylesheet" href="premium-ui.css?v=44">
 <link rel="apple-touch-icon" href="icon-192.png?v=8">
 <script>
 (function(){
   const isApp=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
-  if(isApp)document.documentElement.classList.add('is-pwa-app');
+  if(isApp){
+    document.documentElement.classList.add('is-pwa-app');
+    const vp=document.querySelector('meta[name="viewport"]');
+    if(vp)vp.setAttribute('content','width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover');
+  }
 })();
 </script>
 </head>
@@ -136,42 +140,89 @@ footer h3{font-size:17px;color:var(--gold);margin-bottom:8px}footer p{margin:3px
 
 <div class="top"><div class="wrap bar"><span>চৌদ্দগ্রাম, কুমিল্লা</span><span class="sp"></span>
 <button id="login" class="ghost" hidden>লগইন</button><span id="who" hidden></span><button id="logout" class="ghost" hidden>লগআউট</button><button id="inst" class="ghost" hidden>অ্যাপ ইনস্টল</button></div></div>
-<nav id="nav"><div class="wrap nv"><a class="brand" href="#top"><img src="icon-192.png?v=8" alt=""><span>ইমদাদুল উলুম মাদ্রাসা</span></a>
+<nav id="nav"><div class="wrap nv"><span class="iu-dr-top-left"><button type="button" id="iu_dr_open" class="iu-dr-open-btn noprint" aria-label="সব পোর্টাল খুলুন"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button><a class="brand" href="#top"><img src="icon-192.png?v=8" alt=""><span>ইমদাদুল উলুম মাদ্রাসা</span></a></span>
 <button id="mb" aria-label="মেনু">☰</button>
 <ul id="mn"><li><a href="#aboutsec">পরিচিতি</a></li><li><a href="#admission">ভর্তি</a></li><li><a href="#tsec">শিক্ষকবৃন্দ</a></li><li><a href="#asec">হিসাব</a></li><li><a href="result.html">ফলাফল</a></li><li><a href="archive.html">আর্কাইভ</a></li><li><a href="#contact">যোগাযোগ</a></li></ul></div></nav>
 <div id="msg" role="status"></div>
 
-<header class="hero edh-hero" id="top">
-  <div class="wrap edh-wrap">
-    <div class="edh-left">
-      <p class="edh-eyebrow" id="edh_eb">EST. 2020 • CUMILLA</p>
-      <h1 class="edh-title" id="edh_title">IMDADUL ULUM</h1>
-      <p class="edh-sub" id="edh_sub">Noorani, Hifz, Nazera &amp; Kitab education with discipline, warmth, and excellence.</p>
-      <div class="edh-actions">
-        <a class="edh-cta" id="edh_cta" href="#programs">
-          <span class="edh-arrow" aria-hidden="true">→</span>
-          <span id="edh_cta_txt">Explore More</span>
-        </a>
-        <a class="edh-pill" id="wa1" href="#contact" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="edh-pill" href="result.html">Results</a>
+<section class="app-only-home noprint" aria-label="মাদ্রাসা অ্যাপ হোম">
+  <div class="app-greet-row">
+    <div style="display:flex;align-items:center;gap:12px">
+      <button type="button" id="iu_dr_open" class="iu-dr-open-btn" aria-label="সব পোর্টাল খুলুন"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+      <div>
+      <small>আসসালামু আলাইকুম</small>
+      <h2>ইমদাদুল উলুম</h2>
       </div>
-      <p class="edh-meta">Admission: <b id="hdate">To be announced</b></p>
     </div>
-    <div class="edh-right" aria-hidden="true">
-      <div class="edh-sun"></div>
-      <img class="edh-img" src="hero-quran.webp" alt="Open Holy Quran on wooden Rehal">
+    <a class="app-circle-btn" href="result.html" aria-label="ফলাফল"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></a>
+  </div>
+
+  <div class="app-balance-card">
+    <div class="app-bc-top">
+      <span>সেশন ২০২৭</span>
+      <span class="app-bc-pill">● ভর্তি চলছে</span>
     </div>
-    <div class="edh-bottom">
-      <button type="button" class="edh-prog-btn" id="edh_prev" aria-label="Previous slide">
-        <span id="edh_num">01</span>
-      </button>
-      <div class="edh-track"><i id="edh_bar"></i></div>
-      <button type="button" class="edh-prog-btn" id="edh_next" aria-label="Next slide">
-        <span>03</span>
-      </button>
+    <div class="app-bc-title">ইমদাদুল উলুম মাদ্রাসা</div>
+    <p class="app-bc-sub">খিল্লা-পাড়া, চৌদ্দগ্রাম, কুমিল্লা • স্থাপিত ২০২০</p>
+  </div>
+
+  <div class="app-qa-grid">
+    <a class="app-qa-item" href="./#apply"><div class="app-qa-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15h6"/></svg></div><span>ভর্তি</span></a>
+    <a class="app-qa-item" href="result.html"><div class="app-qa-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></div><span>ফলাফল</span></a>
+    <a class="app-qa-item" href="hisab.html"><div class="app-qa-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><rect x="6" y="10" width="3" height="6" rx="1"/><rect x="11" y="6" width="3" height="10" rx="1"/><rect x="16" y="12" width="3" height="4" rx="1"/></svg></div><span>হিসাব</span></a>
+    <a class="app-qa-item" href="archive.html"><div class="app-qa-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5L5 20"/></svg></div><span>আর্কাইভ</span></a>
+    <a class="app-qa-item" href="staff.html"><div class="app-qa-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 19c.6-3.2 3.2-5 6.5-5s5.9 1.8 6.5 5"/><path d="M16 11a3 3 0 1 0 0-6"/><path d="M18.5 14c1.6.5 2.7 1.8 3 5"/></svg></div><span>শিক্ষক</span></a>
+    <a class="app-qa-item" href="portal.html"><div class="app-qa-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><span>পোর্টাল</span></a>
+    <a class="app-qa-item" href="backup.html"><div class="app-qa-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg></div><span>ব্যাকআপ</span></a>
+    <a class="app-qa-item" href="./#contact"><div class="app-qa-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><span>যোগাযোগ</span></a>
+  </div>
+
+  <div class="app-sec-head"><h3>দ্রুত অ্যাক্সেস</h3></div>
+  <div class="app-dept-row">
+    <a class="app-dept-card" href="./#programs"><b>নূরানী বিভাগ</b><span>শুদ্ধ কুরআন ও প্রাথমিক শিক্ষা</span></a>
+    <a class="app-dept-card" href="./#programs"><b>হিফজ ও নাজেরা</b><span>অভিজ্ঞ ওস্তাদদের তত্ত্বাবধান</span></a>
+  </div>
+</section>
+<header class="hero sun-hero" id="top">
+  <div class="wrap sun-wrap">
+    <div class="sun-left">
+      <div class="sun-pill"><i class="sun-dot"></i><span id="edh_eb">স্থাপিত ২০২০ • চৌদ্দগ্রাম, কুমিল্লা</span></div>
+      <h1 class="sun-title" id="edh_title">ইমদাদুল উলুম।<br>দ্বীনি শিক্ষা।<br><span>সুন্দর ভবিষ্যৎ।</span></h1>
+      <p class="sun-sub" id="edh_sub">নূরানী, নাজেরা, হিফজুল কুরআন ও কিতাব বিভাগে অভিজ্ঞ ওস্তাদদের তত্ত্বাবধানে শৃঙ্খলাপূর্ণ ও মানসম্মত পাঠদান।</p>
+      <div class="sun-actions">
+        <a class="sun-btn-dark" id="edh_cta" href="#apply"><span id="edh_cta_txt">ভর্তি আবেদন</span><span aria-hidden="true">↗</span></a>
+        <a class="sun-btn-light" href="result.html">ফলাফল দেখুন</a>
+        <a class="sun-btn-light" id="wa1" href="#contact" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <div class="sun-trust">
+        <div><b>২০২০</b><span>প্রতিষ্ঠাকাল</span></div>
+        <div class="sun-div"></div>
+        <div><b id="hdate">চলছে</b><span>ভর্তি কার্যক্রম</span></div>
+        <div class="sun-div"></div>
+        <div><b>৪টি</b><span>প্রধান বিভাগ</span></div>
+      </div>
+    </div>
+    <div class="sun-right">
+      <div class="sun-photo-frame">
+        <img class="sun-img" id="sun_hero_img" src="slide-1.jpg" alt="ইমদাদুল উলুম মাদ্রাসা">
+        <div class="sun-float-card">
+          <div class="sun-fc-ico">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>
+          </div>
+          <div>
+            <small>চলমান শিক্ষাবর্ষ</small>
+            <strong>সেশন ২০২৭</strong>
+          </div>
+        </div>
+      </div>
+      <div class="sun-slide-dots">
+        <button type="button" class="sun-dot-btn active" data-s="0" aria-label="স্লাইড ১"></button>
+        <button type="button" class="sun-dot-btn" data-s="1" aria-label="স্লাইড ২"></button>
+        <button type="button" class="sun-dot-btn" data-s="2" aria-label="স্লাইড ৩"></button>
+        <button type="button" class="sun-dot-btn" data-s="3" aria-label="স্লাইড ৪"></button>
+      </div>
     </div>
   </div>
-  <div class="edh-half" aria-hidden="true"></div>
 </header>
 
 <section class="stats" id="stats" hidden><div class="wrap">
@@ -511,7 +562,7 @@ loadSite();loadTeachers();loadAnnual();rv();
 </script>
 
 
-<script src="premium-ui.js?v=39"></script>
+<script src="premium-ui.js?v=44"></script>
 <script>
 (function(){
   const g=id=>document.getElementById(id);
@@ -540,34 +591,71 @@ loadSite();loadTeachers();loadAnnual();rv();
 <script>
 (function(){
   const slides=[
-    {eb:"EST. 2020 • CUMILLA",t:"IMDADUL ULUM",s:"Noorani, Hifz, Nazera & Kitab education with discipline, warmth, and excellence.",cta:"Explore More",href:"#programs",n:"01",p:"33.3%"},
-    {eb:"ONLINE ADMISSION",t:"JOIN OUR MADRASAH",s:"Simple guided admission form with live fee summary and instant WhatsApp confirmation.",cta:"Apply Now",href:"#apply",n:"02",p:"66.6%"},
-    {eb:"ACADEMIC PORTAL",t:"EXAM RESULTS",s:"Parents and students can check term examination results online anytime from anywhere.",cta:"Check Results",href:"result.html",n:"03",p:"100%"}
+    {eb:"স্থাপিত ২০২০ • চৌদ্দগ্রাম, কুমিল্লা",t:'ইমদাদুল উলুম।<br>দ্বীনি শিক্ষা।<br><span>সুন্দর ভবিষ্যৎ।</span>',s:"নূরানী, নাজেরা, হিফজুল কুরআন ও কিতাব বিভাগে অভিজ্ঞ ওস্তাদদের তত্ত্বাবধানে শৃঙ্খলাপূর্ণ ও মানসম্মত পাঠদান।",cta:"ভর্তি আবেদন",href:"#apply",img:"slide-1.jpg"},
+    {eb:"কুরআন শিক্ষা",t:'নূরানী ও হিফজ।<br>শুদ্ধ তেলাওয়াত।<br><span>মজবুত ভিত্তি।</span>',s:"দৈনিক সবক, সবকি ও আমুখতার মাধ্যমে প্রতিটি শিক্ষার্থীর জন্য নিবিড় পরিচর্যা ও নিয়মিত মূল্যায়ন।",cta:"বিভাগসমূহ দেখুন",href:"#programs",img:"slide-2.jpg"},
+    {eb:"অনলাইন ভর্তি",t:'সহজ প্রক্রিয়া।<br>স্বচ্ছ ফি।<br><span>ঘরে বসে আবেদন।</span>',s:"কয়েকটি সহজ ধাপে ভর্তি ফর্ম পূরণ করুন, লাইভ ফি দেখুন এবং WhatsApp-এ নিশ্চিতকরণ পান।",cta:"এখনই আবেদন করুন",href:"#apply",img:"slide-3.jpg"},
+    {eb:"একাডেমিক পোর্টাল",t:'পরীক্ষার ফল।<br>দ্রুত ও নির্ভুল।<br><span>যেকোনো সময়।</span>',s:"শ্রেণি, রোল ও নাম দিয়ে ঘরে বসেই পূর্ণাঙ্গ মার্কশিট দেখুন এবং প্রিন্ট করুন।",cta:"ফলাফল দেখুন",href:"result.html",img:"slide-4.jpg"}
   ];
   let i=0;
   const g=id=>document.getElementById(id);
+  const btns=document.querySelectorAll('.sun-dot-btn');
   function show(k){
     i=(k+slides.length)%slides.length;
     const d=slides[i];
     if(g('edh_eb'))g('edh_eb').textContent=d.eb;
-    if(g('edh_title'))g('edh_title').textContent=d.t;
+    if(g('edh_title'))g('edh_title').innerHTML=d.t;
     if(g('edh_sub'))g('edh_sub').textContent=d.s;
     if(g('edh_cta'))g('edh_cta').setAttribute('href',d.href);
     if(g('edh_cta_txt'))g('edh_cta_txt').textContent=d.cta;
-    if(g('edh_num'))g('edh_num').textContent=d.n;
-    if(g('edh_bar'))g('edh_bar').style.width=d.p;
+    const im=g('sun_hero_img');
+    if(im){im.style.opacity='0.35';setTimeout(()=>{im.src=d.img;im.style.opacity='1';},160);}
+    btns.forEach((b,idx)=>b.classList.toggle('active',idx===i));
   }
-  if(g('edh_next'))g('edh_next').onclick=()=>show(i+1);
-  if(g('edh_prev'))g('edh_prev').onclick=()=>show(i-1);
-  setInterval(()=>show(i+1),6500);
+  btns.forEach(b=>b.onclick=()=>show(Number(b.dataset.s)));
+  setInterval(()=>show(i+1),6000);
 })();
 </script>
-<nav class="pwa-tabbar noprint" aria-label="অ্যাপ মেনু">
-  <a class="pwa-tab active" href="./"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>হোম</span></a>
-  <a class="pwa-tab" href="result.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg><span>ফলাফল</span></a>
-  <a class="pwa-tab" href="archive.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5L5 20"/></svg><span>আর্কাইভ</span></a>
-  <a class="pwa-tab" href="hisab.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><rect x="6" y="10" width="3" height="6" rx="1"/><rect x="11" y="6" width="3" height="10" rx="1"/><rect x="16" y="12" width="3" height="4" rx="1"/></svg><span>হিসাব</span></a>
-  <a class="pwa-tab" href="portal.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>পোর্টাল</span></a>
+<nav class="pwa-tabbar app-nav-bar noprint" aria-label="অ্যাপ নেভিগেশন">
+  <a class="app-nav-item active" href="./"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>হোম</span></a>
+  <a class="app-nav-item" href="result.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg><span>ফলাফল</span></a>
+  <a class="app-nav-center" href="./#apply" aria-label="ভর্তি আবেদন"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></a>
+  <a class="app-nav-item" href="hisab.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><rect x="6" y="10" width="3" height="6" rx="1"/><rect x="11" y="6" width="3" height="10" rx="1"/><rect x="16" y="12" width="3" height="4" rx="1"/></svg><span>হিসাব</span></a>
+  <a class="app-nav-item" href="portal.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>পোর্টাল</span></a>
 </nav>
+<div id="iu_dr_backdrop" class="iu-dr-backdrop noprint" hidden></div>
+<aside id="iu_dr" class="iu-dr noprint" aria-label="সব পোর্টাল মেনু" aria-hidden="true">
+  <div class="iu-dr-head">
+    <button type="button" id="iu_dr_close" class="iu-dr-icon-btn" aria-label="মেনু বন্ধ করুন"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    <span class="iu-dr-brand"><img src="icon-192.png?v=8" alt=""><span>ইমদাদুল উলুম</span></span>
+  </div>
+  <nav class="iu-dr-nav">
+    <a class="iu-dr-link active" href="./"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>হোমপেজ</span></a>
+    <a class="iu-dr-link" href="portal.html"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>ভর্তি পোর্টাল</span></a>
+    <a class="iu-dr-link" href="hisab.html"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><rect x="6" y="10" width="3" height="6" rx="1"/><rect x="11" y="6" width="3" height="10" rx="1"/><rect x="16" y="12" width="3" height="4" rx="1"/></svg><span>হিসাবের খাতা</span></a>
+    <a class="iu-dr-link" href="result.html"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg><span>ফলাফল দেখুন</span></a>
+    <a class="iu-dr-link" href="staff.html"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 19c.6-3.2 3.2-5 6.5-5s5.9 1.8 6.5 5"/><path d="M16 11a3 3 0 1 0 0-6"/><path d="M18.5 14c1.6.5 2.7 1.8 3 5"/></svg><span>শিক্ষক ও বেতন</span></a>
+    <a class="iu-dr-link" href="archive.html"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5L5 20"/></svg><span>ভিডিও ও ফটো আর্কাইভ</span></a>
+    <div class="iu-dr-sep"></div>
+    <a class="iu-dr-link" href="backup.html"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg><span>ব্যাকআপ কেন্দ্র</span></a>
+  </nav>
+  <div class="iu-dr-foot">
+    <p>ইমদাদুল উলুম মাদ্রাসা</p>
+    <small>খিল্লা-পাড়া, চৌদ্দগ্রাম, কুমিল্লা • স্থাপিত ২০২০</small>
+  </div>
+</aside>
+<script>
+(function(){
+  const dr=document.getElementById('iu_dr');
+  const bd=document.getElementById('iu_dr_backdrop');
+  const open=()=>{if(!dr||!bd)return;dr.classList.add('open');dr.setAttribute('aria-hidden','false');bd.hidden=false;requestAnimationFrame(()=>bd.classList.add('show'));document.body.style.overflow='hidden';};
+  const close=()=>{if(!dr||!bd)return;dr.classList.remove('open');dr.setAttribute('aria-hidden','true');bd.classList.remove('show');document.body.style.overflow='';setTimeout(()=>{bd.hidden=true;},220);};
+  document.addEventListener('click',e=>{
+    if(e.target.closest('#iu_dr_open'))open();
+    else if(e.target.closest('#iu_dr_close')||e.target===bd)close();
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+})();
+</script>
+
 </body>
 </html>

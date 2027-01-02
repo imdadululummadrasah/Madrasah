@@ -1990,3 +1990,738 @@ html.is-pwa-app .fab {
 @media print {
   .pwa-tabbar { display: none !important; }
 }
+
+
+/* =====================================================================
+   v40 Fixes: True Non-Zooming App Mode, PinenMFB Active Pill & Dedupe Nav
+   ===================================================================== */
+/* Prevent pinch-zoom & floating tab bar ONLY inside installed app */
+html.is-pwa-app,
+html.is-pwa-app body {
+  touch-action: pan-x pan-y;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+}
+html.is-pwa-app .pwa-tabbar {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* Match PinenMFB dashboard reference: bold solid deep emerald active sidebar pill */
+body.dz-page {
+  background: #eceeed !important;
+}
+body.dz-page .dz-side {
+  background: #ffffff !important;
+  border-radius: 20px !important;
+}
+body.dz-page .dz-link.active {
+  background: #0d4a2d !important;
+  color: #ffffff !important;
+  border-radius: 12px !important;
+}
+body.dz-page .dz-link.active::before {
+  display: none !important;
+}
+body.dz-page .dz-link.active .dz-ico {
+  color: #ffffff !important;
+}
+
+/* Remove duplicate cross-page links inside portal.html (already in sidebar / bottom tab bar) */
+body.dz-page .admin-nav a[href="hisab.html"],
+body.dz-page .admin-nav a[href="staff.html"],
+body.dz-page .admin-nav a[href="archive.html"],
+body.dz-page .admin-nav a[href="backup.html"] {
+  display: none !important;
+}
+
+/* Make hero photo frame crisp when switching between hero-quran.webp & slide-2/3/4.jpg */
+.edh-img[src$=".jpg"] {
+  border-radius: 18px !important;
+  border: 2px solid rgba(212, 160, 23, 0.45);
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+
+/* =====================================================================
+   v41: Professional Slide-Out Left Drawer (Behance-style, ALL pages)
+   Clean single top header bar with left hamburger button — NO clunky
+   double horizontal pill rows on mobile!
+   ===================================================================== */
+.iu-dr-open-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-height: 40px !important;
+  padding: 0 !important;
+  border-radius: 10px !important;
+  border: 1px solid #e2e8e4 !important;
+  background: #ffffff !important;
+  color: #14201a !important;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.iu-dr-open-btn:hover {
+  background: #eef5f1 !important;
+  border-color: #c9d8cf !important;
+}
+.iu-dr-open-btn:active {
+  transform: scale(0.95);
+}
+
+.iu-dr-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 19, 16, 0.48);
+  backdrop-filter: blur(2px);
+  z-index: 1200;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+.iu-dr-backdrop.show {
+  opacity: 1;
+}
+
+.iu-dr {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 288px;
+  max-width: 82vw;
+  background: #ffffff;
+  z-index: 1210;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-105%);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 16px 0 40px rgba(0, 0, 0, 0.16);
+}
+.iu-dr.open {
+  transform: translateX(0);
+}
+
+.iu-dr-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid #e6ece8;
+}
+.iu-dr-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  min-height: 38px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: #f3f6f4 !important;
+  color: #14201a !important;
+  cursor: pointer;
+}
+.iu-dr-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+  font-size: 16.5px;
+  color: #0f3d2a;
+}
+.iu-dr-brand img {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+
+.iu-dr-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.iu-dr-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #203028;
+  font-size: 15.5px;
+  font-weight: 600;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.iu-dr-link:hover {
+  background: #f2f7f4;
+  color: #0f3d2a;
+}
+.iu-dr-link.active {
+  background: #0d4a2d;
+  color: #ffffff;
+}
+.iu-dr-sep {
+  height: 1px;
+  background: #e6ece8;
+  margin: 10px 8px;
+}
+.iu-dr-foot {
+  padding: 16px 20px calc(18px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid #e6ece8;
+  color: #52645a;
+}
+.iu-dr-foot p {
+  margin: 0 0 2px;
+  font-weight: 700;
+  font-size: 13.5px;
+  color: #0f3d2a;
+}
+.iu-dr-foot small {
+  font-size: 12px;
+}
+
+/* On mobile (<= 900px): HIDE bulky horizontal sidebar completely & use crisp top-left ☰ drawer button! */
+@media (max-width: 900px) {
+  body.dz-page .dz-side {
+    display: none !important;
+  }
+  body.dz-page .dz-topbar {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+  }
+  body.dz-page .dz-title-group {
+    flex: 1;
+    min-width: 0;
+  }
+  body.dz-page .dz-title-group h1 {
+    font-size: 19px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  body.dz-page .dz-title-group p {
+    display: none;
+  }
+  body.dz-page .dz-auth {
+    flex-shrink: 0;
+  }
+  body.dz-page .dz-auth #who {
+    display: none !important;
+  }
+}
+
+/* On desktop (> 900px) in dashboard pages, sidebar stays permanently open (hide mobile hamburger) */
+@media (min-width: 901px) {
+  body.dz-page .iu-dr-open-btn {
+    display: none !important;
+  }
+}
+
+/* Compact top-left drawer button on index/archive/staff/backup headers */
+.iu-dr-top-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+@media print {
+  .iu-dr, .iu-dr-backdrop, .iu-dr-open-btn {
+    display: none !important;
+  }
+}
+
+
+/* =====================================================================
+   v42 Luxury Agency System: SunEco Hero + RevenueX Sidebar + Clean Drawer
+   Light, airy, serene white & soft sage green — ultra professional!
+   ===================================================================== */
+.sun-hero {
+  background: linear-gradient(180deg, #ffffff 0%, #f5f8f6 100%) !important;
+  color: #111b15 !important;
+  padding: 52px 0 46px !important;
+  border-bottom: 1px solid #e6ece8;
+  text-align: left !important;
+}
+.sun-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 36px;
+  align-items: center;
+}
+.sun-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #edf4ef;
+  color: #1d5736;
+  border: 1px solid #d5e4da;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+.sun-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #1d7a46;
+  display: inline-block;
+}
+.sun-title {
+  font-size: clamp(32px, 4.6vw, 54px) !important;
+  font-weight: 700 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.02em !important;
+  color: #0e1812 !important;
+  margin: 0 0 16px !important;
+}
+.sun-title span {
+  color: #1a5e37 !important;
+}
+.sun-sub {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #516359;
+  max-width: 490px;
+  margin: 0 0 24px;
+}
+.sun-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+.sun-btn-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  background: #111c16;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 46px;
+  transition: transform 0.14s ease, background 0.18s ease;
+}
+.sun-btn-dark:hover {
+  background: #1a5e37;
+  transform: translateY(-1px);
+}
+.sun-btn-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #16241d !important;
+  border: 1px solid #d8e2dc;
+  text-decoration: none !important;
+  font-size: 14.5px;
+  font-weight: 600;
+  min-height: 46px;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+.sun-btn-light:hover {
+  background: #f1f6f3;
+  border-color: #b7ccbe;
+}
+.sun-trust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  padding-top: 18px;
+  border-top: 1px solid #e4ebe6;
+}
+.sun-trust b {
+  display: block;
+  font-size: 18px;
+  color: #0f2419;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.sun-trust span {
+  font-size: 12.5px;
+  color: #617469;
+}
+.sun-div {
+  width: 1px;
+  height: 30px;
+  background: #dce5df;
+}
+
+.sun-right {
+  position: relative;
+}
+.sun-photo-frame {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid #dfe8e2;
+  background: #e9f0eb;
+  box-shadow: 0 22px 48px rgba(15, 61, 42, 0.10);
+}
+.sun-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+  transition: opacity 0.25s ease;
+}
+.sun-float-card {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  padding: 12px 16px;
+  box-shadow: 0 12px 30px rgba(15, 42, 28, 0.12);
+}
+.sun-fc-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #e9f3ed;
+  color: #1a5e37;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.sun-float-card small {
+  display: block;
+  font-size: 11.5px;
+  color: #5b6e63;
+}
+.sun-float-card strong {
+  display: block;
+  font-size: 15.5px;
+  color: #0e1812;
+  font-weight: 700;
+}
+.sun-slide-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.sun-dot-btn {
+  width: 9px;
+  height: 9px;
+  min-height: 9px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: #cdd9d1 !important;
+  cursor: pointer;
+  transition: width 0.2s ease, background 0.2s ease;
+}
+.sun-dot-btn.active {
+  width: 28px;
+  background: #1a5e37 !important;
+}
+
+@media (max-width: 860px) {
+  .sun-hero { padding: 28px 0 32px !important; }
+  .sun-wrap { grid-template-columns: 1fr; gap: 22px; }
+  .sun-right { order: -1; }
+  .sun-float-card { left: 10px; bottom: 10px; padding: 9px 12px; }
+}
+
+/* RevenueX-style ultra-clean soft-sage sidebar on Desktop */
+body.dz-page {
+  background: #eff2f0 !important;
+}
+body.dz-page .dz-side {
+  background: #f3f6f4 !important;
+  border: 1px solid #e1e8e3 !important;
+  border-radius: 20px !important;
+}
+body.dz-page .dz-link.active {
+  background: #ffffff !important;
+  color: #0f3d2a !important;
+  border: 1px solid #e1e8e3 !important;
+  box-shadow: 0 4px 14px rgba(15, 61, 42, 0.06) !important;
+}
+body.dz-page .dz-link.active .dz-ico {
+  color: #1a5e37 !important;
+}
+
+/* Grouped iOS/After-style clean Drawer rows */
+.iu-dr {
+  background: #f6f8f7 !important;
+}
+.iu-dr-head {
+  background: #ffffff;
+}
+.iu-dr-nav {
+  gap: 0 !important;
+  padding: 14px !important;
+}
+.iu-dr-link {
+  background: #ffffff;
+  border: 0 !important;
+  border-bottom: 1px solid #edf1ee;
+  border-radius: 0 !important;
+  padding: 14px 16px !important;
+}
+.iu-dr-link:first-of-type {
+  border-radius: 14px 14px 0 0 !important;
+}
+.iu-dr-link.active {
+  background: #e9f3ed !important;
+  color: #0f3d2a !important;
+}
+.iu-dr-sep {
+  background: transparent !important;
+  height: 12px !important;
+  margin: 0 !important;
+}
+.iu-dr-link:last-of-type {
+  border-bottom: 0;
+  border-radius: 14px !important;
+}
+
+
+/* =====================================================================
+   v43: Strictly Separate App UI (1000026996.jpg Emerald Native App)
+   vs Website UI (SunEco Bright Editorial Website).
+   NO hamburger ☰ button anywhere inside installed App mode!
+   ===================================================================== */
+.app-only-home {
+  display: none;
+}
+
+/* HIDE hamburger, drawer, website top bars & website hero inside INSTALLED APP mode */
+/* Keep hamburger ☰ & slide-out drawer enabled in installed App mode! */
+html.is-pwa-app body > .top,
+html.is-pwa-app body > nav#nav,
+html.is-pwa-app .sun-hero,
+html.is-pwa-app #mb,
+html.is-pwa-app .dz-side,
+html.is-pwa-app .fab {
+  display: none !important;
+}
+
+/* Show native emerald app home header & quick-action tiles ONLY inside installed app */
+html.is-pwa-app .app-only-home {
+  display: block;
+  padding: 16px 16px 12px;
+  background: #f6f8f7;
+}
+.app-greet-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.app-greet-row small {
+  display: block;
+  font-size: 12.5px;
+  color: #607268;
+  font-weight: 500;
+}
+.app-greet-row h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  color: #111c16;
+}
+.app-circle-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #e2e8e4;
+  color: #0f442c;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.app-balance-card {
+  background: #0d3b26;
+  color: #ffffff;
+  border-radius: 22px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 12px 26px rgba(13, 59, 38, 0.22);
+}
+.app-bc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  opacity: 0.9;
+  margin-bottom: 12px;
+}
+.app-bc-pill {
+  background: rgba(255, 255, 255, 0.14);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  color: #bfe8cf;
+}
+.app-bc-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.app-bc-sub {
+  margin: 0;
+  font-size: 12.5px;
+  opacity: 0.78;
+}
+.app-qa-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.app-qa-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: #1c2c24;
+  font-size: 12px;
+  font-weight: 600;
+}
+.app-qa-ico {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e3eae5;
+  color: #0f442c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.app-qa-item:active .app-qa-ico {
+  transform: scale(0.94);
+  background: #e9f3ed;
+}
+.app-sec-head h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #14201a;
+}
+.app-dept-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.app-dept-card {
+  background: #ffffff;
+  border: 1px solid #e3eae5;
+  border-radius: 16px;
+  padding: 14px;
+  text-decoration: none;
+  color: #14201a;
+}
+.app-dept-card b {
+  display: block;
+  font-size: 14.5px;
+  color: #0f442c;
+  margin-bottom: 2px;
+}
+.app-dept-card span {
+  font-size: 12px;
+  color: #5f7167;
+}
+
+/* Native Bottom Navigation Bar with raised center dark-emerald circle button */
+html.is-pwa-app .app-nav-bar {
+  display: flex !important;
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  height: 68px;
+  background: #ffffff !important;
+  border-top: 1px solid #e5ebe7 !important;
+  padding: 4px 8px env(safe-area-inset-bottom, 0px) !important;
+  align-items: center;
+  justify-content: space-around;
+  z-index: 999;
+  box-shadow: 0 -6px 24px rgba(15, 42, 28, 0.08);
+  transform: translate3d(0, 0, 0);
+}
+.app-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-decoration: none;
+  color: #6b7d73;
+  font-size: 11px;
+  font-weight: 600;
+  min-height: 48px;
+}
+.app-nav-item.active {
+  color: #0d4a2d;
+  font-weight: 700;
+}
+.app-nav-center {
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  background: #0d3b26;
+  color: #ffffff !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -22px;
+  border: 4px solid #f6f8f7;
+  box-shadow: 0 8px 20px rgba(13, 59, 38, 0.30);
+  flex-shrink: 0;
+  transition: transform 0.14s ease;
+}
+.app-nav-center:active {
+  transform: scale(0.93);
+}
+
+/* Also ensure compact topbar inside App mode on portal/hisab/result */
+html.is-pwa-app body.dz-page .dz-topbar {
+  border-radius: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-top: 0 !important;
+  margin: -10px -10px 14px !important;
+  padding: 14px 16px !important;
+}
+html.is-pwa-app body.dz-page {
+  background: #f6f8f7 !important;
+}
+html.is-pwa-app .iu-dr-open-btn {
+  display: inline-flex !important;
+}
